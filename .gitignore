@@ -1,0 +1,8 @@
+# Material privado e local (o GitHub Pages publicaria tudo que estiver no repo)
+docs/
+Loko_da_Coberta_Series-*/
+CLAUDE.md
+.claude/
+.env
+.venv/
+__pycache__/
