@@ -67,8 +67,9 @@ function situacao(tv) {
   if (tv.status === 'Canceled' || tv.status === 'Cancelled') return 'Cancelada';
   if (tv.status !== 'Returning Series') return null;
   const ultima = tv.last_episode_to_air ? tv.last_episode_to_air.season_number : 0;
-  const proximo = tv.next_episode_to_air;
-  if (proximo && proximo.season_number === ultima) return 'Em exibição';
+  const proximo = tv.next_episode_to_air && tv.next_episode_to_air.season_number; // 0 = especial
+  if (proximo && proximo === ultima) return 'Em exibição';
+  if (tv.last_episode_to_air && !ultima) return 'Aguardando'; // último foi especial: não dá para comparar
   if (proximo || temporadas(tv).some(s => s.season_number > ultima)) return 'Renovada';
   // "Returning Series" só quer dizer que não acabou; não é renovação.
   return 'Aguardando';

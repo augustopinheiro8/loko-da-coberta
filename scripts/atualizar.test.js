@@ -87,6 +87,25 @@ test('aborta se muitos perderiam a plataforma; aceita com liberação explícita
   assert.deepStrictEqual(d, antes);
   assert.strictEqual((await rodada(d, vazios, HOJE, { aceitarPerdas: true })).abortou, null);
 });
+test('perdas aceitas não abortam a rodada do dia seguinte', async () => {
+  const d = base(vinte());
+  const vazios = fontes(Object.fromEntries([1, 2, 3, 4].map(n => [`movie/${n}`, soAluguel])));
+  await rodada(d, vazios, HOJE, { aceitarPerdas: true });
+  assert.strictEqual((await rodada(d, vazios, '2026-12-17')).abortou, null);
+  assert.strictEqual(d.filmes[0].streaming, SAIU);
+});
+test('aborta se a fonte vier sem dados do Brasil em massa', async () => {
+  const d = base(vinte());
+  const antes = structuredClone(d);
+  const semBR = fontes(Object.fromEntries([1, 2, 3, 4, 5].map(n => [`movie/${n}`, null])));
+  assert.match((await rodada(d, semBR, HOJE)).abortou, /sem registro no Brasil/);
+  assert.deepStrictEqual(d, antes);
+});
+test('temporadas e episódios sobem de forma independente', async () => {
+  const d = base(vinte(), [serie({ seasons: 4, episodes: 10 })]);
+  await rodada(d, fontes(), HOJE);
+  assert.deepStrictEqual([d.series[0].seasons, d.series[0].episodes], [4, 16]);
+});
 test('nota do IMDb: exige 100 votos; arquivo fora do ar não impede o resto', async () => {
   const d = base(vinte());
   const notas = new Map([['tt1', { nota: 9.1, votos: 5000 }], ['tt2', { nota: 2, votos: 99 }]]);

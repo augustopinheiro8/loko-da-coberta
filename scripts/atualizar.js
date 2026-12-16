@@ -4,6 +4,7 @@ const { ler, gravar, recalcular } = require('./dados');
 const { SAIU, PLATAFORMAS, EXTRAS, exibido, situacao, plataforma, confirmar } = require('./regras');
 
 const LIMITE = 0.10; // acima disso o problema provavelmente é da fonte, não dos títulos
+const LIMITE_SEM_BR = 0.20; // normal: cerca de 5%
 const MIN_VOTOS = 100;
 
 // Altera `dados` no lugar, exceto quando aborta (aí nada muda).
@@ -33,8 +34,13 @@ async function rodada(dados, fontes, hoje, { aceitarPerdas = false } = {}) {
   if (falhas > alvos.length * LIMITE) {
     return { abortou: `${falhas} de ${alvos.length} consultas falharam`, mudancas, avisos };
   }
+  const semBR = lidos.filter(a => !a.br).length;
+  if (semBR > lidos.length * LIMITE_SEM_BR) {
+    return { abortou: `${semBR} de ${lidos.length} títulos vieram sem registro no Brasil`, mudancas, avisos };
+  }
   const comPlataforma = lidos.filter(a => a.obra.streaming && a.obra.streaming !== SAIU);
-  const perdas = comPlataforma.filter(a => a.streaming === SAIU);
+  const perdas = comPlataforma.filter(a => a.streaming === SAIU
+    && dados.robo.pendentes[`${a.tipo}/${a.obra.tmdb_id}`]?.valor !== SAIU); // pendente já passou por esta trava
   if (!aceitarPerdas && perdas.length > comPlataforma.length * LIMITE) {
     avisos.push(...perdas.map(a => `${a.obra.title}: perderia ${a.obra.streaming}`));
     return { abortou: `${perdas.length} de ${comPlataforma.length} títulos perderiam a plataforma`, mudancas, avisos };
@@ -70,9 +76,10 @@ async function rodada(dados, fontes, hoje, { aceitarPerdas = false } = {}) {
       const visto = exibido(info);
       if (visto && (visto.seasons < obra.seasons || visto.episodes < obra.episodes)) {
         avisos.push(`${obra.title}: TMDB indica menos (${visto.seasons} temp./${visto.episodes} ep.) que o site (${obra.seasons}/${obra.episodes})`);
-      } else if (visto) {
-        mudar(obra, 'seasons', visto.seasons);
-        mudar(obra, 'episodes', visto.episodes);
+      }
+      if (visto) {
+        mudar(obra, 'seasons', Math.max(visto.seasons, obra.seasons));
+        mudar(obra, 'episodes', Math.max(visto.episodes, obra.episodes));
       }
     }
   }

@@ -32,6 +32,8 @@ test('situacao', () => {
   assert.strictEqual(situacao(serie({ next_episode_to_air: ep(3, 1) })), 'Renovada');
   assert.strictEqual(situacao(serie({ seasons: [t(1, 8), t(2, 8), t(3, 0)] })), 'Renovada');
   assert.strictEqual(situacao(serie()), 'Aguardando');
+  assert.strictEqual(situacao(serie({ next_episode_to_air: ep(0, 6) })), 'Aguardando'); // especial não é renovação
+  assert.strictEqual(situacao(serie({ last_episode_to_air: ep(0, 5) })), 'Aguardando');
   assert.strictEqual(situacao(serie({ status: 'Pilot' })), null);
   assert.strictEqual(situacao(serie({ status: undefined })), null);
 });
