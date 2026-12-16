@@ -961,10 +961,11 @@ function catTile(c, countLabel){
         <div class="movie-cat-name">${c.label}</div>
         <div class="movie-cat-meta">${countLabel}</div>
       </div>` : (c.label === 'Dramáticas' ? `
-      <div class="series-dramatic-meta">${c.count} séries • média ${Number(c.avg).toFixed(2)}</div>` : `
-      <div class="ticon">${CATEGORY_ICONS[c.label] || '🎬'}</div>
-      <div class="tname">${c.label}</div>
-      <div class="tmeta">${countLabel}</div>`));
+      <div class="series-dramatic-meta">${countLabel}</div>` : `
+      <div class="movie-cat-overlay">
+        <div class="movie-cat-name">${c.label}</div>
+        <div class="movie-cat-meta">${countLabel}</div>
+      </div>`));
     return `
       <div class="cat-tile cat-tile-img ${mediaType === 'filmes' ? 'movie-cat-tile' : ''} ${isReadyImage ? 'ready-cat-tile' : ''}" style="--tileaccent:${c.accent}" onclick="openCategoryHero('${c.key}')">
         <img src="${typeof img === 'string' ? img : img.tile}" alt="${c.label}" loading="${isReadyImage ? 'eager' : 'lazy'}">
