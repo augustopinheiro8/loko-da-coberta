@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="536" viewBox="0 0 290 268">
+<defs>
+  <radialGradient id="bgGlow" cx="50%" cy="30%" r="80%">
+    <stop offset="0%" stop-color="#3a0a0a"/>
+    <stop offset="55%" stop-color="#160404"/>
+    <stop offset="100%" stop-color="#040101"/>
+  </radialGradient>
+  <linearGradient id="fogGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ef4444" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#ef4444" stop-opacity="0.18"/>
+  </linearGradient>
+  <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#f4e9c9"/>
+    <stop offset="60%" stop-color="#cbb98a"/>
+    <stop offset="100%" stop-color="#8a7a52" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+  </filter>
+  <filter id="blur1"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+
+<rect width="290" height="268" fill="url(#bgGlow)"/>
+
+<!-- distant moon -->
+<circle cx="215" cy="55" r="30" fill="url(#moonGlow)" opacity="0.85"/>
+<circle cx="215" cy="55" r="16" fill="#efe3bf" opacity="0.9"/>
+
+<!-- drifting fog layers -->
+<ellipse cx="60" cy="190" rx="140" ry="30" fill="#ffffff" opacity="0.05" filter="url(#blur2)"/>
+<ellipse cx="200" cy="210" rx="160" ry="26" fill="#ffffff" opacity="0.05" filter="url(#blur2)"/>
+<ellipse cx="120" cy="235" rx="180" ry="22" fill="#ffffff" opacity="0.06" filter="url(#blur1)"/>
+
+<!-- twisted dead tree silhouette -->
+<g fill="#050202" opacity="0.95">
+  <path d="M40 268 L46 170 C44 150 30 140 22 120 M46 170 C48 152 62 145 70 128 M46 170 L50 130 C52 112 68 102 78 90 M50 130 C46 118 34 112 24 98 M78 90 C82 78 96 70 104 58 M78 90 C74 80 64 76 56 66"
+        stroke="#050202" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 268 L36 175 L30 268 Z"/>
+</g>
+
+<!-- second tree, smaller, right side -->
+<g fill="#050202" opacity="0.85">
+  <path d="M255 268 L250 205 C248 190 258 178 265 165 M250 205 C246 195 236 190 228 180" 
+        stroke="#050202" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- crows -->
+<g stroke="#0a0303" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.9">
+  <path d="M170 45 q8 -9 16 0 q8 -9 16 0"/>
+  <path d="M100 30 q6 -7 12 0 q6 -7 12 0"/>
+  <path d="M235 100 q5 -6 10 0 q5 -6 10 0"/>
+</g>
+
+<!-- old iron fence in foreground -->
+<g stroke="#020000" stroke-width="6" opacity="0.9">
+  <line x1="15" y1="268" x2="15" y2="222"/>
+  <line x1="45" y1="268" x2="45" y2="215"/>
+  <line x1="245" y1="268" x2="245" y2="220"/>
+  <line x1="272" y1="268" x2="272" y2="228"/>
+</g>
+<g stroke="#020000" stroke-width="3" opacity="0.9">
+  <path d="M15 222 L20 210 L25 222" fill="none"/>
+  <path d="M45 215 L50 202 L55 215" fill="none"/>
+  <path d="M245 220 L250 207 L255 220" fill="none"/>
+  <path d="M272 228 L277 215 L282 228" fill="none"/>
+</g>
+
+<!-- blood drip accents -->
+<g fill="#8a0f0f" opacity="0.55">
+  <path d="M255 0 q2 14 0 22 q-3 6 -3 -2 q0 -12 3 -20 Z"/>
+  <path d="M40 0 q2 10 0 16 q-2 4 -2 -2 q0 -8 2 -14 Z"/>
+</g>
+
+<!-- vignette -->
+<rect width="290" height="268" fill="url(#fogGrad)"/>
+<rect width="290" height="268" fill="#000000" opacity="0.18"/>
+<ellipse cx="145" cy="134" rx="200" ry="180" fill="none"/>
+
+<!-- grain texture overlay -->
+<rect width="290" height="268" filter="url(#grain)" opacity="0.5"/>
+</svg>
