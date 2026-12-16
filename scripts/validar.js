@@ -35,11 +35,12 @@ const categorias = ler('categorias.json');
 for (const tipo of ['series', 'filmes']) {
   const obras = ler(`${tipo}.json`);
   const cats = categorias && categorias[tipo];
-  if (categorias && !Array.isArray(cats)) erros.push(`categorias.json: falta a lista "${tipo}"`);
-  if (obras && !Array.isArray(obras)) erros.push(`${tipo}.json: deveria ser uma lista`);
-  if (!Array.isArray(obras) || !Array.isArray(cats)) continue;
+  const listaOk = l => Array.isArray(l) && l.length > 0;
+  if (!listaOk(cats)) erros.push(`categorias.json: lista "${tipo}" ausente ou vazia`);
+  if (!listaOk(obras)) erros.push(`${tipo}.json: deveria ser uma lista com títulos`);
+  if (!listaOk(obras) || !listaOk(cats)) continue;
 
-  const chaves = new Set(cats.map(c => c.key));
+  const rotulos = new Map(cats.map(c => [c.key, c.label]));
   const vistos = new Set();
   obras.forEach((o, i) => {
     const nome = `${tipo}[${i}] ${o.title}`;
@@ -50,7 +51,22 @@ for (const tipo of ['series', 'filmes']) {
     if (o.rating !== null && !(typeof o.rating === 'number' && o.rating >= 0 && o.rating <= 10)) {
       erros.push(`${nome}: rating inválido (${o.rating})`);
     }
-    if (!chaves.has(o.cat)) erros.push(`${nome}: categoria desconhecida (${o.cat})`);
+    if (!rotulos.has(o.cat)) erros.push(`${nome}: categoria desconhecida (${o.cat})`);
+    else if (o.catLabel !== rotulos.get(o.cat)) erros.push(`${nome}: catLabel difere da categoria (${o.catLabel})`);
+    for (const c of CAMPOS_TIPO[tipo]) {
+      if (o[c] !== null && !(Number.isInteger(o[c]) && o[c] >= 0)) erros.push(`${nome}: ${c} inválido (${o[c]})`);
+    }
+    // o site mostra os dois juntos: um sem o outro vira "null ep." ou "0h00"
+    const [a, b] = CAMPOS_TIPO[tipo];
+    if (o[a] !== null && o[b] === null) erros.push(`${nome}: tem ${a} mas não tem ${b}`);
+    if (typeof o.synopsis !== 'string') erros.push(`${nome}: synopsis deveria ser texto`);
+    if (o.streaming !== null && !(typeof o.streaming === 'string' && o.streaming.trim())) {
+      erros.push(`${nome}: streaming deveria ser null ou um nome`);
+    }
+    // o site insere estes textos como HTML, sem escapar
+    for (const c of ['title', 'synopsis', 'streaming', 'accent']) {
+      if (String(o[c]).includes('<')) erros.push(`${nome}: ${c} contém "<"`);
+    }
     if (vistos.has(o.title)) avisos.push(`${tipo}: título duplicado: ${o.title}`);
     vistos.add(o.title);
   });
@@ -68,7 +84,7 @@ for (const tipo of ['series', 'filmes']) {
 }
 
 const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
-const imagens = new Set(html.match(/img\/[\w\/-]+\.(?:webp|svg|png|jpg)/g) || []);
+const imagens = new Set(html.match(/(?<=["'])img\/[^"']+/g) || []);
 for (const img of imagens) if (!existeExato(img)) erros.push(`imagem não encontrada: ${img}`);
 console.log(`imagens citadas no index.html: ${imagens.size}`);
 

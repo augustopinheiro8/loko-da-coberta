@@ -687,7 +687,7 @@ body.welcome-open{overflow:hidden}
 
 <aside class="sidebar">
   <div class="logo brand-logo">
-    <img src="img/logo.webp" alt="Loko da Coberta">
+    <img src="img/logo.webp" width="1067" height="1184" alt="Loko da Coberta">
   </div>
 
   <div class="navlist" id="navlist">
@@ -1491,6 +1491,7 @@ async function carregar(){
   controles.forEach(el=>{ el.inert = true; });
   try{
     const [series, filmes, categorias] = await Promise.all(['series','filmes','categorias'].map(buscar));
+    if(![series, filmes, categorias?.series, categorias?.filmes].every(Array.isArray)) throw new Error('formato inválido em data/');
     SERIES_DATA = series;
     MOVIES_DATA = filmes;
     SERIES_CATS = categorias.series;
@@ -1500,7 +1501,7 @@ async function carregar(){
     goView('inicio');
   }catch(erro){
     console.error(erro);
-    root.innerHTML = `<div class="empty" role="alert">Não foi possível carregar a lista agora.<br><br><button class="btn primary" onclick="location.reload()">Tentar de novo</button></div>`;
+    root.innerHTML = `<div class="empty" role="alert">Não foi possível carregar a lista agora.<br><br><button class="btn primary" style="display:inline-flex" onclick="location.reload()">Tentar de novo</button></div>`;
   }
 }
 carregar();
