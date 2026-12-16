@@ -56,7 +56,10 @@ function exibido(tv) {
   if (!ultimo || !ultimo.season_number) return null;
   const noAr = temporadas(tv).filter(s => s.season_number <= ultimo.season_number);
   if (!noAr.length) return null;
-  const episodes = noAr.reduce((soma, s) => soma + (s.season_number === ultimo.season_number
+  // O TMDB às vezes erra datas e aponta como último um episódio do meio de uma temporada já encerrada.
+  const proximo = tv.next_episode_to_air;
+  const encerrada = tv.status === 'Ended' || (proximo && proximo.season_number > ultimo.season_number);
+  const episodes = noAr.reduce((soma, s) => soma + (!encerrada && s.season_number === ultimo.season_number
     ? Math.min(ultimo.episode_number, s.episode_count) // alguns animes usam numeração corrida
     : s.episode_count), 0);
   return { seasons: noAr.length, episodes };

@@ -19,6 +19,10 @@ test('exibido: no meio da temporada conta só os episódios exibidos', () => {
 test('exibido: numeração corrida não infla a soma', () => {
   assert.deepStrictEqual(exibido(serie({ last_episode_to_air: ep(2, 1100) })), { seasons: 2, episodes: 16 });
 });
+test('exibido: temporada encerrada conta inteira mesmo com data errada na fonte', () => {
+  assert.deepStrictEqual(exibido(serie({ last_episode_to_air: ep(2, 1), next_episode_to_air: ep(3, 1) })), { seasons: 2, episodes: 16 });
+  assert.deepStrictEqual(exibido(serie({ status: 'Ended', last_episode_to_air: ep(2, 1) })), { seasons: 2, episodes: 16 });
+});
 test('exibido: sem episódio exibido ou só especial, não opina', () => {
   assert.strictEqual(exibido(serie({ last_episode_to_air: null })), null);
   assert.strictEqual(exibido(serie({ last_episode_to_air: ep(0, 2) })), null);
