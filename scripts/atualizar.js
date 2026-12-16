@@ -1,7 +1,7 @@
 // Rodada diária. Uso: node --env-file-if-exists=.env scripts/atualizar.js [--simular] [--aceitar-perdas]
 const { tmdb, notasImdb, emParalelo } = require('./fontes');
 const { ler, gravar, recalcular } = require('./dados');
-const { SAIU, PLATAFORMAS, exibido, situacao, plataforma, confirmar } = require('./regras');
+const { SAIU, PLATAFORMAS, EXTRAS, exibido, situacao, plataforma, confirmar } = require('./regras');
 
 const LIMITE = 0.10; // acima disso o problema provavelmente é da fonte, não dos títulos
 const MIN_VOTOS = 100;
@@ -61,7 +61,7 @@ async function rodada(dados, fontes, hoje, { aceitarPerdas = false } = {}) {
 
     const ofertas = ['flatrate', 'free', 'ads'].flatMap(t => (br && br[t]) || []).map(o => o.provider_name);
     if (!br && obra.streaming) avisos.push(`${obra.title}: sem registro no Brasil, mantido ${obra.streaming}`);
-    if (ofertas.length && !ofertas.some(n => Object.hasOwn(PLATAFORMAS, n))) {
+    if (ofertas.length && !ofertas.some(n => Object.hasOwn(PLATAFORMAS, n) || Object.hasOwn(EXTRAS, n))) {
       avisos.push(`${obra.title}: só em provedores fora do mapa (${[...new Set(ofertas)].join(', ')})`);
     }
 

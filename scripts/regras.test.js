@@ -58,6 +58,13 @@ test('plataforma: nomes novos da Apple e da Paramount', () => {
   assert.strictEqual(plataforma('Apple TV+', { flatrate: [p('Apple TV', 1)] }), 'Apple TV+');
   assert.strictEqual(plataforma(null, { flatrate: [p('Paramount Plus Premium', 1)] }), 'Paramount+');
 });
+test('plataforma: serviço extra só aparece quando nenhum principal tem', () => {
+  const telecine = p('Telecine Amazon Channel', 0);
+  assert.strictEqual(plataforma('Netflix', { flatrate: [telecine] }), 'Telecine');
+  assert.strictEqual(plataforma(null, { flatrate: [telecine, p('Netflix', 9)] }), 'Netflix');
+  assert.strictEqual(plataforma('Telecine', { flatrate: [telecine, p('Netflix', 9)] }), 'Netflix');
+  assert.strictEqual(plataforma('Telecine', { flatrate: [p('Looke', 0), telecine] }), 'Telecine');
+});
 test('plataforma: só provedor fora do mapa não vira "saiu"', () => {
   assert.strictEqual(plataforma('History', { flatrate: [p('Xpto', 1)] }), 'History');
 });

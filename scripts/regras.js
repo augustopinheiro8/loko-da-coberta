@@ -2,7 +2,7 @@
 const SAIU = 'Saiu do catálogo dos streamings';
 const SITUACOES = ['Finalizada', 'Cancelada', 'Em exibição', 'Renovada', 'Aguardando'];
 
-// Nome no TMDB -> nome no site. Canais revendidos (ex.: "... Amazon Channel") ficam de fora de propósito.
+// Nome no TMDB -> nome no site. Revenda de serviço principal (ex.: "HBO Max Amazon Channel") fica de fora de propósito.
 const PLATAFORMAS = {
   'Netflix': 'Netflix',
   'Netflix Standard with Ads': 'Netflix',
@@ -19,6 +19,33 @@ const PLATAFORMAS = {
   'Paramount+': 'Paramount+',
   'Globoplay': 'Globoplay',
   'Crunchyroll': 'Crunchyroll',
+};
+
+// Só entram quando nenhum serviço principal tem o título.
+const EXTRAS = {
+  'Telecine Amazon Channel': 'Telecine',
+  'Universal+ Amazon Channel': 'Universal+',
+  'Mercado Play': 'Mercado Play',
+  'Claro tv+': 'Claro tv+',
+  'Claro video': 'Claro video',
+  'MGM Plus Amazon Channel': 'MGM+',
+  'MGM+ Apple TV Channel': 'MGM+',
+  'Sony One Amazon Channel': 'Sony One',
+  'Diamond Films Amazon Channel': 'Diamond Films',
+  'Lionsgate+ Amazon Channel': 'Lionsgate+',
+  'Looke': 'Looke',
+  'Looke Amazon Channel': 'Looke',
+  'Univer Video': 'Univer Video',
+  'Oldflix': 'Oldflix',
+  'NetMovies': 'NetMovies',
+  'MUBI': 'MUBI',
+  'MUBI Amazon Channel': 'MUBI',
+  'Pluto TV': 'Pluto TV',
+  'Plex': 'Plex',
+  'Runtime': 'Runtime',
+  'Cindie Amazon Channel': 'Cindie',
+  'Belas Artes à La Carte': 'Belas Artes à La Carte',
+  'Doc Canal Brasil Amazon Channel': 'Canal Brasil',
 };
 
 const temporadas = tv => (tv.seasons || []).filter(s => s.season_number > 0);
@@ -51,10 +78,12 @@ function situacao(tv) {
 function plataforma(atual, br) {
   if (!br) return atual; // sem registro no Brasil: a fonte não sabe, não é prova de que saiu
   const ofertas = ['flatrate', 'free', 'ads'].flatMap(tipo => br[tipo] || []);
-  const nomes = ofertas
-    .filter(o => Object.hasOwn(PLATAFORMAS, o.provider_name))
+  const nomesEm = mapa => ofertas
+    .filter(o => Object.hasOwn(mapa, o.provider_name))
     .sort((a, b) => a.display_priority - b.display_priority)
-    .map(o => PLATAFORMAS[o.provider_name]);
+    .map(o => mapa[o.provider_name]);
+  const principais = nomesEm(PLATAFORMAS);
+  const nomes = principais.length ? principais : nomesEm(EXTRAS);
   if (nomes.includes(atual)) return atual;
   if (nomes.length) return nomes[0];
   if (ofertas.length || atual === null) return atual; // há oferta que não reconhecemos: não afirmar que saiu
@@ -73,4 +102,4 @@ function confirmar(pendentes, chave, valor, hoje) {
   return true;
 }
 
-module.exports = { SAIU, SITUACOES, PLATAFORMAS, exibido, situacao, plataforma, confirmar };
+module.exports = { SAIU, SITUACOES, PLATAFORMAS, EXTRAS, exibido, situacao, plataforma, confirmar };
