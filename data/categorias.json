@@ -4,11 +4,11 @@
 {"key":"medicos","label":"Médicos","accent":"#5eead4","count":5,"avg":8.1},
 {"key":"advogados","label":"Advogados","accent":"#eab676","count":9,"avg":8.22},
 {"key":"espionagem","label":"Espionagem","accent":"#fb7185","count":13,"avg":7.91},
-{"key":"apocaliptica","label":"Apocalíptica","accent":"#fb923c","count":13,"avg":7.64},
+{"key":"apocaliptica","label":"Apocalíptica","accent":"#fb923c","count":12,"avg":7.73},
 {"key":"comedia","label":"Comédia","accent":"#fbbf24","count":21,"avg":8.12},
 {"key":"miniseries","label":"MiniSéries","accent":"#c4b5fd","count":16,"avg":8.42},
 {"key":"misterio","label":"Mistério","accent":"#a5b4fc","count":9,"avg":8.39},
-{"key":"ficcao","label":"Ficção","accent":"#67e8f9","count":14,"avg":8.04},
+{"key":"ficcao","label":"Ficção","accent":"#67e8f9","count":13,"avg":8.08},
 {"key":"politica","label":"Política","accent":"#93c5fd","count":6,"avg":8.47},
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":8.32},
 {"key":"assassinos","label":"Assassinos","accent":"#f87171","count":6,"avg":8.32},
@@ -37,7 +37,7 @@
 {"key":"fantasia","label":"Fantasia","accent":"#a78bfa","count":23,"avg":7.49},
 {"key":"suspence","label":"Suspence/Mistério","accent":"#94a3b8","count":14,"avg":7.64},
 {"key":"comedia_dramatica","label":"Comedia Dramatica","accent":"#fcd34d","count":24,"avg":7.48},
-{"key":"policial","label":"Policial","accent":"#38bdf8","count":13,"avg":6.88},
+{"key":"policial","label":"Policial","accent":"#38bdf8","count":11,"avg":6.61},
 {"key":"aventura","label":"Aventura","accent":"#22c55e","count":9,"avg":7.02},
 {"key":"nacionais","label":"Nacionais","accent":"#22c55e","count":21,"avg":7.25}
 ]
