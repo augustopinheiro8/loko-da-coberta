@@ -1,0 +1,73 @@
+// Regras do robô diário: funções puras, sem rede.
+const SAIU = 'Saiu do catálogo dos streamings';
+const SITUACOES = ['Finalizada', 'Cancelada', 'Em exibição', 'Renovada', 'Aguardando'];
+
+// Nome no TMDB -> nome no site. Canais revendidos (ex.: "... Amazon Channel") ficam de fora de propósito.
+const PLATAFORMAS = {
+  'Netflix': 'Netflix',
+  'Netflix Standard with Ads': 'Netflix',
+  'Amazon Prime Video': 'Prime Video',
+  'Amazon Prime Video with Ads': 'Prime Video',
+  'HBO Max': 'HBO Max',
+  'Max': 'HBO Max',
+  'Disney Plus': 'Disney+',
+  'Apple TV+': 'Apple TV+',
+  'Apple TV Plus': 'Apple TV+',
+  'Paramount Plus': 'Paramount+',
+  'Paramount+': 'Paramount+',
+  'Globoplay': 'Globoplay',
+  'Crunchyroll': 'Crunchyroll',
+};
+
+const temporadas = tv => (tv.seasons || []).filter(s => s.season_number > 0);
+
+// Temporadas e episódios já exibidos, sem especiais; null quando o TMDB não permite saber.
+function exibido(tv) {
+  const ultimo = tv.last_episode_to_air;
+  if (!ultimo || !ultimo.season_number) return null;
+  const noAr = temporadas(tv).filter(s => s.season_number <= ultimo.season_number);
+  if (!noAr.length) return null;
+  const episodes = noAr.reduce((soma, s) => soma + (s.season_number === ultimo.season_number
+    ? Math.min(ultimo.episode_number, s.episode_count) // alguns animes usam numeração corrida
+    : s.episode_count), 0);
+  return { seasons: noAr.length, episodes };
+}
+
+function situacao(tv) {
+  if (tv.status === 'Ended') return 'Finalizada';
+  if (tv.status === 'Canceled' || tv.status === 'Cancelled') return 'Cancelada';
+  if (tv.status !== 'Returning Series') return null;
+  const ultima = tv.last_episode_to_air ? tv.last_episode_to_air.season_number : 0;
+  const proximo = tv.next_episode_to_air;
+  if (proximo && proximo.season_number === ultima) return 'Em exibição';
+  if (proximo || temporadas(tv).some(s => s.season_number > ultima)) return 'Renovada';
+  // "Returning Series" só quer dizer que não acabou; não é renovação.
+  return 'Aguardando';
+}
+
+// Plataforma que o site deveria mostrar, dada a oferta do TMDB para o Brasil.
+function plataforma(atual, br) {
+  const ofertas = ['flatrate', 'free', 'ads'].flatMap(tipo => (br && br[tipo]) || []);
+  const nomes = ofertas
+    .filter(o => Object.hasOwn(PLATAFORMAS, o.provider_name))
+    .sort((a, b) => a.display_priority - b.display_priority)
+    .map(o => PLATAFORMAS[o.provider_name]);
+  if (nomes.includes(atual)) return atual;
+  if (nomes.length) return nomes[0];
+  if (ofertas.length || atual === null) return atual; // há oferta que não reconhecemos: não afirmar que saiu
+  return SAIU;
+}
+
+// true só quando o mesmo valor aparece em dois dias diferentes. Altera `pendentes`.
+function confirmar(pendentes, chave, valor, hoje) {
+  const p = pendentes[chave];
+  if (!p || p.valor !== valor) {
+    pendentes[chave] = { valor, desde: hoje };
+    return false;
+  }
+  if (p.desde >= hoje) return false;
+  delete pendentes[chave];
+  return true;
+}
+
+module.exports = { SAIU, SITUACOES, PLATAFORMAS, exibido, situacao, plataforma, confirmar };
