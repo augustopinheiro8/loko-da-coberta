@@ -49,10 +49,14 @@ test('plataforma: grátis e com anúncios contam; aluguel e compra não', () => 
   assert.strictEqual(plataforma(null, { ads: [p('Netflix Standard with Ads', 1)] }), 'Netflix');
   assert.strictEqual(plataforma('Netflix', { rent: [p('Netflix', 1)], buy: [p('Netflix', 1)] }), SAIU);
 });
-test('plataforma: sem oferta', () => {
-  assert.strictEqual(plataforma('Netflix', undefined), SAIU);
+test('plataforma: sem registro no Brasil é "não sei", não "saiu"', () => {
+  assert.strictEqual(plataforma('Netflix', undefined), 'Netflix');
   assert.strictEqual(plataforma(SAIU, undefined), SAIU);
   assert.strictEqual(plataforma(null, undefined), null);
+});
+test('plataforma: nomes novos da Apple e da Paramount', () => {
+  assert.strictEqual(plataforma('Apple TV+', { flatrate: [p('Apple TV', 1)] }), 'Apple TV+');
+  assert.strictEqual(plataforma(null, { flatrate: [p('Paramount Plus Premium', 1)] }), 'Paramount+');
 });
 test('plataforma: só provedor fora do mapa não vira "saiu"', () => {
   assert.strictEqual(plataforma('History', { flatrate: [p('Xpto', 1)] }), 'History');

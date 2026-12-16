@@ -7,6 +7,7 @@ const { SAIU } = require('./regras');
 
 const HOJE = '2026-12-16';
 const netflix = { flatrate: [{ provider_name: 'Netflix', display_priority: 1 }] };
+const soAluguel = { rent: [{ provider_name: 'Amazon Video', display_priority: 1 }] };
 const filme = (n, extra) => ({ title: `F${n}`, rating: 7, cat: 'x', streaming: 'Netflix', tmdb_id: n, imdb_id: `tt${n}`, ...extra });
 const serie = extra => ({ title: 'S1', rating: 8, cat: 'y', streaming: 'Netflix', seasons: 1, episodes: 8, tmdb_id: 1, imdb_id: 'tt900', ...extra });
 const tv = extra => ({
@@ -45,7 +46,7 @@ test('não reduz temporadas nem episódios: só relata', async () => {
 });
 test('"saiu do catálogo" só após duas rodadas em dias diferentes', async () => {
   const d = base(vinte());
-  const f = fontes({ 'movie/3': null });
+  const f = fontes({ 'movie/3': soAluguel });
   await rodada(d, f, HOJE);
   assert.strictEqual(d.filmes[2].streaming, 'Netflix');
   await rodada(d, f, '2026-12-17');
@@ -53,9 +54,9 @@ test('"saiu do catálogo" só após duas rodadas em dias diferentes', async () =
 });
 test('oscilação de um dia não conta como primeira confirmação', async () => {
   const d = base(vinte());
-  await rodada(d, fontes({ 'movie/3': null }), HOJE);
+  await rodada(d, fontes({ 'movie/3': soAluguel }), HOJE);
   await rodada(d, fontes(), '2026-12-17');
-  await rodada(d, fontes({ 'movie/3': null }), '2026-12-18');
+  await rodada(d, fontes({ 'movie/3': soAluguel }), '2026-12-18');
   assert.strictEqual(d.filmes[2].streaming, 'Netflix');
 });
 test('plataforma null é preenchida na hora', async () => {
@@ -81,7 +82,7 @@ test('aborta sem alterar nada se a fonte falhar em massa', async () => {
 test('aborta se muitos perderiam a plataforma; aceita com liberação explícita', async () => {
   const d = base(vinte());
   const antes = structuredClone(d);
-  const vazios = fontes(Object.fromEntries([1, 2, 3, 4].map(n => [`movie/${n}`, null])));
+  const vazios = fontes(Object.fromEntries([1, 2, 3, 4].map(n => [`movie/${n}`, soAluguel])));
   assert.match((await rodada(d, vazios, HOJE)).abortou, /perderiam/);
   assert.deepStrictEqual(d, antes);
   assert.strictEqual((await rodada(d, vazios, HOJE, { aceitarPerdas: true })).abortou, null);

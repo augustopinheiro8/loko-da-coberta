@@ -60,6 +60,7 @@ async function rodada(dados, fontes, hoje, { aceitarPerdas = false } = {}) {
     else if (obra.streaming === null || confirmar(pendentes, chave, streaming, hoje)) mudar(obra, 'streaming', streaming);
 
     const ofertas = ['flatrate', 'free', 'ads'].flatMap(t => (br && br[t]) || []).map(o => o.provider_name);
+    if (!br && obra.streaming) avisos.push(`${obra.title}: sem registro no Brasil, mantido ${obra.streaming}`);
     if (ofertas.length && !ofertas.some(n => Object.hasOwn(PLATAFORMAS, n))) {
       avisos.push(`${obra.title}: só em provedores fora do mapa (${[...new Set(ofertas)].join(', ')})`);
     }

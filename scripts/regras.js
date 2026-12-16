@@ -11,9 +11,11 @@ const PLATAFORMAS = {
   'HBO Max': 'HBO Max',
   'Max': 'HBO Max',
   'Disney Plus': 'Disney+',
+  'Apple TV': 'Apple TV+', // a loja (aluguel) aparece como "Apple TV Store"
   'Apple TV+': 'Apple TV+',
   'Apple TV Plus': 'Apple TV+',
   'Paramount Plus': 'Paramount+',
+  'Paramount Plus Premium': 'Paramount+',
   'Paramount+': 'Paramount+',
   'Globoplay': 'Globoplay',
   'Crunchyroll': 'Crunchyroll',
@@ -47,7 +49,8 @@ function situacao(tv) {
 
 // Plataforma que o site deveria mostrar, dada a oferta do TMDB para o Brasil.
 function plataforma(atual, br) {
-  const ofertas = ['flatrate', 'free', 'ads'].flatMap(tipo => (br && br[tipo]) || []);
+  if (!br) return atual; // sem registro no Brasil: a fonte não sabe, não é prova de que saiu
+  const ofertas = ['flatrate', 'free', 'ads'].flatMap(tipo => br[tipo] || []);
   const nomes = ofertas
     .filter(o => Object.hasOwn(PLATAFORMAS, o.provider_name))
     .sort((a, b) => a.display_priority - b.display_priority)
