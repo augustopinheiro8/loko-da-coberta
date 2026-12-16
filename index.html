@@ -681,6 +681,9 @@ body.welcome-open{overflow:hidden}
 .home-loko-hero{background:radial-gradient(circle at 85% 25%,rgba(245,183,0,.16),transparent 55%),#0a0a0a}
 .theme-row{display:none}
 @media (max-width:860px){.home-loko-hero{min-height:auto}}
+.d-situacao{font:700 12px/16px 'JetBrains Mono',monospace;margin:4px 0 -20px} /* margem negativa: não desalinha dos episódios */
+.creditos{display:block;margin-top:10px}
+.creditos a{color:inherit}
 </style>
 </head>
 <body>
@@ -741,7 +744,8 @@ body.welcome-open{overflow:hidden}
   <div id="view-root"></div>
 
   <footer class="page-footer">
-    <span>⚠ Notas do IMDB e plataformas de streaming consultadas manualmente — séries podem mudar de catálogo ou sair do streaming a qualquer momento, então vale confirmar no app antes de assistir.</span>
+    <span>⚠ Filmes e séries podem mudar de catálogo ou sair do streaming a qualquer momento, então vale confirmar no app antes de assistir. <span id="atualizadoEm"></span></span>
+    <span class="creditos">Onde assistir: dados da <a href="https://www.justwatch.com/br" target="_blank" rel="noopener">JustWatch</a>, via <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Notas: Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noopener">IMDb</a>. Used with permission.</span>
   </footer>
 
 </div>
@@ -884,6 +888,14 @@ const PLATFORM_COLORS = {
   "Crunchyroll": "#f47521",
 };
 
+const CORES_SITUACAO = {
+  "Finalizada": "#ff6b6b",
+  "Cancelada": "#ff6b6b",
+  "Em exibição": "#facc15",
+  "Renovada": "#4ade80",
+  "Aguardando": "#a1a1aa",
+};
+
 function DATA(){ return mediaType === 'series' ? SERIES_DATA : MOVIES_DATA; }
 function CATS(){ return mediaType === 'series' ? SERIES_CATS : MOVIES_CATS; }
 function noun(cap){
@@ -1003,7 +1015,7 @@ function renderInicio(){
     <div class="home-loko-section section-head"><h2>Destaques do seu ranking</h2><span class="link" onclick="goView('explorar')">Ver todos →</span></div>
     <div class="top3">
       ${top3.map((t,i)=>`
-        <div class="tcard" style="--cardaccent:${t.accent}" onclick="openDetail('${t.title.replace(/'/g,"\'")}')">
+        <div class="tcard" style="--cardaccent:${t.accent}" onclick="openDetail('${t.title.replace(/'/g,"\\'")}')">
           <div class="rankbadge">${i+1}</div>
           <h4>${t.title}</h4>
           <div class="sc">★ ${t.rating.toFixed(1)}</div>
@@ -1121,11 +1133,11 @@ function renderOndeAssistir(){
     root.innerHTML = `
       <p class="eyebrow">Onde assistir</p>
       <h1>Su${mediaType==='series'?'as':'eus'} ${nounPlural()} <span class="thin">por plataforma</span></h1>
-      <p class="lead">Baseado no meu conhecimento geral — catálogos mudam o tempo todo, então vale confirmar no app antes de maratonar.</p>
+      <p class="lead">Catálogos do Brasil conferidos todo dia. Mesmo assim, vale confirmar no app antes de maratonar.</p>
       <div class="cat-grid" style="margin-top:26px">
         ${order.map(p=>{
           const color = PLATFORM_COLORS[p] || '#7fa89c';
-          return `<div class="cat-tile" style="--tileaccent:${color}" onclick="openStream('${p.replace(/'/g,"\'")}')">
+          return `<div class="cat-tile" style="--tileaccent:${color}" onclick="openStream('${p.replace(/'/g,"\\'")}')">
             <div class="tname">${p}</div>
             <div class="tmeta">${platforms[p]} ${platforms[p]===1?noun():nounPlural()}</div>
           </div>`;
@@ -1380,7 +1392,7 @@ function openDetail(title){
   if(!item) return;
   const isFav = favorites.has(favKey(item.title));
   const secondStat = mediaType === 'series'
-    ? `<div><div class="d-score" style="font-size:22px">${item.seasons!==null ? item.seasons : '?'}</div><div class="d-status">temporada${item.seasons===1?'':'s'}</div></div>
+    ? `<div><div class="d-score" style="font-size:22px">${item.seasons!==null ? item.seasons : '?'}</div><div class="d-status">temporada${item.seasons===1?'':'s'}</div>${item.situacao ? `<div class="d-situacao" style="color:${CORES_SITUACAO[item.situacao]}">${item.situacao}</div>` : ''}</div>
        <div><div class="d-score" style="font-size:22px">${item.episodes!==null ? item.episodes : '?'}</div><div class="d-status">episódios</div></div>`
     : `<div><div class="d-score" style="font-size:22px">${item.year || '?'}</div><div class="d-status">ano</div></div>
        <div><div class="d-score" style="font-size:22px">${item.duration ? Math.floor(item.duration/60)+'h'+String(item.duration%60).padStart(2,'0') : '?'}</div><div class="d-status">duração</div></div>`;
@@ -1401,11 +1413,11 @@ function openDetail(title){
       </div>
       ${secondStat}
       <div class="d-actions">
-        <button class="btn primary" onclick="toggleFav('${item.title.replace(/'/g,"\'")}')">${isFav?'♥ Remover dos favoritos':'♡ Favoritar'}</button>
+        <button class="btn primary" onclick="toggleFav(this.closest('#detailBox').querySelector('h2').textContent)">${isFav?'♥ Remover dos favoritos':'♡ Favoritar'}</button>
       </div>
     </div>
     <p class="d-synopsis">${item.synopsis}</p>
-    <p class="note">Nota consultada manualmente no IMDB · sinopse resumida por mim ${mediaType==='series' ? '· temporadas/episódios aproximados' : ''}.</p>
+    <p class="note">Nota do IMDb · sinopse resumida por mim${mediaType==='series' ? ' · temporadas e episódios já exibidos' : ''}.</p>
   `;
   document.getElementById('overlay').classList.add('show');
 }
@@ -1506,6 +1518,11 @@ async function carregar(){
   }
 }
 carregar();
+
+// Só informativo: se falhar, a data simplesmente não aparece.
+fetch('data/robo.json', {cache:'no-cache'}).then(r=>r.json()).then(({atualizado_em})=>{
+  if(atualizado_em) document.getElementById('atualizadoEm').textContent = `Atualizado em ${atualizado_em.split('-').reverse().join('/')}.`;
+}).catch(()=>{});
 
 </script>
 

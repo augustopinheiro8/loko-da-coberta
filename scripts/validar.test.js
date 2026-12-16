@@ -20,6 +20,11 @@ const CASOS = {
   'duration null com year': [d => { d.filmes[0].year = 2000; d.filmes[0].duration = null; }, 1],
   'catLabel errado': [d => { d.filmes[0].catLabel = 'Outra'; }, 1],
   'HTML no título': [d => { d.filmes[0].title = '<b>x</b>'; }, 1],
+  'situacao fora da lista': [d => { d.series[0].situacao = 'Acabou'; }, 1],
+  'sem tmdb_id': [d => { delete d.filmes[0].tmdb_id; }, 1],
+  'tmdb_id repetido': [d => { d.filmes[0].tmdb_id = d.filmes[1].tmdb_id = 5; }, 1],
+  'tmdb_id igual em filme e série': [d => { d.filmes[0].tmdb_id = d.series[0].tmdb_id = 999999999; }, 0],
+  'imdb_id inválido': [d => { d.filmes[0].imdb_id = '123'; }, 1],
   'imagem com acento inexistente': [d => { d.html += '"img/filmes/ação.webp"'; }, 1],
 };
 

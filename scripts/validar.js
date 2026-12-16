@@ -1,12 +1,13 @@
 // Valida data/*.json e as imagens citadas no index.html. Uso: node scripts/validar.js [pasta]
 const fs = require('fs');
 const path = require('path');
+const { SITUACOES } = require('./regras');
 
 const raiz = process.argv[2] || path.join(__dirname, '..');
 const erros = [];
 const avisos = [];
 
-const CAMPOS = ['title', 'rating', 'cat', 'catLabel', 'accent', 'synopsis', 'streaming'];
+const CAMPOS = ['title', 'rating', 'cat', 'catLabel', 'accent', 'synopsis', 'streaming', 'tmdb_id', 'imdb_id'];
 const CAMPOS_TIPO = {
   series: ['seasons', 'episodes'],
   filmes: ['year', 'duration', 'oscars'],
@@ -42,6 +43,7 @@ for (const tipo of ['series', 'filmes']) {
 
   const rotulos = new Map(cats.map(c => [c.key, c.label]));
   const vistos = new Set();
+  const ids = new Set();
   obras.forEach((o, i) => {
     const nome = `${tipo}[${i}] ${o.title}`;
     for (const c of [...CAMPOS, ...CAMPOS_TIPO[tipo]]) {
@@ -66,6 +68,13 @@ for (const tipo of ['series', 'filmes']) {
     // o site insere estes textos como HTML, sem escapar
     for (const c of ['title', 'synopsis', 'streaming', 'accent']) {
       if (String(o[c]).includes('<')) erros.push(`${nome}: ${c} contém "<"`);
+    }
+    if (o.tmdb_id !== null && !(Number.isInteger(o.tmdb_id) && o.tmdb_id > 0)) erros.push(`${nome}: tmdb_id inválido (${o.tmdb_id})`);
+    if (o.tmdb_id !== null && ids.has(o.tmdb_id)) erros.push(`${nome}: tmdb_id repetido (${o.tmdb_id})`);
+    ids.add(o.tmdb_id);
+    if (o.imdb_id !== null && !/^tt\d+$/.test(o.imdb_id)) erros.push(`${nome}: imdb_id inválido (${o.imdb_id})`);
+    if (tipo === 'series' && o.situacao !== null && !SITUACOES.includes(o.situacao)) {
+      erros.push(`${nome}: situacao inválida (${o.situacao})`);
     }
     if (vistos.has(o.title)) avisos.push(`${tipo}: título duplicado: ${o.title}`);
     vistos.add(o.title);
