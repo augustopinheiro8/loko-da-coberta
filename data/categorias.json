@@ -1,6 +1,6 @@
 {
 "series": [
-{"key":"crimes","label":"Investigação/Crimes","accent":"#7dd3fc","count":32,"avg":7.81},
+{"key":"crimes","label":"Investigação/Crimes","accent":"#7dd3fc","count":33,"avg":7.79},
 {"key":"medicos","label":"Médicos","accent":"#5eead4","count":5,"avg":8.4},
 {"key":"advogados","label":"Advogados","accent":"#eab676","count":9,"avg":8.29},
 {"key":"espionagem","label":"Espionagem","accent":"#fb7185","count":13,"avg":7.94},
