@@ -76,6 +76,20 @@
     "dur": 150
    },
    {
+    "id": 1620662,
+    "t": "Os Campeões",
+    "gen": [
+     "Comédia",
+     "Drama"
+    ],
+    "p": "/drP9mZNl71RjIkQC5ga5OQzKEdK.jpg",
+    "b": "/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
+    "sin": "Um treinador de basquete egocêntrico precisa treinar um time amador de jogadores com deficiência intelectual e acaba aprendendo o verdadeiro significado do sucesso.",
+    "data": "2026-12-15",
+    "onde": "Netflix",
+    "dur": 107
+   },
+   {
     "id": 1559982,
     "t": "Uma Pitada de Açúcar",
     "gen": [
@@ -121,20 +135,6 @@
     "data": "2026-12-14",
     "onde": "MGM+",
     "dur": 112
-   },
-   {
-    "id": 1620662,
-    "t": "Os Campeões",
-    "gen": [
-     "Comédia",
-     "Drama"
-    ],
-    "p": "/drP9mZNl71RjIkQC5ga5OQzKEdK.jpg",
-    "b": "/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
-    "sin": "Um treinador de basquete egocêntrico precisa treinar um time amador de jogadores com deficiência intelectual e acaba aprendendo o verdadeiro significado do sucesso.",
-    "data": "2026-12-15",
-    "onde": "Netflix",
-    "dur": 107
    },
    {
     "id": 940009,
