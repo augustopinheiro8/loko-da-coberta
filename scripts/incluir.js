@@ -1,17 +1,17 @@
 // Inclui um título no catálogo, a pedido do formulário do n8n.
-// Uso: PEDIDO='{"tipo":"movie","tmdb_id":841,"categoria":"ficção","sinopse":"...","oscars":null}' node --env-file-if-exists=.env scripts/incluir.js [--simular]
+// Uso: PEDIDO='{"tipo":"movie","tmdb_id":841,"categoria":"ficção","sinopse":"..."}' node --env-file-if-exists=.env scripts/incluir.js [--simular]
 const { tmdb, notasImdb } = require('./fontes');
 const { ler, gravar, recalcular } = require('./dados');
+const { oscars } = require('./oscars');
 const { exibido, situacao, plataforma } = require('./regras');
 
 const MIN_VOTOS = 100; // mesmo corte da rodada diária
 
 // Altera `dados` no lugar. Qualquer dúvida vira erro e nada é gravado.
 async function incluir(pedido, dados, fontes) {
-  const { tipo, tmdb_id, categoria, oscars = null } = pedido;
+  const { tipo, tmdb_id, categoria } = pedido;
   if (!['movie', 'tv'].includes(tipo)) throw new Error(`tipo inválido: ${tipo}`);
   if (!Number.isInteger(tmdb_id) || tmdb_id <= 0) throw new Error(`código do TMDB inválido: ${tmdb_id}`);
-  if (oscars !== null && !(Number.isInteger(oscars) && oscars >= 0 && oscars <= 15)) throw new Error(`número de Oscars inválido: ${oscars}`);
 
   const lista = tipo === 'tv' ? 'series' : 'filmes';
   const cat = dados.categorias[lista].find(c => c.key === categoria);
@@ -42,7 +42,10 @@ async function incluir(pedido, dados, fontes) {
     Object.assign(obra, visto, { tmdb_id, imdb_id, situacao: situacao(i) });
   } else {
     if (!i.runtime) throw new Error(`o TMDB ainda não informa a duração de ${title}`);
-    Object.assign(obra, { year: ano, duration: i.runtime, oscars, tmdb_id, imdb_id });
+    const en = await fontes.tmdb(`/movie/${tmdb_id}`, { language: 'en-US' });
+    const vitorias = await fontes.oscars({ imdb_id, titulos: [en.title, i.original_title], ano })
+      .catch(e => { console.log(`AVISO Oscars não confirmados (${e.message})`); return null; });
+    Object.assign(obra, { year: ano, duration: i.runtime, oscars: vitorias, tmdb_id, imdb_id });
   }
   dados[lista].push(obra);
   recalcular(dados.categorias, dados);
@@ -51,7 +54,7 @@ async function incluir(pedido, dados, fontes) {
 
 async function main() {
   const dados = { series: ler('series'), filmes: ler('filmes'), categorias: ler('categorias') };
-  const obra = await incluir(JSON.parse(process.env.PEDIDO || '{}'), dados, { tmdb, notasImdb });
+  const obra = await incluir(JSON.parse(process.env.PEDIDO || '{}'), dados, { tmdb, notasImdb, oscars });
   const simular = process.argv.includes('--simular');
   console.log(simular ? 'SIMULAÇÃO, nada foi gravado:' : 'Incluído:', obra);
   if (!simular) gravar(dados);
