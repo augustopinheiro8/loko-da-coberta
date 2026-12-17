@@ -1,5 +1,6 @@
 // Rodada diária. Uso: node --env-file-if-exists=.env scripts/atualizar.js [--simular] [--aceitar-perdas]
 const { tmdb, notasImdb, emParalelo } = require('./fontes');
+const { completar, baixarLista, naWikidata } = require('./oscars');
 const { ler, gravar, recalcular } = require('./dados');
 const { SAIU, PLATAFORMAS, EXTRAS, exibido, situacao, plataforma, confirmar } = require('./regras');
 
@@ -99,6 +100,11 @@ async function main() {
   const dados = { series: ler('series'), filmes: ler('filmes'), categorias: ler('categorias'), robo: ler('robo') };
   const hoje = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
   const r = await rodada(dados, { tmdb, notasImdb }, hoje, { aceitarPerdas: process.argv.includes('--aceitar-perdas') });
+  if (!r.abortou) {
+    const faltavam = dados.filmes.filter(f => f.oscars === null);
+    r.avisos.push(...await completar(dados.filmes, { tmdb, baixarLista, naWikidata }));
+    r.mudancas.push(...faltavam.filter(f => f.oscars !== null).map(f => `${f.title}: oscars (vazio) → ${f.oscars}`));
+  }
   console.log(`Rodada de ${hoje}${simular ? ' (simulação)' : ''}`);
   console.log(`\nMudanças: ${r.mudancas.length}`);
   r.mudancas.forEach(m => console.log(' ', m));

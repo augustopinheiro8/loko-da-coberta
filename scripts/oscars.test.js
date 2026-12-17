@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { lerLista, contar } = require('./oscars');
+const { lerLista, contar, completar } = require('./oscars');
 
 const linha = (artigo, titulo, ano, premios) => `<tr><td><i><a href="/wiki/x" title="${artigo}">${titulo}</a></i></td><td><a href="/wiki/y" title="${ano} in film">${ano}</a></td><td>${premios}</td><td>9</td></tr>`;
 const enche = Array.from({ length: 1300 }, (_, i) => linha('F' + i, 'F' + i, 1950, 1)).join('');
@@ -21,3 +21,14 @@ test('na dúvida fica sem confirmar, nunca zero', () => {
   assert.equal(contar(lista, filme('Novo', 2023), { artigo: 'Novo', premios: 0 }), null); // cerimônia do ano mais recente
 });
 test('lista incompleta é erro', () => assert.throws(() => lerLista('<table></table>'), /incompleta/));
+
+const fontes = extra => ({ tmdb: async () => ({ title: 'Oppenheimer', original_title: 'Oppenheimer' }), baixarLista: async () => lista, naWikidata: async () => new Map(), ...extra });
+const vazio = () => [{ title: 'O', tmdb_id: 1, imdb_id: 'tt1', year: 2023, oscars: null }, { title: 'Fixo', tmdb_id: 2, year: 2023, oscars: 0 }];
+test('completa só os vazios, mesmo sem a Wikidata', async () => {
+  const f = vazio(), avisos = await completar(f, fontes({ naWikidata: async () => { throw new Error('429'); } }));
+  assert.deepEqual([f[0].oscars, f[1].oscars, avisos.length], [7, 0, 1]);
+});
+test('sem a lista, continua vazio e avisa', async () => {
+  const f = vazio(), avisos = await completar(f, fontes({ baixarLista: async () => { throw new Error('429'); } }));
+  assert.deepEqual([f[0].oscars, avisos.length], [null, 1]);
+});
