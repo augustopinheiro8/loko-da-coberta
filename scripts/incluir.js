@@ -12,8 +12,6 @@ async function incluir(pedido, dados, fontes) {
   if (!['movie', 'tv'].includes(tipo)) throw new Error(`tipo inválido: ${tipo}`);
   if (!Number.isInteger(tmdb_id) || tmdb_id <= 0) throw new Error(`código do TMDB inválido: ${tmdb_id}`);
   if (oscars !== null && !(Number.isInteger(oscars) && oscars >= 0 && oscars <= 15)) throw new Error(`número de Oscars inválido: ${oscars}`);
-  const sinopse = String(pedido.sinopse ?? '').replace(/\s+/g, ' ').trim();
-  if (!sinopse || sinopse.length > 600 || sinopse.includes('<')) throw new Error('a sinopse precisa ter de 1 a 600 letras, sem o sinal "<"');
 
   const lista = tipo === 'tv' ? 'series' : 'filmes';
   const cat = dados.categorias[lista].find(c => c.key === categoria);
@@ -25,6 +23,9 @@ async function incluir(pedido, dados, fontes) {
   const ano = Number((i.release_date || i.first_air_date || '').slice(0, 4));
   let title = (i.title || i.name || '').trim();
   if (!title || !ano) throw new Error('o TMDB não informa título ou ano');
+  // Sinopse em branco no formulário: vale a do TMDB.
+  const sinopse = (String(pedido.sinopse ?? '').trim() || i.overview || '').replace(/\s+/g, ' ').trim();
+  if (!sinopse || sinopse.includes('<')) throw new Error('sem sinopse em português no TMDB: escreva uma no formulário, sem o sinal "<"');
   const usado = t => dados[lista].some(o => o.title.toLowerCase() === t.toLowerCase());
   if (usado(title)) title += ` (${ano})`; // os favoritos usam o título como chave
   if (usado(title)) throw new Error(`já existe outro título chamado ${title}`);

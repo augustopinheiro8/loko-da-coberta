@@ -21,12 +21,15 @@ test('inclui série, sem nota e sem streaming quando a fonte não sabe', async (
   const o = await incluir(pedido({ tipo: 'tv', categoria: 'comedia' }), dados(), fontes(serie()));
   assert.deepEqual([o.rating, o.streaming, o.seasons, o.episodes, o.situacao, o.imdb_id, 'oscars' in o], [null, null, 1, 8, 'Finalizada', null, false]);
 });
+test('sinopse em branco usa a do TMDB', async () => {
+  assert.equal((await incluir(pedido({ sinopse: '' }), dados(), fontes(filme({ overview: 'Do TMDB.' })))).synopsis, 'Do TMDB.');
+});
 test('poucos votos no IMDb não viram nota', async () => {
   assert.equal((await incluir(pedido(), dados(), fontes(filme(), 12))).rating, null);
 });
 for (const [nome, p, info, erro] of [
   ['repetido', { tmdb_id: 1 }, filme(), /já está no site/], ['categoria de outro tipo', { categoria: 'comedia' }, filme(), /categoria/],
-  ['sem sinopse', { sinopse: ' ' }, filme(), /sinopse/], ['HTML na sinopse', { sinopse: '<b>x' }, filme(), /sinopse/],
+  ['sem sinopse em lugar nenhum', { sinopse: ' ' }, filme(), /sinopse/], ['HTML na sinopse', { sinopse: '<b>x' }, filme(), /sinopse/],
   ['Oscar negativo', { oscars: -1 }, filme(), /Oscars/], ['código em texto', { tmdb_id: '../1' }, filme(), /TMDB/], ['tipo estranho', { tipo: 'x' }, filme(), /tipo/],
   ['filme sem duração', {}, filme({ runtime: 0 }), /duração/], ['série que não estreou', { tipo: 'tv', categoria: 'comedia' }, serie({ last_episode_to_air: null }), /não estreou/],
 ]) test(`recusa ${nome} sem mexer no catálogo`, async () => {
