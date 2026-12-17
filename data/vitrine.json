@@ -1,0 +1,296 @@
+{
+ "logos": {
+  "Netflix": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
+  "Prime Video": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+  "Apple TV+": "/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
+  "Disney+": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
+  "Paramount+": "/pkx3klJlwW5JdtaulvDx6hDNtch.png",
+  "HBO Max": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
+  "Globoplay": "/9A6Oxd3F7iXm7mds7CxYOBicojs.png",
+  "Crunchyroll": "/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png",
+  "Mercado Play": "/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png"
+ },
+ "dicas": {
+  "desde": "2026-12-17",
+  "movie": [
+   96721,
+   439079,
+   245891,
+   380
+  ],
+  "tv": [
+   87108,
+   71712,
+   8592,
+   64513
+  ],
+  "usadas": {
+   "movie": [
+    96721,
+    439079,
+    245891,
+    380
+   ],
+   "tv": [
+    87108,
+    71712,
+    8592,
+    64513
+   ]
+  }
+ },
+ "estreias": {
+  "de": "2026-12-14",
+  "ate": "2026-12-20",
+  "movie": [
+   {
+    "id": 1003596,
+    "t": "Vingadores: Doutor Destino",
+    "gen": [
+     "Ficção científica",
+     "Ação"
+    ],
+    "p": "/j8ThEXgdGWYg1uWdSqygOSnlIA2.jpg",
+    "b": "/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+    "sin": "Heróis icônicos de três universos diferentes são colocados em rota de colisão mortal e enfrentam uma ameaça existencial sem precedentes, diferente de tudo que já vivenciaram antes.",
+    "yt": "OCvR-nay2K0",
+    "fala": "dub",
+    "data": "2026-12-16",
+    "onde": "Cinema",
+    "dur": 149
+   },
+   {
+    "id": 1170608,
+    "t": "Duna: Parte Três",
+    "gen": [
+     "Ficção científica",
+     "Aventura"
+    ],
+    "p": "/1vqK5KEGbD8ItrxHZnvuvvdBhKe.jpg",
+    "b": "/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg",
+    "sin": "Na qualidade de Imperador, Paul Atreides debate-se com as consequências da sua ascensão ao poder, enquanto conspirações políticas e uma guerra santa que se estende por toda a galáxia ameaçam o futuro que só ele consegue prever.",
+    "yt": "iwNb50uScFM",
+    "fala": "dub",
+    "data": "2026-12-15",
+    "onde": "Cinema",
+    "dur": 150
+   },
+   {
+    "id": 1559982,
+    "t": "Uma Pitada de Açúcar",
+    "gen": [
+     "Drama"
+    ],
+    "p": "/42DuIn8shpyDx7DPB2G7szHJG0w.jpg",
+    "b": "/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
+    "sin": "A vida de uma dona de uma padaria de Chicago dá uma reviravolta extraordinária quando uma revelação misteriosa a leva a uma jornada de redenção, forçando-a a confrontar seu passado e abraçar novas possibilidades.",
+    "yt": "MzNh8bTjHBA",
+    "fala": "pt",
+    "data": "2026-12-16",
+    "onde": "Digital",
+    "dur": 99
+   },
+   {
+    "id": 1377237,
+    "t": "Três Horas Para Viver",
+    "gen": [
+     "Ação",
+     "Comédia"
+    ],
+    "p": "/cFpgpQi2IJlsffcO8FqEw4x1Rm2.jpg",
+    "b": "/npXZNWjOEYrqdMDPQ11SGBrXqAG.jpg",
+    "sin": "Um transportador de elite embarca em uma missão urgente: entregar um órgão vital para salvar a vida de uma garotinha de sete anos. O que parecia ser uma tarefa objetiva logo se transforma em uma corrida frenética contra o tempo quando uma perigosa organização criminosa entra em cena para impedir o sucesso da entrega.",
+    "yt": "JSpFn10SC-s",
+    "fala": "dub",
+    "data": "2026-12-18",
+    "onde": "Digital",
+    "dur": 98
+   },
+   {
+    "id": 1437396,
+    "t": "Sua Mãe, Sua Mãe, Sua Mãe",
+    "gen": [
+     "Crime",
+     "Thriller"
+    ],
+    "p": "/avrOrnSFpFyJXCeH2YSrmiYbPaP.jpg",
+    "b": "/45Mbs6dmn2W0hvuyxXPDkKREHpP.jpg",
+    "sin": "Após a morte de sua esposa, muçulmano devoto, pai de três filhos e matador de aluguel guiado por um rígido código decide abandonar o crime e se dedicar à família. Mas o antigo patrão e uma guerra entre grupos religiosos de Houston frustram seus planos.",
+    "yt": "uEcoV-ngH38",
+    "fala": "orig",
+    "data": "2026-12-14",
+    "onde": "MGM+",
+    "dur": 112
+   },
+   {
+    "id": 1620662,
+    "t": "Os Campeões",
+    "gen": [
+     "Comédia",
+     "Drama"
+    ],
+    "p": "/drP9mZNl71RjIkQC5ga5OQzKEdK.jpg",
+    "b": "/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
+    "sin": "Um treinador de basquete egocêntrico precisa treinar um time amador de jogadores com deficiência intelectual e acaba aprendendo o verdadeiro significado do sucesso.",
+    "data": "2026-12-15",
+    "onde": "Netflix",
+    "dur": 107
+   },
+   {
+    "id": 940009,
+    "t": "Ray Gunn",
+    "gen": [
+     "Animação",
+     "Ficção científica"
+    ],
+    "p": "/zSy4FqG1TLGxOewR8up3nuK7E5g.jpg",
+    "b": "/fIasmgdkIAJVMrDsPtjVQJR8DsT.jpg",
+    "sin": "Em Metropia, uma cidade gigantesca em um futuro alternativo imaginado a partir de 1939, o detetive particular Raymond Gunn envolve-se em um caso que reúne alienígenas, assassinatos e uma estrela multimídia chamada Venus Nova.",
+    "yt": "aRsxWnce4l4",
+    "fala": "pt",
+    "data": "2026-12-18",
+    "onde": "Digital",
+    "dur": 119
+   },
+   {
+    "id": 1437981,
+    "t": "Covarde",
+    "gen": [
+     "Drama",
+     "Romance"
+    ],
+    "p": "/pePsTAhnEc7w7jUU3lI7l1SNnN9.jpg",
+    "b": "/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
+    "sin": "Em 1916, em plena Primeira Guerra Mundial, o jovem soldado belga Pierre é enviado para o brutal fronte de batalha das trincheiras. Para tentar manter a sanidade, ele decide juntar-se a uma trupe de teatro improvisada nos bastidores da linha inimiga. Lá, Pierre conhece Francis, o líder criativo do grupo, e os dois acabam desenvolvendo uma intensa e secreta história de amor.",
+    "yt": "MNGutD4l6cU",
+    "fala": "pt",
+    "data": "2026-12-17",
+    "onde": "Cinema",
+    "dur": 128
+   }
+  ],
+  "tv": [
+   {
+    "id": 249522,
+    "t": "Beast Games",
+    "gen": [
+     "Reality"
+    ],
+    "p": "/uONNLS4aNm13jKGwhpCBub7PLoy.jpg",
+    "b": "/vK4dOhUKeBvroylOwFaNISLbJdg.jpg",
+    "sin": "Da mente inovadora de MrBeast, vem aí uma nova série de competição cheia de recordes chamada Beast Games. Incríveis 1.000 participantes competirão em desafios físicos e mentais eletrizantes pela chance de ganhar o grande prêmio de 5 milhões de dólares. Semana a semana, os competidores usarão sua força e inteligência para continuar no jogo, na esperança de se tornarem o vencedor multimilionário!",
+    "yt": "37ZG9lddxto",
+    "fala": "orig",
+    "data": "2026-12-16",
+    "onde": "Prime Video",
+    "temp": 3
+   },
+   {
+    "id": 230003,
+    "t": "O Ringue",
+    "gen": [
+     "Ação e aventura",
+     "Drama"
+    ],
+    "p": "/udy3hudTgKADO6oo0cAiEYYoQCC.jpg",
+    "b": "/5jjjX3oo5tY9woSGwRvFG8N8W1l.jpg",
+    "sin": "Sonhando em se profissionalizar, um jovem lutador tenta ser notado até que um combate inesperado dá a ele a chance de sua vida, além de um rival violento no ringue.",
+    "data": "2026-12-16",
+    "onde": "Netflix",
+    "temp": 2
+   },
+   {
+    "id": 331822,
+    "t": "Sunshine Girls",
+    "gen": [
+     "Drama"
+    ],
+    "p": "/kH9nmA3spXyBqJ6UaWtFL23sB8Y.jpg",
+    "b": "/mb69g84NcQDeUCZi1twkas3XLi3.jpg",
+    "sin": "Uma mudança repentina de Nova York para a Califórnia leva a determinada Olivia à Escola Valley, onde a influencer Riley e Taylor, que ama cavalos, agitam seu primeiro ano.",
+    "yt": "K6QAxqjr_0s",
+    "fala": "orig",
+    "data": "2026-12-15",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
+    "id": 76178,
+    "t": "O Próximo Convidado Dispensa Apresentação com David Letterman",
+    "gen": [
+     "Entrevistas",
+     "Comédia"
+    ],
+    "p": "/nV0ARN5gU82wcFztvQOA2z2ILUO.jpg",
+    "b": "/7oX1mr71ymBEJOBSDS5UZQDrhng.jpg",
+    "sin": "Neste programa mensal, a lenda da TV David Letterman entrevista personalidades globais interessantes e visita lugares que têm uma história para contar.",
+    "yt": "ctBVhyZxXYY",
+    "fala": "orig",
+    "data": "2026-12-15",
+    "onde": "Netflix",
+    "temp": 7
+   },
+   {
+    "id": 209504,
+    "t": "O Maestro e o Mar",
+    "gen": [
+     "Drama",
+     "Crime"
+    ],
+    "p": "/wH1gQp1xyR7ripxEIdPsOBlzUXP.jpg",
+    "b": "/lMIIAqdNUOiyIDlqs8p9H3SHj0G.jpg",
+    "sin": "Um músico vai para uma ilha pitoresca com a tarefa de comandar um festival de música e acaba se envolvendo com a vida e os problemas dos moradores do local.",
+    "yt": "RcmHsuZ9v1Y",
+    "fala": "orig",
+    "data": "2026-12-18",
+    "onde": "Netflix",
+    "temp": 4
+   },
+   {
+    "id": 296244,
+    "t": "Frisco King",
+    "gen": [
+     "Crime",
+     "Drama"
+    ],
+    "p": "/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
+    "b": "/4rBugdmBu7ZgrWnh5Gp5qgwvdQ.jpg",
+    "sin": "O gângster de Nova Orleans, Russell Lee Washington Jr., chega a Frisco, no Texas, onde transforma pequenos golpes em um grande negócio, com a ajuda de um protegido ambicioso, um motorista leal e uma rede crescente de parceiros excêntricos.",
+    "yt": "s3EPaBCzwXM",
+    "fala": "orig",
+    "data": "2026-12-18",
+    "onde": "Paramount+",
+    "temp": 1
+   },
+   {
+    "id": 283220,
+    "t": "Quiztopia",
+    "gen": [
+     "Ficção e fantasia",
+     "Ação e aventura"
+    ],
+    "p": "/3L8El6VH4CL1pdz9JgnGsHXeGra.jpg",
+    "b": "/lHJnbocsJXA0nwxdpnLpPrNePFJ.jpg",
+    "sin": "Em um Japão alternativo, um apresentador comanda um teste letal, em que os vencedores fazem pedidos e os perdedores pagam caro. Até que ele vira alvo de rebeldes.",
+    "data": "2026-12-17",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
+    "id": 289729,
+    "t": "Terra Descansada",
+    "gen": [
+     "Drama"
+    ],
+    "p": "/fqX0KJie80Rj8f0pZS0Pzzaf5yv.jpg",
+    "b": "/2cCTiVmwziEEenFFm4nVEN0zKDi.jpg",
+    "sin": "Uma doença obriga uma mãe dedicada e sua família a voltarem aos EUA, onde ela confronta desejos ocultos que abalam sua comunidade de origem indiana.",
+    "yt": "2UUB54kGsKM",
+    "fala": "orig",
+    "data": "2026-12-17",
+    "onde": "Netflix",
+    "temp": 1
+   }
+  ]
+ }
+}

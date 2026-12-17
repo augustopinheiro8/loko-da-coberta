@@ -46,6 +46,14 @@ jobs:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: node scripts/atualizar.js ${{ inputs.aceitar_perdas && '--aceitar-perdas' || '' }}
 
+      # Se falhar, o site segue com as novidades do dia anterior
+      - name: Pôsteres, trailers, dicas e estreias
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: node scripts/novidades.js
+
       - name: Validar
         run: node scripts/validar.js
 
@@ -61,7 +69,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir _site
-          cp -r index.html CNAME data img _site/
+          cp -r index.html CNAME css js data img _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
