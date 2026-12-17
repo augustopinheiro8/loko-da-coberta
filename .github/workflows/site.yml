@@ -11,11 +11,19 @@ on:
         description: Aceitar que mais de 10% dos títulos percam a plataforma
         type: boolean
         default: false
+      pedido:
+        description: Título novo em JSON (preenchido pelo formulário do n8n)
+        type: string
+        default: ''
+      simular:
+        description: Só testar o pedido, sem gravar nem publicar
+        type: boolean
+        default: false
 
 # Um por vez, sem cancelar o que está no meio de um commit
 concurrency:
   group: site
-  cancel-in-progress: false
+  queue: max # sem isto, um terceiro pedido cancelaria o segundo que está esperando
 
 permissions:
   contents: write
@@ -23,7 +31,24 @@ permissions:
   id-token: write
 
 jobs:
+  simular:
+    if: inputs.simular
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          PEDIDO: ${{ inputs.pedido }}
+        run: node scripts/incluir.js --simular
+
   site:
+    if: ${{ !inputs.simular }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
@@ -40,8 +65,15 @@ jobs:
       - name: Testes
         run: node --test scripts/*.test.js
 
+      - name: Incluir título
+        if: inputs.pedido
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          PEDIDO: ${{ inputs.pedido }}
+        run: node scripts/incluir.js
+
       - name: Atualizar dados
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.pedido
         env:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: node scripts/atualizar.js ${{ inputs.aceitar_perdas && '--aceitar-perdas' || '' }}
@@ -59,11 +91,13 @@ jobs:
 
       - name: Salvar no repositório
         if: github.event_name != 'push'
+        env:
+          MENSAGEM: ${{ inputs.pedido && 'Título novo pelo formulário' || 'Atualização diária dos dados' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || git commit -m "Atualização diária dos dados"
+          git diff --cached --quiet || git commit -m "$MENSAGEM"
           git push
 
       - name: Montar o site
