@@ -126,24 +126,23 @@ function parede(base, fixo = {}) {
   pintar();
 }
 
-// Carrossel: cada assunto é uma regra sobre o catálogo. Toda quinta, junto com as dicas, entra o próximo grupo de cinco.
-const filme = (...c) => o => o.tipo === 'movie' && c.includes(o.cat), serie = (...c) => o => o.tipo === 'tv' && c.includes(o.cat);
-const ASSUNTOS = [
-  ['Para rir', filme('comedia')], ['Para ter medo', filme('terror')], ['Ganharam Oscar', o => o.osc], ['Séries de uma temporada só', o => o.tipo === 'tv' && o.temp === 1 && o.sit === 'Finalizada'], ['Filmes de até 1h40', o => o.tipo === 'movie' && o.dur && o.dur <= 100],
-  ['Para chorar', filme('drama')], ['Para desconfiar de todos', o => filme('suspence')(o) || serie('misterio')(o)], ['Filmes brasileiros', filme('nacionais')], ['Para maratonar', o => o.tipo === 'tv' && o.temp >= 5], ['Nota 8,5 para cima', o => o.nota >= 8.5],
-  ['Para não piscar', filme('ação')], ['Para dar nó na cabeça', o => filme('ficção')(o) || serie('ficcao')(o)], ['Histórias de guerra', filme('guerra')], ['Negócios da máfia', o => filme('mafia_gângsteres')(o) || serie('mafia')(o)], ['Documentários', serie('documentarios')],
-  ['Para rir e chorar', filme('comedia_dramatica')], ['Para fugir da realidade', filme('fantasia')], ['Espiões e segredos', o => filme('espionagem')(o) || serie('espionagem')(o)], ['Animes', serie('animes')], ['Para bancar o detetive', o => filme('crimes', 'policial')(o) || serie('crimes', 'policial')(o)],
-];
+// Carrossel: cada assunto é uma regra sobre o catálogo. Os títulos andam de quatro em quatro, todo dia.
+const ASSUNTOS = [['Para rir', o => o.cat === 'comedia'], ['Ganharam Oscar', o => o.osc], ['Séries de uma temporada só', o => o.tipo === 'tv' && o.temp === 1 && o.sit === 'Finalizada'], ['Filmes de até 1h40', o => o.tipo === 'movie' && o.dur && o.dur <= 100], ['Nota 8,5 para cima', o => o.nota >= 8.5]];
 const apelido = n => limpo(n).replace(/[^a-z0-9]+/g, '-');
-const semana = Math.floor(Date.parse(D.dicas?.desde || new Date().toISOString().slice(0, 10)) / 6048e5); // 1/1/1970 foi quinta
-const CAPAS = ASSUNTOS.slice(semana % 4 * 5, semana % 4 * 5 + 5);
 const hash = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.codePointAt(0), 16777619); x ^= x >>> 15; return Math.imul(x, 2246822519) >>> 0; };
 const fatos = o => `<span class="fatos"><b>Nota ${nota(o.nota)}</b><span>${esc(gr(o.catL))}</span><span>${tempo(o)}</span><span>${esc(onde(o))}</span></span>`;
 const seta = d => `<svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+function capasDoDia(dia, ja) {
+  return ASSUNTOS.map(([n, f], i) => {
+    const todos = D.obras.filter(f), tipo = i ? '' : dia % 2 ? 'movie' : 'tv'; // Para rir: um dia filmes, no outro séries
+    const l = todos.filter(o => o.b && D.logos[o.st] && (!tipo || o.tipo === tipo)).sort((a, b) => hash(a.tipo + a.id) - hash(b.tipo + b.id));
+    const de = (i ? dia : Math.floor(dia / 2)) * 4 % l.length;
+    return [n, [...l.slice(de), ...l.slice(0, de)].filter(o => !ja.has(o)).slice(0, 4).map(o => (ja.add(o), o)), todos.length];
+  }).filter(([, l]) => l.length === 4);
+}
 function inicio() {
   topo.className = 'topo'; aba('');
-  const ja = new Set([...dicas.movie, ...dicas.tv]);
-  const capas = CAPAS.map(([n, f]) => [n, D.obras.filter(o => f(o) && o.b && D.logos[o.st] && !ja.has(o)).sort((a, b) => hash(semana + '/' + a.id) - hash(semana + '/' + b.id)).slice(0, 4).map(o => (ja.add(o), o)), D.obras.filter(f).length]).filter(([, l]) => l.length === 4);
+  const ja = new Set([...dicas.movie, ...dicas.tv]), capas = capasDoDia(Date.parse(new Date().toLocaleDateString('sv', { timeZone: 'America/Sao_Paulo' })) / 864e5, ja);
   abre.innerHTML = `<h1 tabindex="-1">Meia hora procurando é meia hora sem filme</h1>${capas.length < 2 ? '' : `
 <div class="guia"><div class="abas" id="abas" role="group" aria-label="Escolha uma capa">${capas.map(([n], i) => `<button aria-current="${!i}">${n}</button>`).join('')}</div><div class="vira"><button id="ant" aria-label="Capa anterior">${seta('M8 1 3 6l5 5')}</button><button id="prox" aria-label="Próxima capa">${seta('m4 1 5 5-5 5')}</button></div></div>
 <div class="capas" id="capas" tabindex="0" role="group" aria-label="Capas por assunto">${capas.map(([n, [l, ...r], total], i) => `<div class="pacote" role="group" aria-label="${n}"><article class="lead"><img src="${img(l.b, 1280)}" alt="Cena de ${esc(l.t)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="1280" height="720"><div><h3><a href="${url(l)}">${esc(l.t)}</a></h3><p>${esc(l.sin)}</p><p class="fatos">${fatos(l)}</p>${trailer(l)}</div></article><div class="lado">${r.map(o => `<a href="${url(o)}">${capa(o, 185, i ? undefined : '')}<span><h3>${esc(o.t)}</h3>${fatos(o)}</span></a>`).join('')}<a class="bt" href="${rota('assunto', apelido(n))}" aria-label="Ver todos os ${total} títulos de ${n}">Ver todos os ${total}</a></div></div>`).join('')}</div>`}`;
