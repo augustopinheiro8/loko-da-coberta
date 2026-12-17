@@ -99,7 +99,7 @@ function parede(base, fixo = {}) {
   const sts = servicos.map(([s]) => s).filter(s => base.some(o => o.st === s));
   const gens = fixo.tipo ? cats(fixo.tipo).map(c => [c.key, gr(c.label)]).sort((a, b) => a[1].localeCompare(b[1], 'pt')) : [];
   const op = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
-  main.innerHTML = `<div class="container"><div class="filtros">${fixo.tipo ? `<select id="g" aria-label="Gênero">${op('', 'Todos os gêneros')}${gens.map(x => op(...x)).join('')}</select>` : `<div class="seg" role="group" aria-label="Tipo">${[['', 'Tudo'], ['movie', 'Filmes'], ['tv', 'Séries']].map(([v, t]) => `<button data-t="${v}">${t}</button>`).join('')}</div>`}${fixo.st ? '' : `<select id="s" aria-label="Streaming">${op('', 'Todos os streamings')}${sts.map(s => op(s, s)).join('')}</select>`}<select id="o" aria-label="Ordem">${op('', 'Maior nota primeiro')}${op('ano', 'Mais novos primeiro')}${op('az', 'De A a Z')}</select></div><div class="parede"></div><button class="bt mais">Mostrar mais</button></div>`;
+  main.innerHTML = `<div class="container"><div class="filtros">${fixo.tipo ? `<select id="g" aria-label="Gênero">${op('', 'Todos os gêneros')}${gens.map(x => op(...x)).join('')}</select>` : new Set(base.map(o => o.tipo)).size < 2 ? '' : `<div class="seg" role="group" aria-label="Tipo">${[['', 'Tudo'], ['movie', 'Filmes'], ['tv', 'Séries']].map(([v, t]) => `<button data-t="${v}">${t}</button>`).join('')}</div>`}${fixo.st ? '' : `<select id="s" aria-label="Streaming">${op('', 'Todos os streamings')}${sts.map(s => op(s, s)).join('')}</select>`}<select id="o" aria-label="Ordem">${op('', 'Maior nota primeiro')}${op('ano', 'Mais novos primeiro')}${op('az', 'De A a Z')}</select><button class="limpar">Limpar filtros</button></div><div class="parede"></div><button class="bt mais">Mostrar mais</button></div>`;
   const sel = ['g', 's', 'o'].map(k => $('#' + k)).filter(Boolean);
   sel.forEach(x => { x.value = p.get(x.id) || ''; if (x.selectedIndex < 0) x.value = ''; });
   let tipo = p.get('t') || '';
@@ -107,8 +107,9 @@ function parede(base, fixo = {}) {
   const pintar = foco => {
     const g = $('#g')?.value, s = $('#s')?.value, n = vistos[location.hash] || PORVEZ;
     const l = base.filter(o => (!tipo || o.tipo === tipo) && (!g || o.cat === g) && (!s || o.st === s)).sort(ORDEM[$('#o').value]);
-    $('.parede').innerHTML = l.slice(0, n).map(cartao).join('') || '<p class="nada">Nada por aqui com esses filtros. Troque o gênero ou o streaming.</p>';
+    $('.parede').innerHTML = l.slice(0, n).map(cartao).join('') || '<p class="nada">Nada por aqui com esses filtros. Troque ou limpe os filtros.</p>';
     $('.mais').hidden = l.length <= n;
+    $('.limpar').hidden = !tipo && sel.every(x => !x.value);
     main.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === tipo));
     $('#conta').textContent = conta(l.length, 'título', 'títulos');
     if (fixo.tipo) { const x = gens.find(x => x[0] === g), t = (fixo.tipo === 'tv' ? 'Séries' : 'Filmes') + (x ? ': ' + x[1] : ''); $('h1').textContent = t; aba(t); }
@@ -120,22 +121,32 @@ function parede(base, fixo = {}) {
   };
   sel.forEach(x => { x.onchange = mudou; });
   main.querySelectorAll('.seg button').forEach(b => { b.onclick = () => { tipo = b.dataset.t; mudou(); }; });
+  $('.limpar').onclick = () => { sel.forEach(x => { x.value = ''; }); tipo = ''; mudou(); sel[0].focus(); };
   $('.mais').onclick = () => { const n = vistos[location.hash] || PORVEZ; vistos[location.hash] = n + PORVEZ; pintar(n); };
   pintar();
 }
 
-// Carrossel: cada capa é uma regra sobre o catálogo. A ordem muda a cada dia e nada se repete.
-const CAPAS = [['Para rir', o => o.tipo === 'movie' && o.cat === 'comedia'], ['Filmes de até 1h40', o => o.tipo === 'movie' && o.dur && o.dur <= 100], ['Ganharam Oscar', o => o.osc], ['Séries de uma temporada só', o => o.tipo === 'tv' && o.temp === 1 && o.sit === 'Finalizada'], ['Nota 8,5 para cima', o => o.nota >= 8.5]];
+// Carrossel: cada assunto é uma regra sobre o catálogo. Toda quinta, junto com as dicas, entra o próximo grupo de cinco.
+const filme = (...c) => o => o.tipo === 'movie' && c.includes(o.cat), serie = (...c) => o => o.tipo === 'tv' && c.includes(o.cat);
+const ASSUNTOS = [
+  ['Para rir', filme('comedia')], ['Para ter medo', filme('terror')], ['Ganharam Oscar', o => o.osc], ['Séries de uma temporada só', o => o.tipo === 'tv' && o.temp === 1 && o.sit === 'Finalizada'], ['Filmes de até 1h40', o => o.tipo === 'movie' && o.dur && o.dur <= 100],
+  ['Para chorar', filme('drama')], ['Para desconfiar de todos', o => filme('suspence')(o) || serie('misterio')(o)], ['Filmes brasileiros', filme('nacionais')], ['Para maratonar', o => o.tipo === 'tv' && o.temp >= 5], ['Nota 8,5 para cima', o => o.nota >= 8.5],
+  ['Para não piscar', filme('ação')], ['Para dar nó na cabeça', o => filme('ficção')(o) || serie('ficcao')(o)], ['Histórias de guerra', filme('guerra')], ['Negócios da máfia', o => filme('mafia_gângsteres')(o) || serie('mafia')(o)], ['Documentários', serie('documentarios')],
+  ['Para rir e chorar', filme('comedia_dramatica')], ['Para fugir da realidade', filme('fantasia')], ['Espiões e segredos', o => filme('espionagem')(o) || serie('espionagem')(o)], ['Animes', serie('animes')], ['Para bancar o detetive', o => filme('crimes', 'policial')(o) || serie('crimes', 'policial')(o)],
+];
+const apelido = n => limpo(n).replace(/[^a-z0-9]+/g, '-');
+const semana = Math.floor(Date.parse(D.dicas?.desde || new Date().toISOString().slice(0, 10)) / 6048e5); // 1/1/1970 foi quinta
+const CAPAS = ASSUNTOS.slice(semana % 4 * 5, semana % 4 * 5 + 5);
 const hash = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.codePointAt(0), 16777619); x ^= x >>> 15; return Math.imul(x, 2246822519) >>> 0; };
 const fatos = o => `<span class="fatos"><b>Nota ${nota(o.nota)}</b><span>${esc(gr(o.catL))}</span><span>${tempo(o)}</span><span>${esc(onde(o))}</span></span>`;
 const seta = d => `<svg viewBox="0 0 12 12" width="18" height="18" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 function inicio() {
   topo.className = 'topo'; aba('');
-  const dia = new Date().toLocaleDateString('sv'), ja = new Set([...dicas.movie, ...dicas.tv]);
-  const capas = CAPAS.map(([n, f]) => [n, D.obras.filter(o => f(o) && o.b && D.logos[o.st] && !ja.has(o)).sort((a, b) => hash(dia + a.id) - hash(dia + b.id)).slice(0, 4).map(o => (ja.add(o), o))]).filter(([, l]) => l.length);
+  const ja = new Set([...dicas.movie, ...dicas.tv]);
+  const capas = CAPAS.map(([n, f]) => [n, D.obras.filter(o => f(o) && o.b && D.logos[o.st] && !ja.has(o)).sort((a, b) => hash(semana + '/' + a.id) - hash(semana + '/' + b.id)).slice(0, 4).map(o => (ja.add(o), o)), D.obras.filter(f).length]).filter(([, l]) => l.length === 4);
   abre.innerHTML = `<h1 tabindex="-1">Meia hora procurando é meia hora sem filme</h1>${capas.length < 2 ? '' : `
 <div class="guia"><div class="abas" id="abas" role="group" aria-label="Escolha uma capa">${capas.map(([n], i) => `<button aria-current="${!i}">${n}</button>`).join('')}</div><div class="vira"><button id="ant" aria-label="Capa anterior">${seta('M8 1 3 6l5 5')}</button><button id="prox" aria-label="Próxima capa">${seta('m4 1 5 5-5 5')}</button></div></div>
-<div class="capas" id="capas" tabindex="0" role="group" aria-label="Capas por assunto">${capas.map(([n, [l, ...r]], i) => `<div class="pacote" role="group" aria-label="${n}"><article class="lead"><img src="${img(l.b, 1280)}" alt="Cena de ${esc(l.t)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="1280" height="720"><div><h3><a href="${url(l)}">${esc(l.t)}</a></h3><p>${esc(l.sin)}</p><p class="fatos">${fatos(l)}</p>${trailer(l)}</div></article><div class="lado">${r.map(o => `<a href="${url(o)}">${capa(o, 185, i ? undefined : '')}<span><h3>${esc(o.t)}</h3>${fatos(o)}</span></a>`).join('')}</div></div>`).join('')}</div>`}`;
+<div class="capas" id="capas" tabindex="0" role="group" aria-label="Capas por assunto">${capas.map(([n, [l, ...r], total], i) => `<div class="pacote" role="group" aria-label="${n}"><article class="lead"><img src="${img(l.b, 1280)}" alt="Cena de ${esc(l.t)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="1280" height="720"><div><h3><a href="${url(l)}">${esc(l.t)}</a></h3><p>${esc(l.sin)}</p><p class="fatos">${fatos(l)}</p>${trailer(l)}</div></article><div class="lado">${r.map(o => `<a href="${url(o)}">${capa(o, 185, i ? undefined : '')}<span><h3>${esc(o.t)}</h3>${fatos(o)}</span></a>`).join('')}<a class="bt" href="${rota('assunto', apelido(n))}" aria-label="Ver todos os ${total} títulos de ${n}">Ver todos os ${total}</a></div></div>`).join('')}</div>`}`;
   if (capas.length > 1) girar();
   const est = (tipo, f) => estreias.filter(e => e.tipo === tipo).slice(0, 8).map(e => `<a href="${url(e)}">${capa(e)}<b>${esc(e.t)}</b><small>${esc(f(e))}</small></a>`).join('');
   const temDicas = dicas.movie.length + dicas.tv.length > 0;
@@ -209,11 +220,15 @@ function sobre() {
   faixa('Sobre o Loko');
   main.innerHTML = '<div class="preto"><div class="container sobre"><img src="img/mascote.webp" alt="O mascote do Loko da Coberta segurando uma claquete" width="414" height="576"><div><p class="fala">Esse site foi criado com os filmes e séries que já assisti e que indico pra vocês.</p><p>É um lugar para quem não quer perder tempo escolhendo e quer saber antes se vale a pena.</p><p>O Loko não tem fins lucrativos.</p></div></div></div>';
 }
+function assunto(a) {
+  const x = ASSUNTOS.find(([n]) => apelido(n) === a); if (!x) return naoTem();
+  faixa(x[0]); parede(D.obras.filter(x[1]));
+}
 function naoTem() { faixa('Essa página não existe'); vazio('O título pode ter mudado de endereço.', 'Voltar ao início', '#/'); }
 
 const MENU = [['Início', ''], ['Filmes', 'filmes'], ['Séries', 'series'], ['Onde assistir', 'onde'], ['Categorias', 'categorias'], ['Minha lista', 'lista']];
 const TELAS = {
-  '': inicio, onde: ondeAssistir, categorias, lista, busca, sobre,
+  '': inicio, onde: ondeAssistir, categorias, lista, busca, sobre, assunto,
   filmes: () => { faixa('Filmes'); parede(D.obras.filter(o => o.tipo === 'movie'), { tipo: 'movie' }); },
   series: () => { faixa('Séries'); parede(D.obras.filter(o => o.tipo === 'tv'), { tipo: 'tv' }); },
   titulo: (t, id) => titulo(D.obras.find(o => o.tipo === t && o.id === +id)),
@@ -231,6 +246,7 @@ function abrir() {
   const primeira = atual === null, y = clicou ? 0 : rolagem[location.hash] || 0; clicou = false;
   // A última página que não é de título é para onde o botão Voltar leva, com filtros e posição.
   if (atual !== null && !FICHA.test(atual)) origem = { h: atual || '#/', t: (atual.split('?')[0].replace(/^#\/?/, '') && document.title.replace(' | Loko da Coberta', '')) || 'o início' };
+  if (origem?.h.startsWith('#/assunto')) origem.t = `“${origem.t.replace(/[“”]/g, '')}”`; // evita "Voltar para Para rir"
   atual = location.hash;
   $('#menu').innerHTML = MENU.map(([t, k]) => `<a href="#/${k}"${k === r ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   const m = $('#menu'), x = m.querySelector('[aria-current]'); if (x) m.scrollLeft = x.offsetLeft - m.offsetLeft - 16;
