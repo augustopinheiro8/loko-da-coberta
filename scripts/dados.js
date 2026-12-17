@@ -4,6 +4,8 @@ const path = require('path');
 
 const arquivo = nome => path.join(__dirname, '..', 'data', `${nome}.json`);
 const ler = nome => JSON.parse(fs.readFileSync(arquivo(nome), 'utf8'));
+// Arquivo que ainda não existe na primeira rodada; arquivo quebrado continua sendo erro.
+const lerSeHouver = (nome, padrao) => fs.existsSync(arquivo(nome)) ? ler(nome) : padrao;
 const lista = itens => `[\n${itens.map(i => JSON.stringify(i)).join(',\n')}\n]`;
 
 function gravar({ series, filmes, categorias, robo }) {
@@ -16,6 +18,9 @@ function gravar({ series, filmes, categorias, robo }) {
   if (robo) fs.writeFileSync(arquivo('robo'), JSON.stringify(robo, null, 1) + '\n');
 }
 
+const gravarMidia = m => fs.writeFileSync(arquivo('midia'), `{\n${Object.entries(m).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+const gravarVitrine = v => fs.writeFileSync(arquivo('vitrine'), JSON.stringify(v, null, 1) + '\n');
+
 function recalcular(categorias, dados) {
   for (const tipo of ['series', 'filmes']) {
     for (const c of categorias[tipo]) {
@@ -27,4 +32,4 @@ function recalcular(categorias, dados) {
   }
 }
 
-module.exports = { ler, gravar, recalcular };
+module.exports = { ler, lerSeHouver, gravar, gravarMidia, gravarVitrine, recalcular };

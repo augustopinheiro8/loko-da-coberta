@@ -25,19 +25,24 @@ const CASOS = {
   'tmdb_id repetido': [d => { d.filmes[0].tmdb_id = d.filmes[1].tmdb_id = 5; }, 1],
   'tmdb_id igual em filme e série': [d => { d.filmes[0].tmdb_id = d.series[0].tmdb_id = 999999999; }, 0],
   'imdb_id inválido': [d => { d.filmes[0].imdb_id = '123'; }, 1],
+  'trailer com endereço estranho': [d => { Object.values(d.midia)[0].yt = '"><script>'; }, 1],
+  'pôster com endereço estranho': [d => { Object.values(d.midia)[0].p = 'https://x.com/a.jpg'; }, 1],
+  'dica fora do catálogo': [d => { d.vitrine.dicas.movie = [1]; }, 1],
+  'sem estreias': [d => { d.vitrine.estreias = null; }, 0],
   'imagem com acento inexistente': [d => { d.html += '"img/filmes/ação.webp"'; }, 1],
 };
 
 try {
   fs.cpSync(path.join(repo, 'img'), path.join(tmp, 'img'), { recursive: true });
+  for (const p of ['css', 'js']) fs.cpSync(path.join(repo, p), path.join(tmp, p), { recursive: true });
   fs.mkdirSync(path.join(tmp, 'data'));
   for (const [nome, [mudar, esperado]] of Object.entries(CASOS)) {
     const d = { html: fs.readFileSync(path.join(repo, 'index.html'), 'utf8') };
-    for (const n of ['series', 'filmes', 'categorias']) {
+    for (const n of ['series', 'filmes', 'categorias', 'midia', 'vitrine']) {
       d[n] = JSON.parse(fs.readFileSync(path.join(repo, 'data', `${n}.json`), 'utf8'));
     }
     if (mudar) mudar(d);
-    for (const n of ['series', 'filmes', 'categorias']) {
+    for (const n of ['series', 'filmes', 'categorias', 'midia', 'vitrine']) {
       fs.writeFileSync(path.join(tmp, 'data', `${n}.json`), JSON.stringify(d[n]));
     }
     fs.writeFileSync(path.join(tmp, 'index.html'), d.html);

@@ -1,4 +1,4 @@
-// Valida data/*.json e as imagens citadas no index.html. Uso: node scripts/validar.js [pasta]
+// Valida data/*.json e os arquivos citados na página. Uso: node scripts/validar.js [pasta]
 const fs = require('fs');
 const path = require('path');
 const { SITUACOES } = require('./regras');
@@ -92,10 +92,24 @@ for (const tipo of ['series', 'filmes']) {
   console.log(`${tipo}: ${obras.length} títulos, ${cats.length} categorias`);
 }
 
-const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
-const imagens = new Set(html.match(/(?<=["'])img\/[^"']+/g) || []);
-for (const img of imagens) if (!existeExato(img)) erros.push(`imagem não encontrada: ${img}`);
-console.log(`imagens citadas no index.html: ${imagens.size}`);
+// Pôsteres, trailers, dicas e estreias: vão para endereços de imagem e de vídeo na página.
+const imagemOk = p => p === null || /^\/[\w-]+\.(jpg|png|svg)$/.test(p);
+const midiaOk = m => m && imagemOk(m.p) && imagemOk(m.b) && (m.yt === undefined || (/^[\w-]{11}$/.test(m.yt) && ['dub', 'leg', 'pt', 'orig'].includes(m.fala)));
+const midia = ler('midia.json') || {};
+for (const [k, m] of Object.entries(midia)) if (!/^(tv|movie)\/\d+$/.test(k) || !midiaOk(m)) erros.push(`midia.json: ${k} inválido`);
+const vitrine = ler('vitrine.json') || {};
+for (const tipo of ['movie', 'tv']) {
+  const ids = vitrine.dicas?.[tipo];
+  if (!Array.isArray(ids) || !ids.length || ids.some(i => !midia[`${tipo}/${i}`])) erros.push(`vitrine.json: dicas de ${tipo} inválidas`);
+  if (!vitrine.estreias) continue;
+  for (const e of vitrine.estreias[tipo] || [null]) if (!midiaOk(e) || !e.t || !e.onde || !Array.isArray(e.gen)) erros.push(`vitrine.json: estreia de ${tipo} inválida (${e?.t})`);
+}
+for (const [s, p] of Object.entries(vitrine.logos || {})) if (!imagemOk(p)) erros.push(`vitrine.json: logo de ${s} inválido`);
+
+const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8') + fs.readFileSync(path.join(raiz, 'js', 'site.js'), 'utf8');
+const imagens = new Set(html.match(/(?<=["'])(?:img|css|js)\/[\w./-]+/g) || []);
+for (const img of imagens) if (!existeExato(img)) erros.push(`arquivo não encontrado: ${img}`);
+console.log(`arquivos citados na página: ${imagens.size}`);
 
 avisos.forEach(a => console.log('AVISO', a));
 erros.forEach(e => console.error('ERRO', e));
