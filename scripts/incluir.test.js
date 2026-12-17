@@ -9,7 +9,7 @@ const dados = () => ({
 });
 const filme = extra => ({ title: 'Duna', release_date: '1984-12-14', runtime: 137, external_ids: { imdb_id: 'tt0087182' }, 'watch/providers': { results: { BR: { flatrate: [{ provider_name: 'Netflix', display_priority: 1 }] } } }, ...extra });
 const serie = extra => ({ name: 'Nova', first_air_date: '2025-01-01', status: 'Ended', seasons: [{ season_number: 1, episode_count: 8 }], last_episode_to_air: { season_number: 1, episode_number: 8 }, next_episode_to_air: null, external_ids: {}, 'watch/providers': { results: {} }, ...extra });
-const fontes = (info, votos = 5000) => ({ tmdb: async () => info, notasImdb: async ids => new Map([...ids].map(i => [i, { nota: 6.3, votos }])), oscars: async () => 2 });
+const fontes = (info, votos = 5000) => ({ tmdb: async () => info, notasImdb: async ids => new Map([...ids].map(i => [i, { nota: 6.3, votos }])), baixarLista: async () => [{ artigo: 'dune1984film', titulo: 'duna', ano: 1984, premios: 2 }, { artigo: 'x', titulo: 'x', ano: 2025, premios: 1 }], naWikidata: async () => new Map() });
 const pedido = extra => ({ tipo: 'movie', tmdb_id: 841, categoria: 'ficção', sinopse: ' Um  duque\nassume Arrakis. ', ...extra });
 
 test('inclui filme com nota do IMDb, streaming e médias refeitas', async () => {
@@ -25,7 +25,7 @@ test('sinopse em branco usa a do TMDB', async () => {
   assert.equal((await incluir(pedido({ sinopse: '' }), dados(), fontes(filme({ overview: 'Do TMDB.' })))).synopsis, 'Do TMDB.');
 });
 test('sem resposta sobre Oscars, o filme entra como não confirmado', async () => {
-  const f = fontes(filme()); f.oscars = async () => { throw new Error('fora'); };
+  const f = fontes(filme()); f.baixarLista = async () => { throw new Error('fora'); };
   assert.equal((await incluir(pedido(), dados(), f)).oscars, null);
 });
 test('poucos votos no IMDb não viram nota', async () => {

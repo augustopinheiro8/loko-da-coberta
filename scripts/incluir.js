@@ -2,7 +2,7 @@
 // Uso: PEDIDO='{"tipo":"movie","tmdb_id":841,"categoria":"ficção","sinopse":"..."}' node --env-file-if-exists=.env scripts/incluir.js [--simular]
 const { tmdb, notasImdb } = require('./fontes');
 const { ler, gravar, recalcular } = require('./dados');
-const { oscars } = require('./oscars');
+const { completar, baixarLista, naWikidata } = require('./oscars');
 const { exibido, situacao, plataforma } = require('./regras');
 
 const MIN_VOTOS = 100; // mesmo corte da rodada diária
@@ -42,10 +42,8 @@ async function incluir(pedido, dados, fontes) {
     Object.assign(obra, visto, { tmdb_id, imdb_id, situacao: situacao(i) });
   } else {
     if (!i.runtime) throw new Error(`o TMDB ainda não informa a duração de ${title}`);
-    const en = await fontes.tmdb(`/movie/${tmdb_id}`, { language: 'en-US' });
-    const vitorias = await fontes.oscars({ imdb_id, titulos: [en.title, i.original_title], ano })
-      .catch(e => { console.log(`AVISO Oscars não confirmados (${e.message})`); return null; });
-    Object.assign(obra, { year: ano, duration: i.runtime, oscars: vitorias, tmdb_id, imdb_id });
+    Object.assign(obra, { year: ano, duration: i.runtime, oscars: null, tmdb_id, imdb_id });
+    (await completar([obra], fontes)).forEach(a => console.log(`::warning::${a}`)); // a rodada diária tenta de novo
   }
   dados[lista].push(obra);
   recalcular(dados.categorias, dados);
@@ -54,7 +52,7 @@ async function incluir(pedido, dados, fontes) {
 
 async function main() {
   const dados = { series: ler('series'), filmes: ler('filmes'), categorias: ler('categorias') };
-  const obra = await incluir(JSON.parse(process.env.PEDIDO || '{}'), dados, { tmdb, notasImdb, oscars });
+  const obra = await incluir(JSON.parse(process.env.PEDIDO || '{}'), dados, { tmdb, notasImdb, baixarLista, naWikidata });
   const simular = process.argv.includes('--simular');
   console.log(simular ? 'SIMULAÇÃO, nada foi gravado:' : 'Incluído:', obra);
   if (!simular) gravar(dados);
