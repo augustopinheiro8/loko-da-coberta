@@ -200,6 +200,19 @@
     "temp": 2
    },
    {
+    "id": 283220,
+    "t": "Quiztopia",
+    "gen": [
+     "Drama"
+    ],
+    "p": "/ifXxApNrZTRuybBIUcM4RH55LSc.jpg",
+    "b": "/lHJnbocsJXA0nwxdpnLpPrNePFJ.jpg",
+    "sin": "Em um Japão alternativo, um apresentador comanda um teste letal, em que os vencedores fazem pedidos e os perdedores pagam caro. Até que ele vira alvo de rebeldes.",
+    "data": "2026-12-17",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
     "id": 331822,
     "t": "Sunshine Girls",
     "gen": [
@@ -260,20 +273,6 @@
     "fala": "orig",
     "data": "2026-12-18",
     "onde": "Paramount+",
-    "temp": 1
-   },
-   {
-    "id": 283220,
-    "t": "Quiztopia",
-    "gen": [
-     "Ficção e fantasia",
-     "Ação e aventura"
-    ],
-    "p": "/6YEFGkfyDTmqJkzM06A95cBoWoT.jpg",
-    "b": "/lHJnbocsJXA0nwxdpnLpPrNePFJ.jpg",
-    "sin": "Em um Japão alternativo, um apresentador comanda um teste letal, em que os vencedores fazem pedidos e os perdedores pagam caro. Até que ele vira alvo de rebeldes.",
-    "data": "2026-12-17",
-    "onde": "Netflix",
     "temp": 1
    },
    {
