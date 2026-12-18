@@ -16,7 +16,7 @@
 {"key":"mafia","label":"Mafia/Gângsteres","accent":"#fca5a5","count":10,"avg":8.45},
 {"key":"animes","label":"Animes","accent":"#f47521","count":28,"avg":8.35},
 {"key":"superheroi","label":"Super-Herói","accent":"#3b82f6","count":5,"avg":8.24},
-{"key":"dramaticas","label":"Dramáticas","accent":"#d97706","count":11,"avg":8.56},
+{"key":"dramaticas","label":"Dramáticas","accent":"#d97706","count":12,"avg":8.49},
 {"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":8,"avg":8.19}
 ],
 "filmes": [
