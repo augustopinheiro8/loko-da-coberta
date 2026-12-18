@@ -1,4 +1,13 @@
 {
- "atualizado_em": "2026-12-17",
- "pendentes": {}
+ "atualizado_em": "2026-12-18",
+ "pendentes": {
+  "movie/1645": {
+   "valor": "Paramount+",
+   "desde": "2026-12-18"
+  },
+  "movie/116741": {
+   "valor": "Paramount+",
+   "desde": "2026-12-18"
+  }
+ }
 }
