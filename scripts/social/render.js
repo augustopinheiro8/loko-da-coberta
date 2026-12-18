@@ -45,13 +45,21 @@ async function abrirChrome() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loko-chrome-'));
   const proc = spawn(caminhoChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`,
     '--no-first-run', '--no-default-browser-check', '--hide-scrollbars', '--force-color-profile=srgb', 'about:blank'], { stdio: 'ignore' });
+  let erroAoAbrir = null;
+  proc.on('error', e => { erroAoAbrir = e; });
+  const limpar = () => { if (proc.exitCode === null) proc.kill(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
   const arquivo = path.join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 150 && !fs.existsSync(arquivo); i++) await esperar(100);
-  if (!fs.existsSync(arquivo)) { proc.kill(); throw new Error('Chrome não abriu a porta de depuração'); }
-  await esperar(100); // o arquivo pode ainda estar sendo escrito
-  const [porta, caminho] = fs.readFileSync(arquivo, 'utf8').trim().split('\n');
+  // O arquivo pode aparecer antes de estar completo: espera as duas linhas (porta e caminho)
+  let porta, caminho;
+  for (let i = 0; i < 150 && !erroAoAbrir && !caminho; i++) {
+    await esperar(100);
+    if (fs.existsSync(arquivo)) [porta, caminho] = fs.readFileSync(arquivo, 'utf8').trim().split('\n');
+  }
+  if (!caminho) { limpar(); throw new Error('Chrome não abriu a porta de depuração' + (erroAoAbrir ? ': ' + erroAoAbrir.message : '')); }
   const ws = new WebSocket(`ws://127.0.0.1:${porta}${caminho}`);
-  await new Promise((ok, erro) => { ws.onopen = ok; ws.onerror = () => erro(new Error('falha ao conectar no Chrome')); });
+  try {
+    await new Promise((ok, erro) => { ws.onopen = ok; ws.onerror = () => erro(new Error('falha ao conectar no Chrome')); });
+  } catch (e) { limpar(); throw e; }
 
   let id = 0;
   const pendentes = new Map();
@@ -62,9 +70,18 @@ async function abrirChrome() {
     pendentes.delete(msg.id);
     if (msg.error) p.erro(new Error(msg.error.message)); else p.ok(msg.result);
   };
+  // Chrome que cai não pode travar o job: conexão fechada ou comando sem resposta em 30 s rejeitam
+  let fechado = false;
+  ws.onclose = () => {
+    fechado = true;
+    for (const p of pendentes.values()) p.erro(new Error('conexão com o Chrome caiu'));
+    pendentes.clear();
+  };
   const enviar = (method, params = {}, sessionId) => new Promise((ok, erro) => {
+    if (fechado) return erro(new Error('conexão com o Chrome caiu'));
     const n = ++id;
-    pendentes.set(n, { ok, erro });
+    const t = setTimeout(() => { pendentes.delete(n); erro(new Error(`Chrome não respondeu: ${method}`)); }, 30000);
+    pendentes.set(n, { ok: v => { clearTimeout(t); ok(v); }, erro: e => { clearTimeout(t); erro(e); } });
     ws.send(JSON.stringify({ id: n, method, params, sessionId }));
   });
 
@@ -91,11 +108,10 @@ async function abrirChrome() {
     await enviar('Browser.close').catch(() => {});
     ws.close();
     for (let i = 0; i < 30 && proc.exitCode === null; i++) await esperar(100);
-    if (proc.exitCode === null) proc.kill();
-    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    limpar();
   }
 
-  return { capturar, fechar };
+  return { capturar, fechar, pid: proc.pid };
 }
 
 module.exports = { abrirChrome, chromeDisponivel, caminhoChrome };

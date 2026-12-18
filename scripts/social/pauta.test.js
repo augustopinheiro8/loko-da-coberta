@@ -45,7 +45,7 @@ test('segunda gera lista com capa, 5 itens e fechamento', () => {
   assert.strictEqual(l.slides.length, 7);
   assert.strictEqual(l.slides[0].args.titulo, 'Guerra: 5 filmes nota 7,5+ no Prime Video');
   assert.deepStrictEqual(l.slides.map(x => x.modelo), ['capaLista', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'fechamento']);
-  assert.ok(l.legenda.includes('Imagens e dados: TMDB. Onde assistir: JustWatch.'));
+  assert.ok(l.legenda.includes('Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.'));
 });
 test('obra sem cena nunca entra', () => {
   const filmes = Array.from({ length: 6 }, () => f());
@@ -104,4 +104,15 @@ test('sinopse longa demais para o card (mais de 200 caracteres) não entra', () 
 test('estreia com sinopse longa demais fica fora do carrossel', () => {
   const p = pautaDoDia(base({ estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [estreia(1), estreia(2), estreia(4, { sin: 'x'.repeat(201) })], tv: [estreia(3)] } }), QUI, vazio);
   assert.ok(!feed(p).obras.includes('movie/904'));
+});
+test('estreias de outra semana (dado velho) não saem: quinta cai para lista', () => {
+  const p = pautaDoDia(base({ estreias: { de: '2026-12-14', ate: '2026-12-20', movie: [estreia(1), estreia(2)], tv: [estreia(3)] } }), QUI, vazio);
+  assert.strictEqual(feed(p).formato, 'lista');
+  assert.ok(!p.some(x => x.formato === 'estreias'));
+});
+test('crédito da legenda diz de onde vem cada coisa', () => {
+  assert.ok(feed(pautaDoDia(base(), SEG, vazio)).legenda.includes('Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.'));
+});
+test('dia inválido é recusado', () => {
+  assert.throws(() => pautaDoDia(base(), '../x', vazio), /dia inválido/);
 });

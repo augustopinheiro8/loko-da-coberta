@@ -25,9 +25,10 @@ async function renderizar(peca, nav, pasta) {
 }
 
 async function gerarDia({ dados, dia, historico, nav, pasta }) {
+  const pauta = pautaDoDia(dados, dia, historico); // valida o dia antes de criar a pasta
   fs.mkdirSync(pasta, { recursive: true });
   const pecas = [];
-  for (const p of pautaDoDia(dados, dia, historico)) pecas.push(await renderizar(p, nav, pasta));
+  for (const p of pauta) pecas.push(await renderizar(p, nav, pasta));
 
   // Cascata do spec: formato do dia -> Lista (sem as obras que falharam) -> nada
   let feedFalhou = false;

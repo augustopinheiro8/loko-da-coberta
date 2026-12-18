@@ -26,7 +26,9 @@ jobs:
       - name: Testes
         run: node --test scripts/social/
       - name: Gerar os cards do dia
-        run: node scripts/social/gerar.js ${{ inputs.dia && format('--dia {0}', inputs.dia) || '' }}
+        env:
+          DIA: ${{ inputs.dia }}
+        run: node scripts/social/gerar.js ${DIA:+--dia "$DIA"}
       - name: Guardar os cards
         if: always()
         uses: actions/upload-artifact@v6

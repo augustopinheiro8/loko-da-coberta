@@ -6,7 +6,7 @@ const MINIMO_LISTA = 7.5;
 const MINIMO_DICA = 8;
 const DIAS_SEM_REPETIR = 60;
 const MAX_SINOPSE = 200; // cerca de 30 palavras por card (spec, seção 6)
-const CREDITO = 'Imagens e dados: TMDB. Onde assistir: JustWatch.';
+const CREDITO = 'Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.';
 const SITE = 'Mais dicas: lokodacoberta.com.br';
 
 const DIA_MS = 864e5;
@@ -15,6 +15,7 @@ const cena = b => `https://image.tmdb.org/t/p/w1280${b}`;
 
 // opcoes.feed = 'lista' força a reserva da cascata (quando o formato do dia falhou no render)
 function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(hoje) || Number.isNaN(Date.parse(hoje))) throw new Error('dia inválido: ' + hoje);
   const semana = new Date(hoje + 'T12:00:00Z').getUTCDay(); // 0 = domingo
   const giro = diasEntre('2026-01-01', hoje); // muda a escolha a cada dia sem precisar de registro
   const usadas = new Set();
@@ -70,7 +71,8 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     };
   }
 
-  const est = dados.vitrine.estreias;
+  // Estreias de outra semana (busca do dia falhou e ficou a antiga) não saem: fail closed
+  const est = dados.vitrine.estreias && hoje >= dados.vitrine.estreias.de && hoje <= dados.vitrine.estreias.ate ? dados.vitrine.estreias : null;
   const estreias = est ? [...(est.movie || []).map(e => ({ ...e, tipo: 'movie' })), ...(est.tv || []).map(e => ({ ...e, tipo: 'tv' }))]
     .filter(e => e.b && e.sin && e.sin.length <= MAX_SINOPSE).sort((x, y) => x.data.localeCompare(y.data)) : [];
 

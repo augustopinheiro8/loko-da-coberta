@@ -38,3 +38,10 @@ test('render pelo Chrome', { skip: !chromeDisponivel() && 'sem Chrome' }, async 
     await nav.fechar();
   }
 });
+
+test('Chrome que cai no meio não trava: capturar falha e fechar termina', { skip: !chromeDisponivel() && 'sem Chrome', timeout: 20000 }, async () => {
+  const nav = await abrirChrome();
+  process.kill(nav.pid);
+  await assert.rejects(nav.capturar(slide(), { largura: 1080, altura: 1350 }));
+  await nav.fechar();
+});
