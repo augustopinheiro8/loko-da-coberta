@@ -1,7 +1,7 @@
 {
 "series": [
 {"key":"crimes","label":"Investigação/Crimes","accent":"#7dd3fc","count":37,"avg":7.82},
-{"key":"medicos","label":"Médicos","accent":"#5eead4","count":5,"avg":8.4},
+{"key":"medicos","label":"Médicos","accent":"#5eead4","count":6,"avg":8.32},
 {"key":"advogados","label":"Advogados","accent":"#eab676","count":9,"avg":8.29},
 {"key":"espionagem","label":"Espionagem","accent":"#fb7185","count":13,"avg":7.94},
 {"key":"apocaliptica","label":"Apocalíptica","accent":"#fb923c","count":12,"avg":7.67},
