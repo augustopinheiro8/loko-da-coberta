@@ -76,20 +76,6 @@
     "dur": 150
    },
    {
-    "id": 1620662,
-    "t": "Os Campeões",
-    "gen": [
-     "Comédia",
-     "Drama"
-    ],
-    "p": "/drP9mZNl71RjIkQC5ga5OQzKEdK.jpg",
-    "b": "/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
-    "sin": "Um treinador de basquete egocêntrico precisa treinar um time amador de jogadores com deficiência intelectual e acaba aprendendo o verdadeiro significado do sucesso.",
-    "data": "2026-12-15",
-    "onde": "Netflix",
-    "dur": 107
-   },
-   {
     "id": 1559982,
     "t": "Uma Pitada de Açúcar",
     "gen": [
@@ -119,6 +105,36 @@
     "data": "2026-12-18",
     "onde": "Digital",
     "dur": 98
+   },
+   {
+    "id": 1620662,
+    "t": "Os Campeões",
+    "gen": [
+     "Comédia",
+     "Drama"
+    ],
+    "p": "/drP9mZNl71RjIkQC5ga5OQzKEdK.jpg",
+    "b": "/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
+    "sin": "Um treinador de basquete egocêntrico precisa treinar um time amador de jogadores com deficiência intelectual e acaba aprendendo o verdadeiro significado do sucesso.",
+    "data": "2026-12-15",
+    "onde": "Netflix",
+    "dur": 107
+   },
+   {
+    "id": 1280738,
+    "t": "Fúria Incansável",
+    "gen": [
+     "Ação",
+     "Crime"
+    ],
+    "p": "/AsDF2DNjEPb3y7T6DRw8LiWN77P.jpg",
+    "b": "/1AVF2fAevpfi2HP6AEpptG1kg8R.jpg",
+    "sin": "Após a filha de Wang Wei ser sequestrada por uma rede criminosa e ele não receber ajuda da polícia corrupta, Wei decide encontrá-la por conta própria. Seu único aliado é Navin, um jornalista implacável cuja esposa desapareceu misteriosamente. Movidos por uma fúria vingativa, a dupla improvável enfrenta os sequestradores impiedosamente neste explosivo confronto de artes marciais.",
+    "yt": "fNHPBQ5181g",
+    "fala": "leg",
+    "data": "2026-12-16",
+    "onde": "Digital",
+    "dur": 113
    },
    {
     "id": 1437396,
@@ -151,22 +167,6 @@
     "data": "2026-12-18",
     "onde": "Digital",
     "dur": 119
-   },
-   {
-    "id": 1437981,
-    "t": "Covarde",
-    "gen": [
-     "Drama",
-     "Romance"
-    ],
-    "p": "/pePsTAhnEc7w7jUU3lI7l1SNnN9.jpg",
-    "b": "/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
-    "sin": "Em 1916, em plena Primeira Guerra Mundial, o jovem soldado belga Pierre é enviado para o brutal fronte de batalha das trincheiras. Para tentar manter a sanidade, ele decide juntar-se a uma trupe de teatro improvisada nos bastidores da linha inimiga. Lá, Pierre conhece Francis, o líder criativo do grupo, e os dois acabam desenvolvendo uma intensa e secreta história de amor.",
-    "yt": "MNGutD4l6cU",
-    "fala": "pt",
-    "data": "2026-12-17",
-    "onde": "Cinema",
-    "dur": 128
    }
   ],
   "tv": [
@@ -200,6 +200,35 @@
     "temp": 2
    },
    {
+    "id": 289729,
+    "t": "Terra Descansada",
+    "gen": [
+     "Drama"
+    ],
+    "p": "/fqX0KJie80Rj8f0pZS0Pzzaf5yv.jpg",
+    "b": "/kAckfXPW0jEAuP9Xz0WlvYqca91.jpg",
+    "sin": "Uma doença obriga uma mãe dedicada e sua família a voltarem aos EUA, onde ela confronta desejos ocultos que abalam sua comunidade de origem indiana.",
+    "yt": "2UUB54kGsKM",
+    "fala": "orig",
+    "data": "2026-12-17",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
+    "id": 320759,
+    "t": "Além do que os Olhos Veem",
+    "gen": [
+     "Drama",
+     "Mistério"
+    ],
+    "p": "/fWrRHSbvFeZXlycUTpvNemoYMOC.jpg",
+    "b": "/yazecNX2Zav5b6HopTpdJQUKc3x.jpg",
+    "sin": "Um caso de assassinato cai nas mãos de uma jornalista destemida. Agora, os segredos enterrados e as relações complexas de uma cidade pacata ameaçam revelar verdades devastadoras.",
+    "data": "2026-12-17",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
     "id": 283220,
     "t": "Quiztopia",
     "gen": [
@@ -209,21 +238,6 @@
     "b": "/lHJnbocsJXA0nwxdpnLpPrNePFJ.jpg",
     "sin": "Em um Japão alternativo, um apresentador comanda um teste letal, em que os vencedores fazem pedidos e os perdedores pagam caro. Até que ele vira alvo de rebeldes.",
     "data": "2026-12-17",
-    "onde": "Netflix",
-    "temp": 1
-   },
-   {
-    "id": 331822,
-    "t": "Sunshine Girls",
-    "gen": [
-     "Drama"
-    ],
-    "p": "/kH9nmA3spXyBqJ6UaWtFL23sB8Y.jpg",
-    "b": "/mb69g84NcQDeUCZi1twkas3XLi3.jpg",
-    "sin": "Uma mudança repentina de Nova York para a Califórnia leva a determinada Olivia à Escola Valley, onde a influencer Riley e Taylor, que ama cavalos, agitam seu primeiro ano.",
-    "yt": "K6QAxqjr_0s",
-    "fala": "orig",
-    "data": "2026-12-15",
     "onde": "Netflix",
     "temp": 1
    },
@@ -244,20 +258,19 @@
     "temp": 7
    },
    {
-    "id": 209504,
-    "t": "O Maestro e o Mar",
+    "id": 331822,
+    "t": "Sunshine Girls",
     "gen": [
-     "Drama",
-     "Crime"
+     "Drama"
     ],
-    "p": "/wH1gQp1xyR7ripxEIdPsOBlzUXP.jpg",
-    "b": "/lMIIAqdNUOiyIDlqs8p9H3SHj0G.jpg",
-    "sin": "Um músico vai para uma ilha pitoresca com a tarefa de comandar um festival de música e acaba se envolvendo com a vida e os problemas dos moradores do local.",
-    "yt": "RcmHsuZ9v1Y",
+    "p": "/kH9nmA3spXyBqJ6UaWtFL23sB8Y.jpg",
+    "b": "/mb69g84NcQDeUCZi1twkas3XLi3.jpg",
+    "sin": "Uma mudança repentina de Nova York para a Califórnia leva a determinada Olivia à Escola Valley, onde a influencer Riley e Taylor, que ama cavalos, agitam seu primeiro ano.",
+    "yt": "K6QAxqjr_0s",
     "fala": "orig",
-    "data": "2026-12-18",
+    "data": "2026-12-15",
     "onde": "Netflix",
-    "temp": 4
+    "temp": 1
    },
    {
     "id": 296244,
@@ -273,21 +286,6 @@
     "fala": "orig",
     "data": "2026-12-18",
     "onde": "Paramount+",
-    "temp": 1
-   },
-   {
-    "id": 289729,
-    "t": "Terra Descansada",
-    "gen": [
-     "Drama"
-    ],
-    "p": "/fqX0KJie80Rj8f0pZS0Pzzaf5yv.jpg",
-    "b": "/kAckfXPW0jEAuP9Xz0WlvYqca91.jpg",
-    "sin": "Uma doença obriga uma mãe dedicada e sua família a voltarem aos EUA, onde ela confronta desejos ocultos que abalam sua comunidade de origem indiana.",
-    "yt": "2UUB54kGsKM",
-    "fala": "orig",
-    "data": "2026-12-17",
-    "onde": "Netflix",
     "temp": 1
    }
   ]
