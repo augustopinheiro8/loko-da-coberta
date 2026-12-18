@@ -39,7 +39,7 @@
 {"key":"comedia_dramatica","label":"Comedia Dramatica","accent":"#fcd34d","count":25,"avg":7.46},
 {"key":"policial","label":"Policial","accent":"#38bdf8","count":11,"avg":6.75},
 {"key":"aventura","label":"Aventura","accent":"#22c55e","count":9,"avg":7.02},
-{"key":"nacionais","label":"Nacionais","accent":"#22c55e","count":21,"avg":7.14},
+{"key":"nacionais","label":"Nacionais","accent":"#22c55e","count":22,"avg":7.14},
 {"key":"animacao","label":"Animação","accent":"#f472b6","count":5,"avg":8},
 {"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":4,"avg":8},
 {"key":"superheroi","label":"Super-Heróis","accent":"#3b82f6","count":2,"avg":8.75}
