@@ -40,7 +40,7 @@
 {"key":"policial","label":"Policial","accent":"#38bdf8","count":11,"avg":6.75},
 {"key":"aventura","label":"Aventura","accent":"#22c55e","count":9,"avg":7.02},
 {"key":"nacionais","label":"Nacionais","accent":"#22c55e","count":20,"avg":7.14},
-{"key":"animacao","label":"Animação","accent":"#f472b6","count":2,"avg":8.3},
+{"key":"animacao","label":"Animação","accent":"#f472b6","count":3,"avg":8.37},
 {"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":2,"avg":7.8},
 {"key":"superheroi","label":"Super-Heróis","accent":"#3b82f6","count":2,"avg":8.75}
 ]
