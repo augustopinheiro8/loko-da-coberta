@@ -30,7 +30,7 @@ const CHECAGEM = `(async () => {
   const W = ab.clientWidth, H = ab.clientHeight, story = ab.classList.contains('story');
   const topo = story ? 250 : 0, base = story ? 340 : 0;
   const txt = ab.querySelector('.txt');
-  if (txt.scrollHeight > txt.clientHeight + 1) p.push('texto vazou: altura ' + txt.scrollHeight + '/' + txt.clientHeight);
+  if (ab.scrollHeight > ab.clientHeight + 1) p.push('texto vazou: altura ' + ab.scrollHeight + '/' + ab.clientHeight);
   for (const el of [txt, ...txt.querySelectorAll('*'), ...ab.querySelectorAll('.marca')]) {
     if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline') p.push('texto vazou: largura em ' + (el.className || el.tagName));
     const r = el.getBoundingClientRect();

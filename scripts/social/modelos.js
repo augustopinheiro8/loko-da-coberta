@@ -27,7 +27,7 @@ const meta = (obra, tipo) => tipo === 'tv'
 
 function capaLista({ titulo, minimo, plat, logo, imagem, tipoLabel }) {
   return `<section class="ab feed capa">${foto(imagem)}<div class="txt"><p class="tipo">${esc(tipoLabel)}</p>
-<h1>${esc(titulo)}</h1>
+<h1>${esc(titulo).replace(/\//g, '/<wbr>')}</h1>
 <div class="rodape">${minimo ? `<div class="selo"><span class="imdb">IMDb</span><b>${nota(minimo)}+</b></div>` : ''}${plat ? onde(plat, logo) : ''}</div>
 <p class="arraste">Arraste para ver</p></div>${MARCA}</section>`;
 }
@@ -65,7 +65,7 @@ function storyTroca({ obra, de, para, logoPara, imagem }) {
 }
 
 function fechamento() {
-  return `<section class="ab feed fecho"><div class="txt"><h1>Mais dicas em lokodacoberta.com.br</h1>
+  return `<section class="ab feed fecho"><div class="txt"><h1>Mais dicas em<br>lokodacoberta.com.br</h1>
 <p class="arraste">Salve para ver depois</p></div>${MARCA}</section>`;
 }
 

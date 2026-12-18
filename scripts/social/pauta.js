@@ -5,6 +5,7 @@ const { artigo, nota } = require('./modelos');
 const MINIMO_LISTA = 7.5;
 const MINIMO_DICA = 8;
 const DIAS_SEM_REPETIR = 60;
+const MAX_SINOPSE = 200; // cerca de 30 palavras por card (spec, seção 6)
 const CREDITO = 'Imagens e dados: TMDB. Onde assistir: JustWatch.';
 const SITE = 'Mais dicas: lokodacoberta.com.br';
 
@@ -12,7 +13,8 @@ const DIA_MS = 864e5;
 const diasEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DIA_MS);
 const cena = b => `https://image.tmdb.org/t/p/w1280${b}`;
 
-function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }) {
+// opcoes.feed = 'lista' força a reserva da cascata (quando o formato do dia falhou no render)
+function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes = {}) {
   const semana = new Date(hoje + 'T12:00:00Z').getUTCDay(); // 0 = domingo
   const giro = diasEntre('2026-01-01', hoje); // muda a escolha a cada dia sem precisar de registro
   const usadas = new Set();
@@ -23,7 +25,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }) {
     ...dados.filmes.map(obra => ({ obra, tipo: 'movie' })),
     ...dados.series.map(obra => ({ obra, tipo: 'tv' })),
   ].map(c => ({ ...c, chave: `${c.tipo}/${c.obra.tmdb_id}`, b: dados.midia[`${c.tipo}/${c.obra.tmdb_id}`]?.b }))
-    .filter(c => c.b && c.obra.streaming && c.obra.streaming !== SAIU && typeof c.obra.rating === 'number');
+    .filter(c => c.b && c.obra.synopsis && c.obra.synopsis.length <= MAX_SINOPSE && c.obra.streaming && c.obra.streaming !== SAIU && typeof c.obra.rating === 'number');
   const livres = minimo => todas.filter(c => c.obra.rating >= minimo && !usadas.has(c.chave) && !recente(historico.obras[c.chave]));
   const porNota = (x, y) => y.obra.rating - x.obra.rating || x.obra.tmdb_id - y.obra.tmdb_id;
   const usar = cs => cs.forEach(c => usadas.add(c.chave));
@@ -70,7 +72,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }) {
 
   const est = dados.vitrine.estreias;
   const estreias = est ? [...(est.movie || []).map(e => ({ ...e, tipo: 'movie' })), ...(est.tv || []).map(e => ({ ...e, tipo: 'tv' }))]
-    .filter(e => e.b).sort((x, y) => x.data.localeCompare(y.data)) : [];
+    .filter(e => e.b && e.sin && e.sin.length <= MAX_SINOPSE).sort((x, y) => x.data.localeCompare(y.data)) : [];
 
   function feedEstreias() {
     if (estreias.length < 3) return null;
@@ -93,7 +95,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }) {
     .filter(x => x.c && !usadas.has(x.c.chave)).slice(0, 2);
   usar(trocas.map(x => x.c));
 
-  const feed = (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || lista();
+  const feed = opcoes.feed === 'lista' ? lista() : (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || lista();
   if (feed) pecas.push({ ...feed, lugar: 'feed' });
 
   for (const tipo of ['movie', 'tv']) {

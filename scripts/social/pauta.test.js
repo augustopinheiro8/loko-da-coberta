@@ -92,3 +92,16 @@ test('stories do dia: dica de filme e de série', () => {
   const p = pautaDoDia(base({ filmes: Array.from({ length: 12 }, () => f()) }), SEG, vazio);
   assert.deepStrictEqual(p.filter(x => x.formato === 'dica').map(x => x.slides[0].args.tipo), ['movie', 'tv']);
 });
+test('reserva: com feed forçado em lista, sexta também gera lista', () => {
+  const p = pautaDoDia(base(), SEX, vazio, { feed: 'lista' });
+  assert.strictEqual(feed(p).formato, 'lista');
+});
+test('sinopse longa demais para o card (mais de 200 caracteres) não entra', () => {
+  const longa = f({ synopsis: 'x'.repeat(201) });
+  const p = pautaDoDia(base({ filmes: [...Array.from({ length: 5 }, () => f()), longa] }), SEG, vazio);
+  assert.ok(!obrasDe(p).includes('movie/' + longa.tmdb_id));
+});
+test('estreia com sinopse longa demais fica fora do carrossel', () => {
+  const p = pautaDoDia(base({ estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [estreia(1), estreia(2), estreia(4, { sin: 'x'.repeat(201) })], tv: [estreia(3)] } }), QUI, vazio);
+  assert.ok(!feed(p).obras.includes('movie/904'));
+});

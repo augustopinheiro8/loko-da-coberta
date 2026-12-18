@@ -1,0 +1,69 @@
+// Gera os cards do dia em social/saida/<dia>/ (JPEG + relatorio.json). Não publica nada.
+// Uso: node scripts/social/gerar.js [--dia AAAA-MM-DD]
+const fs = require('fs');
+const path = require('path');
+const { pautaDoDia } = require('./pauta');
+const { SLIDES, pagina } = require('./modelos');
+const { abrirChrome } = require('./render');
+const { ler, lerSeHouver } = require('../dados');
+
+const TAMANHO = { feed: [1080, 1350], story: [1080, 1920] };
+
+async function renderizar(peca, nav, pasta) {
+  const [largura, altura] = TAMANHO[peca.lugar];
+  const arquivos = [], problemas = [];
+  for (const [n, s] of peca.slides.entries()) {
+    const r = await nav.capturar(pagina(SLIDES[s.modelo](s.args), largura, altura), { largura, altura });
+    if (!r.ok) { problemas.push(...r.problemas.map(p => `slide ${n + 1}: ${p}`)); break; }
+    const nome = `${peca.id}-${n + 1}.jpg`;
+    fs.writeFileSync(path.join(pasta, nome), r.jpeg);
+    arquivos.push(nome);
+  }
+  // Peça pela metade não sai
+  if (problemas.length) arquivos.splice(0).forEach(a => fs.rmSync(path.join(pasta, a)));
+  return { id: peca.id, formato: peca.formato, lugar: peca.lugar, ok: !problemas.length, arquivos, problemas, legenda: peca.legenda, obras: peca.obras };
+}
+
+async function gerarDia({ dados, dia, historico, nav, pasta }) {
+  fs.mkdirSync(pasta, { recursive: true });
+  const pecas = [];
+  for (const p of pautaDoDia(dados, dia, historico)) pecas.push(await renderizar(p, nav, pasta));
+
+  // Cascata do spec: formato do dia -> Lista (sem as obras que falharam) -> nada
+  let feedFalhou = false;
+  const feed = pecas.find(p => p.lugar === 'feed');
+  if (!feed || !feed.ok) {
+    const fora = Object.fromEntries((feed?.obras || []).map(o => [o, dia]));
+    const usadasHoje = Object.fromEntries(pecas.filter(p => p.lugar === 'story').flatMap(p => p.obras).map(o => [o, dia]));
+    const reserva = pautaDoDia(dados, dia, { ...historico, obras: { ...historico.obras, ...fora, ...usadasHoje } }, { feed: 'lista' })
+      .find(p => p.lugar === 'feed');
+    const r = reserva && await renderizar({ ...reserva, id: `${dia}-feed-reserva` }, nav, pasta);
+    if (r) pecas.push(r);
+    feedFalhou = !r || !r.ok;
+  }
+  const relatorio = { dia, feedFalhou, pecas };
+  fs.writeFileSync(path.join(pasta, 'relatorio.json'), JSON.stringify(relatorio, null, 1) + '\n');
+  return relatorio;
+}
+
+async function main() {
+  const i = process.argv.indexOf('--dia');
+  const dia = i > 0 ? process.argv[i + 1] : new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+  const dados = { filmes: ler('filmes'), series: ler('series'), midia: ler('midia'), vitrine: ler('vitrine'), robo: ler('robo') };
+  const historico = lerSeHouver('posts', { obras: {}, listas: {} });
+  const pasta = path.join(__dirname, '..', '..', 'social', 'saida', dia);
+  const nav = await abrirChrome();
+  try {
+    const r = await gerarDia({ dados, dia, historico, nav, pasta });
+    for (const p of r.pecas) console.log(`${p.ok ? 'OK    ' : 'PULADA'} ${p.lugar} ${p.formato} ${p.ok ? p.arquivos.length + ' slides' : p.problemas.join('; ')}`);
+    if (r.feedFalhou) throw new Error('AVISO: o dia ficou sem post no feed (formato do dia e lista de reserva falharam)');
+  } finally {
+    await nav.fechar();
+  }
+}
+
+if (require.main === module) {
+  main().catch(e => { console.error(e.message); process.exitCode = 1; });
+}
+
+module.exports = { gerarDia };
