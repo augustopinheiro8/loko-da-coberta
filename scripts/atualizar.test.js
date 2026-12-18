@@ -127,3 +127,26 @@ test('tmdb: repete após 429 e desiste na hora em 404', async t => {
   await assert.rejects(tmdb('/movie/1'), /HTTP 404/);
   assert.strictEqual(falso.mock.callCount(), 3);
 });
+
+const prime = { flatrate: [{ provider_name: 'Amazon Prime Video', display_priority: 1 }] };
+test('troca confirmada entre plataformas vai para robo.trocas', async () => {
+  const d = base(vinte());
+  d.robo.pendentes['movie/3'] = { valor: 'Prime Video', desde: '2026-12-14' };
+  await rodada(d, fontes({ 'movie/3': prime }), HOJE);
+  assert.deepStrictEqual(d.robo.trocas, [{ chave: 'movie/3', title: 'F3', de: 'Netflix', para: 'Prime Video', dia: HOJE }]);
+});
+test('saída do catálogo e plataforma nova a partir de null não entram em trocas', async () => {
+  const d = base([...vinte(), filme(21, { streaming: null })]);
+  d.robo.pendentes['movie/3'] = { valor: SAIU, desde: '2026-12-14' };
+  await rodada(d, fontes({ 'movie/3': soAluguel }), HOJE);
+  assert.strictEqual(d.filmes[2].streaming, SAIU);
+  assert.strictEqual(d.filmes[20].streaming, 'Netflix');
+  assert.deepStrictEqual(d.robo.trocas, []);
+});
+test('trocas com mais de 14 dias são descartadas', async () => {
+  const d = base(vinte());
+  d.robo.trocas = [{ chave: 'movie/9', title: 'F9', de: 'Netflix', para: 'Disney+', dia: '2026-12-01' },
+    { chave: 'movie/8', title: 'F8', de: 'Netflix', para: 'Disney+', dia: '2026-12-02' }];
+  await rodada(d, fontes(), HOJE);
+  assert.deepStrictEqual(d.robo.trocas.map(t => t.chave), ['movie/8']);
+});
