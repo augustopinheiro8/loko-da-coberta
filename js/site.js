@@ -65,7 +65,7 @@ const nome = (tipo, n) => tipo === 'tv' ? conta(n, 'série', 'séries') : conta(
 const porNota = (a, b) => (b.nota ?? -1) - (a.nota ?? -1);
 const limpo = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const { estreias } = D;
-const cats = tipo => D.cat[tipo === 'tv' ? 'series' : 'filmes'];
+const cats = tipo => D.cat[tipo === 'tv' ? 'series' : 'filmes'].filter(c => c.count); // categoria vazia só aparece quando ganhar o primeiro título
 const catalogo = tipo => tipo === 'tv' ? 'series' : 'filmes';
 
 // Minha lista: mesma chave e mesmo formato do site atual, para ninguém perder os favoritos.
