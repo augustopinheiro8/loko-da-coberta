@@ -171,6 +171,22 @@
   ],
   "tv": [
    {
+    "id": 296244,
+    "t": "Frisco King",
+    "gen": [
+     "Crime",
+     "Drama"
+    ],
+    "p": "/os92rN7yuta5okrQGldDIfWDJHk.jpg",
+    "b": "/6MG430e13pF7hGfI2ke0Luw4sP4.jpg",
+    "sin": "O gângster de Nova Orleans, Russell Lee Washington Jr., chega a Frisco, no Texas, onde transforma pequenos golpes em um grande negócio, com a ajuda de um protegido ambicioso, um motorista leal e uma rede crescente de parceiros excêntricos.",
+    "yt": "qJgEjfz2hio",
+    "fala": "pt",
+    "data": "2026-12-18",
+    "onde": "Paramount+",
+    "temp": 1
+   },
+   {
     "id": 249522,
     "t": "Beast Games",
     "gen": [
@@ -272,21 +288,6 @@
     "data": "2026-12-15",
     "onde": "Netflix",
     "temp": 7
-   },
-   {
-    "id": 331822,
-    "t": "Sunshine Girls",
-    "gen": [
-     "Drama"
-    ],
-    "p": "/kH9nmA3spXyBqJ6UaWtFL23sB8Y.jpg",
-    "b": "/mb69g84NcQDeUCZi1twkas3XLi3.jpg",
-    "sin": "Uma mudança repentina de Nova York para a Califórnia leva a determinada Olivia à Escola Valley, onde a influencer Riley e Taylor, que ama cavalos, agitam seu primeiro ano.",
-    "yt": "K6QAxqjr_0s",
-    "fala": "orig",
-    "data": "2026-12-15",
-    "onde": "Netflix",
-    "temp": 1
    }
   ]
  }
