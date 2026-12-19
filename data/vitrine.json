@@ -107,20 +107,6 @@
     "dur": 98
    },
    {
-    "id": 1620662,
-    "t": "Os Campeões",
-    "gen": [
-     "Comédia",
-     "Drama"
-    ],
-    "p": "/drP9mZNl71RjIkQC5ga5OQzKEdK.jpg",
-    "b": "/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
-    "sin": "Um treinador de basquete egocêntrico precisa treinar um time amador de jogadores com deficiência intelectual e acaba aprendendo o verdadeiro significado do sucesso.",
-    "data": "2026-12-15",
-    "onde": "Netflix",
-    "dur": 107
-   },
-   {
     "id": 1280738,
     "t": "Fúria Incansável",
     "gen": [
@@ -135,6 +121,20 @@
     "data": "2026-12-16",
     "onde": "Claro tv+",
     "dur": 113
+   },
+   {
+    "id": 1620662,
+    "t": "Os Campeões",
+    "gen": [
+     "Comédia",
+     "Drama"
+    ],
+    "p": "/drP9mZNl71RjIkQC5ga5OQzKEdK.jpg",
+    "b": "/7wxoJmFd8NCkE3cgpuXpO9XQtT0.jpg",
+    "sin": "Um treinador de basquete egocêntrico precisa treinar um time amador de jogadores com deficiência intelectual e acaba aprendendo o verdadeiro significado do sucesso.",
+    "data": "2026-12-15",
+    "onde": "Netflix",
+    "dur": 107
    },
    {
     "id": 1437396,
@@ -242,6 +242,22 @@
     "temp": 1
    },
    {
+    "id": 209504,
+    "t": "O Maestro e o Mar",
+    "gen": [
+     "Drama",
+     "Crime"
+    ],
+    "p": "/wH1gQp1xyR7ripxEIdPsOBlzUXP.jpg",
+    "b": "/lMIIAqdNUOiyIDlqs8p9H3SHj0G.jpg",
+    "sin": "Um músico vai para uma ilha pitoresca com a tarefa de comandar um festival de música e acaba se envolvendo com a vida e os problemas dos moradores do local.",
+    "yt": "RcmHsuZ9v1Y",
+    "fala": "orig",
+    "data": "2026-12-18",
+    "onde": "Netflix",
+    "temp": 4
+   },
+   {
     "id": 76178,
     "t": "O Próximo Convidado Dispensa Apresentação com David Letterman",
     "gen": [
@@ -270,22 +286,6 @@
     "fala": "orig",
     "data": "2026-12-15",
     "onde": "Netflix",
-    "temp": 1
-   },
-   {
-    "id": 296244,
-    "t": "Frisco King",
-    "gen": [
-     "Crime",
-     "Drama"
-    ],
-    "p": "/os92rN7yuta5okrQGldDIfWDJHk.jpg",
-    "b": "/6MG430e13pF7hGfI2ke0Luw4sP4.jpg",
-    "sin": "O gângster de Nova Orleans, Russell Lee Washington Jr., chega a Frisco, no Texas, onde transforma pequenos golpes em um grande negócio, com a ajuda de um protegido ambicioso, um motorista leal e uma rede crescente de parceiros excêntricos.",
-    "yt": "qJgEjfz2hio",
-    "fala": "pt",
-    "data": "2026-12-18",
-    "onde": "Paramount+",
     "temp": 1
    }
   ]
