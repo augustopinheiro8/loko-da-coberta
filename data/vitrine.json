@@ -50,7 +50,7 @@
      "Ficção científica",
      "Ação"
     ],
-    "p": "/j8ThEXgdGWYg1uWdSqygOSnlIA2.jpg",
+    "p": "/aSzeVbyyU65420A1646YfHcf6Zt.jpg",
     "b": "/tXNt66khUBZcusc22INKCeGRr4l.jpg",
     "sin": "Heróis icônicos de três universos diferentes são colocados em rota de colisão mortal e enfrentam uma ameaça existencial sem precedentes, diferente de tudo que já vivenciaram antes.",
     "yt": "OCvR-nay2K0",
@@ -74,6 +74,22 @@
     "data": "2026-12-15",
     "onde": "Cinema",
     "dur": 150
+   },
+   {
+    "id": 940009,
+    "t": "Ray Gunn",
+    "gen": [
+     "Animação",
+     "Ficção científica"
+    ],
+    "p": "/zSy4FqG1TLGxOewR8up3nuK7E5g.jpg",
+    "b": "/hhBoWDKmq9u8V2qi0Rtm3XGiydn.jpg",
+    "sin": "Em Metropia, uma cidade gigantesca em um futuro alternativo imaginado a partir de 1939, o detetive particular Raymond Gunn envolve-se em um caso que reúne alienígenas, assassinatos e uma estrela multimídia chamada Venus Nova.",
+    "yt": "aRsxWnce4l4",
+    "fala": "pt",
+    "data": "2026-12-18",
+    "onde": "Digital",
+    "dur": 119
    },
    {
     "id": 1559982,
@@ -151,22 +167,6 @@
     "data": "2026-12-14",
     "onde": "MGM+",
     "dur": 112
-   },
-   {
-    "id": 940009,
-    "t": "Ray Gunn",
-    "gen": [
-     "Animação",
-     "Ficção científica"
-    ],
-    "p": "/zSy4FqG1TLGxOewR8up3nuK7E5g.jpg",
-    "b": "/hhBoWDKmq9u8V2qi0Rtm3XGiydn.jpg",
-    "sin": "Em Metropia, uma cidade gigantesca em um futuro alternativo imaginado a partir de 1939, o detetive particular Raymond Gunn envolve-se em um caso que reúne alienígenas, assassinatos e uma estrela multimídia chamada Venus Nova.",
-    "yt": "aRsxWnce4l4",
-    "fala": "pt",
-    "data": "2026-12-18",
-    "onde": "Digital",
-    "dur": 119
    }
   ],
   "tv": [
@@ -177,7 +177,7 @@
      "Crime",
      "Drama"
     ],
-    "p": "/os92rN7yuta5okrQGldDIfWDJHk.jpg",
+    "p": "/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
     "b": "/6MG430e13pF7hGfI2ke0Luw4sP4.jpg",
     "sin": "O gângster de Nova Orleans, Russell Lee Washington Jr., chega a Frisco, no Texas, onde transforma pequenos golpes em um grande negócio, com a ajuda de um protegido ambicioso, um motorista leal e uma rede crescente de parceiros excêntricos.",
     "yt": "qJgEjfz2hio",
@@ -216,6 +216,20 @@
     "temp": 2
    },
    {
+    "id": 320759,
+    "t": "Além do que os Olhos Veem",
+    "gen": [
+     "Drama",
+     "Mistério"
+    ],
+    "p": "/fWrRHSbvFeZXlycUTpvNemoYMOC.jpg",
+    "b": "/yazecNX2Zav5b6HopTpdJQUKc3x.jpg",
+    "sin": "Um caso de assassinato cai nas mãos de uma jornalista destemida. Agora, os segredos enterrados e as relações complexas de uma cidade pacata ameaçam revelar verdades devastadoras.",
+    "data": "2026-12-17",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
     "id": 289729,
     "t": "Terra Descansada",
     "gen": [
@@ -226,20 +240,6 @@
     "sin": "Uma doença obriga uma mãe dedicada e sua família a voltarem aos EUA, onde ela confronta desejos ocultos que abalam sua comunidade de origem indiana.",
     "yt": "2UUB54kGsKM",
     "fala": "orig",
-    "data": "2026-12-17",
-    "onde": "Netflix",
-    "temp": 1
-   },
-   {
-    "id": 320759,
-    "t": "Além do que os Olhos Veem",
-    "gen": [
-     "Drama",
-     "Mistério"
-    ],
-    "p": "/fWrRHSbvFeZXlycUTpvNemoYMOC.jpg",
-    "b": "/yazecNX2Zav5b6HopTpdJQUKc3x.jpg",
-    "sin": "Um caso de assassinato cai nas mãos de uma jornalista destemida. Agora, os segredos enterrados e as relações complexas de uma cidade pacata ameaçam revelar verdades devastadoras.",
     "data": "2026-12-17",
     "onde": "Netflix",
     "temp": 1
