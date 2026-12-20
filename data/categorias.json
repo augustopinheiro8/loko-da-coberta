@@ -13,7 +13,7 @@
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":8.33},
 {"key":"assassinos","label":"Assassinos","accent":"#f87171","count":6,"avg":8.3},
 {"key":"policial","label":"Policial","accent":"#7dd3fc","count":11,"avg":8.31},
-{"key":"mafia","label":"Mafia/Gângsteres","accent":"#fca5a5","count":10,"avg":8.45},
+{"key":"mafia","label":"Mafia/Gângsteres","accent":"#fca5a5","count":10,"avg":8.46},
 {"key":"animes","label":"Animes","accent":"#f47521","count":29,"avg":8.36},
 {"key":"superheroi","label":"Super-Herói","accent":"#3b82f6","count":5,"avg":8.24},
 {"key":"dramaticas","label":"Dramáticas","accent":"#d97706","count":13,"avg":8.44},
@@ -42,6 +42,6 @@
 {"key":"nacionais","label":"Nacionais","accent":"#22c55e","count":26,"avg":7.14},
 {"key":"animacao","label":"Animação","accent":"#f472b6","count":5,"avg":8},
 {"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":5,"avg":8.1},
-{"key":"superheroi","label":"Super-Heróis","accent":"#3b82f6","count":33,"avg":7.5}
+{"key":"superheroi","label":"Super-Heróis","accent":"#3b82f6","count":33,"avg":7.49}
 ]
 }
