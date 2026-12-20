@@ -123,6 +123,19 @@
     "dur": 98
    },
    {
+    "id": 1619544,
+    "t": "Felicidades",
+    "gen": [
+     "Comédia"
+    ],
+    "p": "/4WReHRwd4BaBUwEpNUSaNL4Qm4a.jpg",
+    "b": "/t5x49EhdIzWTn6VKZt94IFxYZd1.jpg",
+    "sin": "Nesta comédia de humor ácido de Álex de la Iglesia, oito pessoas lutam para proteger as próprias vidas e seus segredos ao longo de uma noite macabra.",
+    "data": "2026-12-18",
+    "onde": "Netflix",
+    "dur": 86
+   },
+   {
     "id": 1280738,
     "t": "Fúria Incansável",
     "gen": [
@@ -151,22 +164,6 @@
     "data": "2026-12-15",
     "onde": "Netflix",
     "dur": 107
-   },
-   {
-    "id": 1437396,
-    "t": "Sua Mãe, Sua Mãe, Sua Mãe",
-    "gen": [
-     "Crime",
-     "Thriller"
-    ],
-    "p": "/avrOrnSFpFyJXCeH2YSrmiYbPaP.jpg",
-    "b": "/45Mbs6dmn2W0hvuyxXPDkKREHpP.jpg",
-    "sin": "Após a morte de sua esposa, muçulmano devoto, pai de três filhos e matador de aluguel guiado por um rígido código decide abandonar o crime e se dedicar à família. Mas o antigo patrão e uma guerra entre grupos religiosos de Houston frustram seus planos.",
-    "yt": "uEcoV-ngH38",
-    "fala": "orig",
-    "data": "2026-12-14",
-    "onde": "MGM+",
-    "dur": 112
    }
   ],
   "tv": [
@@ -178,7 +175,7 @@
      "Drama"
     ],
     "p": "/9wNdTWthGpTZZaOBKlO07pK77pU.jpg",
-    "b": "/6MG430e13pF7hGfI2ke0Luw4sP4.jpg",
+    "b": "/4rBugdmBu7ZgrWnh5Gp5qgwvdQ.jpg",
     "sin": "O gângster de Nova Orleans, Russell Lee Washington Jr., chega a Frisco, no Texas, onde transforma pequenos golpes em um grande negócio, com a ajuda de um protegido ambicioso, um motorista leal e uma rede crescente de parceiros excêntricos.",
     "yt": "qJgEjfz2hio",
     "fala": "pt",
