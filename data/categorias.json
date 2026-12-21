@@ -28,7 +28,7 @@
 {"key":"comedia","label":"Comedia","accent":"#fbbf24","count":79,"avg":6.62},
 {"key":"ação","label":"Ação","accent":"#ef4444","count":55,"avg":7.08},
 {"key":"guerra","label":"Guerra","accent":"#f97316","count":26,"avg":7.78},
-{"key":"ficção","label":"Ficção","accent":"#67e8f9","count":43,"avg":7.4},
+{"key":"ficção","label":"Ficção","accent":"#67e8f9","count":44,"avg":7.41},
 {"key":"politica","label":"Politica","accent":"#93c5fd","count":6,"avg":7.38},
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":9,"avg":7.32},
 {"key":"assassinos","label":"Assassinos","accent":"#f87171","count":5,"avg":7.74},
