@@ -13,14 +13,14 @@
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":8.33},
 {"key":"assassinos","label":"Assassinos","accent":"#f87171","count":6,"avg":8.3},
 {"key":"policial","label":"Policial","accent":"#7dd3fc","count":11,"avg":8.31},
-{"key":"mafia","label":"Mafia/Gângsteres","accent":"#fca5a5","count":10,"avg":8.46},
+{"key":"mafia","label":"Mafia/Gângsteres","accent":"#fca5a5","count":10,"avg":8.45},
 {"key":"animes","label":"Animes","accent":"#f47521","count":29,"avg":8.36},
 {"key":"superheroi","label":"Super-Herói","accent":"#3b82f6","count":5,"avg":8.24},
 {"key":"dramaticas","label":"Dramáticas","accent":"#d97706","count":13,"avg":8.44},
 {"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":10,"avg":7.98}
 ],
 "filmes": [
-{"key":"crimes","label":"Crimes","accent":"#7dd3fc","count":18,"avg":7.77},
+{"key":"crimes","label":"Crimes","accent":"#7dd3fc","count":18,"avg":7.76},
 {"key":"drama","label":"Drama","accent":"#c084fc","count":62,"avg":7.85},
 {"key":"advogados","label":"Advogados","accent":"#eab676","count":9,"avg":7.41},
 {"key":"espionagem","label":"Espionagem","accent":"#fb7185","count":8,"avg":7.45},
