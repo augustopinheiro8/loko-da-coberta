@@ -55,8 +55,8 @@ async function pautaConferida(dados, dia, historico, opcoes, confirma, vetadas) 
     .map(([tipo, o]) => [`${tipo}/${o.tmdb_id}`, o.streaming]));
   for (let volta = 0; volta < 60; volta++) {
     const pauta = pautaDoDia({ ...dados, filmes: dados.filmes.filter(livre('movie')), series: dados.series.filter(livre('tv')) }, dia, historico, opcoes);
-    // Estreias vêm da busca do dia, não da base
-    const novas = [...new Set(pauta.filter(p => p.formato !== 'estreias').flatMap(p => p.obras))].filter(c => !conferidas.has(c));
+    // Estreias vêm da busca do dia e os mais vistos são da própria Netflix: não dependem da base
+    const novas = [...new Set(pauta.filter(p => !['estreias', 'vistos'].includes(p.formato)).flatMap(p => p.obras))].filter(c => !conferidas.has(c));
     if (!novas.length) return pauta;
     await Promise.all(novas.map(async c => { conferidas.add(c); if (!await confirma(c, streaming[c])) vetadas.add(c); }));
     if (!volta && novas.length > 2 && novas.every(c => vetadas.has(c))) break; // nenhuma na primeira volta: é a fonte, não as obras
@@ -106,8 +106,11 @@ async function gerarDia({ dados, dia, historico, nav, pasta, buscarCena = outraC
 async function main() {
   const i = process.argv.indexOf('--dia');
   const dia = i > 0 ? process.argv[i + 1] : new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
-  const dados = { filmes: ler('filmes'), series: ler('series'), midia: ler('midia'), vitrine: ler('vitrine'), robo: ler('robo'),
-    temas: require('../../social/temas.json'), colecoes: require('../../social/colecoes.json') };
+  // Alguns títulos da base têm erro de digitação; trocar lá quebraria os favoritos do site, então o card corrige aqui
+  const titulos = require('../../social/titulos.json');
+  const certo = (tipo, lista) => lista.map(o => ({ ...o, title: titulos[`${tipo}/${o.tmdb_id}`] || o.title }));
+  const dados = { filmes: certo('movie', ler('filmes')), series: certo('tv', ler('series')), midia: ler('midia'), vitrine: ler('vitrine'), robo: ler('robo'),
+    temas: require('../../social/temas.json'), colecoes: require('../../social/colecoes.json'), gostou: require('../../social/gostou.json'), vistos: require('../../social/vistos.json') };
   const historico = lerSeHouver('posts', { obras: {}, listas: {} });
   const pasta = path.join(__dirname, '..', '..', 'social', 'saida', dia);
   const nav = await abrirChrome();

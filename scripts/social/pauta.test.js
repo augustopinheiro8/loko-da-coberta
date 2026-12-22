@@ -59,12 +59,12 @@ test('nota vazia, streaming vazio e fora do catálogo nunca entram', () => {
   const p = pautaDoDia(base({ filmes: [...Array.from({ length: 5 }, () => f()), ...ruins] }), SEG, vazio);
   for (const r of ruins) assert.ok(!obrasDe(p).includes('movie/' + r.tmdb_id));
 });
-test('obra no feed há 30 dias fica de fora; há 61 dias volta', () => {
+test('obra no feed há 29 dias fica de fora; há 30 dias volta', () => {
   const filmes = Array.from({ length: 6 }, () => f());
   const x = 'movie/' + filmes[0].tmdb_id;
-  const p30 = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: { [x]: '2026-11-21' }, listas: {} });
+  const p30 = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: { [x]: '2026-11-22' }, listas: {} });
   assert.ok(!obrasDe(p30).includes(x));
-  const p61 = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: { [x]: '2026-10-21' }, listas: {} });
+  const p61 = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: { [x]: '2026-11-21' }, listas: {} });
   assert.ok(feed(p61).obras.includes(x));
 });
 test('nenhuma obra aparece em duas peças do mesmo dia', () => {
@@ -85,7 +85,7 @@ test('dias diferentes escolhem listas diferentes quando há mais de um combo', (
   const titulos = new Set(['2026-12-21', '2026-12-22'].map(d => feed(pautaDoDia(base({ filmes, series: [] }), d, vazio)).slides[0].args.titulo));
   assert.strictEqual(titulos.size, 2);
 });
-test('lista usada nos últimos 60 dias não se repete', () => {
+test('lista usada nos últimos 30 dias não se repete', () => {
   const filmes = [...Array.from({ length: 5 }, () => f()), ...Array.from({ length: 5 }, () => f({ cat: 'drama', catLabel: 'Drama' }))];
   const p = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: {}, listas: { 'movie|guerra|Prime Video': '2026-12-01' } });
   assert.ok(feed(p).slides[0].args.titulo.startsWith('Drama'));
@@ -158,10 +158,48 @@ test('sábado sai coleção: 4 obras da pessoa, a que nunca saiu primeiro; sem 4
   const d = { ...base({ filmes }), colecoes: [{ id: 'a', titulo: 'A', foto: 'x', obras }, { id: 'b', titulo: 'B', foto: 'x', obras }] };
   const sai = (dados, listas = {}, h = {}) => feed(pautaDoDia(dados, SAB, { obras: h, listas }));
   assert.strictEqual(sai(d).combo, 'colecao|a');
-  assert.deepStrictEqual(sai(d).obras, obras.slice(-4).reverse());
+  assert.deepStrictEqual(sai(d).obras, obras.slice(-8).reverse()); // até 8, da maior nota para a menor
+  assert.ok(sai(d).legenda.startsWith('8 A\n') && sai(d).slides.length === 10);
+  assert.strictEqual(sai(d, {}, { [obras[9]]: '2026-12-20' }).obras[0], obras[9]); // já saiu em outro formato: entra mesmo assim
   assert.strictEqual(sai(d, { 'colecao|a': '2026-01-03' }).combo, 'colecao|b');
   assert.strictEqual(sai({ ...d, colecoes: [{ id: 'a', titulo: 'A', foto: 'x', obras: obras.slice(0, 3) }] }).formato, 'lista');
   assert.notStrictEqual(feed(pautaDoDia(d, SEG, vazio)).formato, 'colecao');
+});
+test('sequência não sai: de cada franquia fica o primeiro filme', () => {
+  const filmes = Array.from({ length: 6 }, (_, i) => f({ year: 2000 + i, rating: 8 + i / 10 }));
+  const d = { ...base({ filmes }), colecoes: [{ id: 'a', titulo: 'A', foto: 'x', obras: filmes.map(o => 'movie/' + o.tmdb_id) }] };
+  for (const o of filmes.slice(0, 2)) d.midia['movie/' + o.tmdb_id].col = 77;
+  const saiu = obrasDe(pautaDoDia(d, SAB, vazio));
+  assert.ok(saiu.includes('movie/' + filmes[0].tmdb_id) && !saiu.includes('movie/' + filmes[1].tmdb_id));
+});
+test('quarta sai "Gostou de X?" na ordem escolhida; com menos de 5 parecidas, sai lista', () => {
+  const series = Array.from({ length: 8 }, () => s());
+  const [ref, ...obras] = series.map(o => 'tv/' + o.tmdb_id);
+  const sai = o => feed(pautaDoDia({ ...base({ series }), gostou: [{ ref, titulo: 'séries boas', obras: o }] }, '2026-12-23', vazio));
+  assert.deepStrictEqual([sai(obras).combo, sai(obras).obras], ['gostou|' + ref, obras]);
+  assert.ok(sai(obras).legenda.startsWith(`Gostou de “${series[0].title}”? 7 séries boas`));
+  assert.strictEqual(sai(obras.slice(0, 4)).formato, 'lista');
+});
+test('domingo saem os mais vistos, uma vez cada e só dentro da validade', () => {
+  const item = i => ({ chave: 'movie/' + (800 + i), t: 'V' + i, ano: 2020, temp: null, v: 1e8, b: '/v.jpg', sin: 's' });
+  const d = ate => ({ ...base(), vistos: [{ id: 'x', titulo: 'T', ate, itens: [1, 2, 3].map(item) }] });
+  const DOM = '2026-12-27';
+  assert.strictEqual(feed(pautaDoDia(d('2026-12-27'), DOM, vazio)).combo, 'vistos|x');
+  assert.strictEqual(feed(pautaDoDia(d('2026-12-26'), DOM, vazio)).formato, 'lista');
+  assert.strictEqual(feed(pautaDoDia(d('2027-12-27'), DOM, { obras: {}, listas: { 'vistos|x': '2026-12-20' } })).formato, 'lista');
+});
+test('gostou.json, vistos.json e titulos.json batem com a base e cabem no carrossel', () => {
+  const { ler } = require('../dados');
+  const existe = new Set([...ler('series').map(o => 'tv/' + o.tmdb_id), ...ler('filmes').map(o => 'movie/' + o.tmdb_id)]);
+  for (const t of require('../../social/gostou.json')) {
+    assert.ok([t.ref, ...t.obras].every(k => existe.has(k)), t.ref);
+    assert.ok(t.obras.length >= 5 && t.obras.length <= 8 && !t.obras.includes(t.ref) && new Set(t.obras).size === t.obras.length, t.ref);
+  }
+  for (const l of require('../../social/vistos.json')) {
+    assert.strictEqual(l.itens.length, 8);
+    l.itens.forEach((x, i) => assert.ok(x.b && x.t && x.sin.length <= 200 && (!i || x.v <= l.itens[i - 1].v), x.t));
+  }
+  assert.ok(Object.keys(require('../../social/titulos.json')).every(k => existe.has(k)));
 });
 test('colecoes.json: ids únicos, foto do TMDB e pelo menos 4 obras que existem na base', () => {
   const { ler } = require('../dados');

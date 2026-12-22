@@ -27,7 +27,7 @@ const meta = (obra, tipo) => tipo === 'tv'
 
 function capaLista({ titulo, minimo, plat, logo, imagem, tipoLabel }) {
   return `<section class="ab feed capa">${foto(imagem)}<div class="txt"><p class="tipo">${esc(tipoLabel)}</p>
-<h1>${esc(titulo).replace(/\//g, '/<wbr>')}</h1>
+<h1>${esc(titulo).replace(/\//g, '/<wbr>').replace('”? ', '”?<br>')}</h1>
 <div class="rodape">${minimo ? `<div class="selo"><span class="imdb">IMDb</span><b>${nota(minimo)}+</b></div>` : ''}${plat ? onde(plat, logo) : ''}</div>
 <p class="arraste">Arraste para ver</p></div></section>`;
 }
@@ -35,6 +35,13 @@ function capaLista({ titulo, minimo, plat, logo, imagem, tipoLabel }) {
 function itemObra({ obra, numero, imagem, logo, tipo }) {
   return `<section class="ab feed item">${foto(imagem)}<div class="txt">${numero ? `<p class="num">${numero}</p>` : ''}<h2>${esc(obra.title)}</h2>
 <p class="meta">${meta(obra, tipo)}</p><p class="sin">${esc(obra.synopsis)}</p>${selos(obra, logo)}</div></section>`;
+}
+
+function itemVisto({ x, numero, imagem }) {
+  const milhoes = (x.v / 1e6).toFixed(1).replace('.', ',');
+  return `<section class="ab feed item">${foto(imagem)}<div class="txt"><p class="num">${numero}</p><h2>${esc(x.t)}</h2>
+<p class="meta">${x.temp ? `${x.temp}ª temporada` : x.ano}</p><p class="sin">${esc(x.sin)}</p>
+<div class="rodape"><div class="visto"><b>${milhoes} milhões</b><span>de visualizações nos primeiros 91 dias</span></div></div></div></section>`;
 }
 
 function storyObra({ obra, imagem, logo, tipo, rotulo }) {
@@ -106,5 +113,5 @@ function pagina(secao, largura, altura) {
 body { width:${largura}px; height:${altura}px; }</style></head><body>${secao}</body></html>`;
 }
 
-const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao };
+const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao, itemVisto };
 module.exports = { nota, oscarTexto, artigo, pagina, SLIDES, ...SLIDES };

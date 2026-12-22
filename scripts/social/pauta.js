@@ -5,8 +5,9 @@ const { artigo } = require('./modelos');
 
 const MINIMO_LISTA = 7.5;
 const MINIMO_DICA = 8;
-const MINIMO_COLECAO = 7;
-const DIAS_SEM_REPETIR = 60;
+const MAX_ITENS = 8; // com capa e fechamento dá 10, o limite do carrossel
+const DIAS_SEM_REPETIR = 30; // obras e listas; com 60, a base acaba em 5 semanas
+const DIAS_SEM_REPETIR_TEMA = 60; // coleções, parecidas e mais vistos
 const DIAS_SEM_REPETIR_CATEGORIA = 5;
 const MAX_PECAS = 5; // por dia, contando o feed
 const MAX_SINOPSE = 200; // cerca de 30 palavras por card (spec, seção 6)
@@ -27,14 +28,21 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
   const giro = diasEntre('2026-01-01', hoje); // muda a escolha a cada dia sem precisar de registro
   const usadas = new Set();
   const logo = plat => dados.vitrine.logos?.[plat] ? `https://image.tmdb.org/t/p/w92${dados.vitrine.logos[plat]}` : null;
-  const recente = data => data && diasEntre(data, hoje) < DIAS_SEM_REPETIR;
+  const recente = (data, dias = DIAS_SEM_REPETIR) => data && diasEntre(data, hoje) < dias;
 
   const todas = [
     ...dados.filmes.map(obra => ({ obra, tipo: 'movie' })),
     ...dados.series.map(obra => ({ obra, tipo: 'tv' })),
   ].map(c => ({ ...c, chave: `${c.tipo}/${c.obra.tmdb_id}`, b: dados.midia[`${c.tipo}/${c.obra.tmdb_id}`]?.b }))
     .filter(c => c.b && c.obra.synopsis && c.obra.synopsis.length <= MAX_SINOPSE && c.obra.streaming && c.obra.streaming !== SAIU && typeof c.obra.rating === 'number');
-  const livres = minimo => todas.filter(c => c.obra.rating >= minimo && !usadas.has(c.chave) && !recente(historico.obras[c.chave]));
+  // Sequência não sai em card: de cada franquia fica só o primeiro filme que temos na base
+  const franquias = new Map(), sequencias = new Set();
+  for (const o of [...dados.filmes].sort((x, y) => x.year - y.year || x.tmdb_id - y.tmdb_id)) {
+    const chave = `movie/${o.tmdb_id}`, col = dados.midia[chave]?.col;
+    if (!col) continue;
+    if (franquias.has(col)) sequencias.add(chave); else franquias.set(col, chave);
+  }
+  const livres = minimo => todas.filter(c => c.obra.rating >= minimo && !sequencias.has(c.chave) && !usadas.has(c.chave) && !recente(historico.obras[c.chave]));
   const porNota = (x, y) => y.obra.rating - x.obra.rating || x.obra.tmdb_id - y.obra.tmdb_id;
   const usar = cs => cs.forEach(c => usadas.add(c.chave));
   const linha = (c, i) => `${i + 1}. ${c.obra.title}`;
@@ -99,18 +107,61 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     return null;
   }
 
-  // Coleção de um diretor, ator ou autor: as que nunca saíram primeiro, depois a mais antiga
+  // Temas prontos: os que nunca saíram primeiro, depois o mais antigo
+  const daVez = (temas, combo) => {
+    const vez = t => historico.listas[combo(t)] || '';
+    return [...(temas || [])].sort((x, y) => vez(x).localeCompare(vez(y))).filter(t => !recente(vez(t), DIAS_SEM_REPETIR_TEMA));
+  };
+  // Aqui vale tudo o que temos do tema, mesmo que a obra já tenha saído em outro formato
+  const doTema = chaves => chaves.map(k => todas.find(c => c.chave === k)).filter(c => c && !usadas.has(c.chave) && !sequencias.has(c.chave));
+
+  // "Gostou de X?": parecidas escolhidas a dedo em social/gostou.json, na ordem de lá
+  function gostou() {
+    const combo = t => `gostou|${t.ref}`;
+    for (const t of daVez(dados.gostou, combo)) {
+      const [tipo, id] = t.ref.split('/');
+      const ref = dados[tipo === 'tv' ? 'series' : 'filmes'].find(o => String(o.tmdb_id) === id);
+      const b = dados.midia[t.ref]?.b;
+      const cs = doTema(t.obras).slice(0, MAX_ITENS);
+      if (!ref || !b || cs.length < 5) continue;
+      usar(cs);
+      const titulo = `Gostou de “${ref.title}”? ${cs.length} ${t.titulo}`;
+      return {
+        formato: 'gostou', combo: combo(t), obras: cs.map(c => c.chave),
+        legenda: [titulo, '', ...cs.map(linha), '', 'Qual entra na sua lista? Comente o número.', '', SITE, CREDITO].join('\n'),
+        slides: [{ modelo: 'capaLista', args: { titulo, minimo: null, plat: null, logo: null, imagem: cena(b), tipoLabel: tipo === 'tv' ? 'Séries parecidas' : 'Filmes parecidos' } },
+          ...cs.map((c, i) => item(c, i + 1)), { modelo: 'fechoPersonagens', args: { final: 'Qual entra na sua lista?', pedido: 'Comente o número' } }],
+      };
+    }
+    return null;
+  }
+
+  // Mais vistos: números do arquivo oficial da Netflix, conferidos em social/vistos.json; velho demais não sai
+  function vistos() {
+    const combo = t => `vistos|${t.id}`;
+    const t = daVez(dados.vistos, combo).find(x => hoje <= x.ate);
+    if (!t) return null;
+    t.itens.forEach(x => usadas.add(x.chave));
+    return {
+      formato: 'vistos', combo: combo(t), obras: t.itens.map(x => x.chave),
+      legenda: [t.titulo, '', ...t.itens.map((x, i) => `${i + 1}. ${x.t}`), '', 'Quantos você já viu? Comente.', '', SITE, 'Fontes: Netflix (visualizações nos primeiros 91 dias) e TMDB.'].join('\n'),
+      slides: [{ modelo: 'capaLista', args: { titulo: t.titulo, minimo: null, plat: 'Netflix', logo: logo('Netflix'), imagem: cena(t.itens[0].b), tipoLabel: 'Mais vistos' } },
+        ...t.itens.map((x, i) => ({ modelo: 'itemVisto', args: { x, numero: i + 1, imagem: cena(x.b) } })),
+        { modelo: 'fechoPersonagens', args: { final: 'Quantos você já viu?', pedido: 'Comente aqui' } }],
+    };
+  }
+
+  // Coleção de um diretor, ator ou autor, com todas as obras que temos
   function colecao() {
-    const vez = t => historico.listas[`colecao|${t.id}`] || '';
-    for (const t of [...(dados.colecoes || [])].sort((x, y) => vez(x).localeCompare(vez(y)))) {
-      if (recente(vez(t))) continue;
-      const cs = livres(MINIMO_COLECAO).filter(c => t.obras.includes(c.chave)).sort(porNota).slice(0, 4);
+    for (const t of daVez(dados.colecoes, x => `colecao|${x.id}`)) {
+      const cs = doTema(t.obras).sort(porNota).slice(0, MAX_ITENS);
       if (cs.length < 4) continue;
       usar(cs);
+      const titulo = `${cs.length} ${t.titulo}`;
       return {
         formato: 'colecao', combo: `colecao|${t.id}`, obras: cs.map(c => c.chave),
-        legenda: [t.titulo, '', ...cs.map(linha), '', 'Qual você assiste primeiro? Comente o número.', '', SITE, CREDITO].join('\n'),
-        slides: [{ modelo: 'capaColecao', args: { titulo: t.titulo, pessoa: t.foto, imagens: cs.map(c => cena(c.b)) } },
+        legenda: [titulo, '', ...cs.map(linha), '', 'Qual você assiste primeiro? Comente o número.', '', SITE, CREDITO].join('\n'),
+        slides: [{ modelo: 'capaColecao', args: { titulo, pessoa: t.foto, imagens: cs.slice(0, 4).map(c => cena(c.b)) } },
           ...cs.map((c, i) => item(c, i + 1)), { modelo: 'fechoPersonagens', args: { final: 'Qual você assiste primeiro?', pedido: 'Comente o número' } }],
       };
     }
@@ -172,7 +223,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     .filter(x => x.c && !usadas.has(x.c.chave)).slice(0, 2);
   usar(trocas.map(x => x.c));
 
-  const feed = opcoes.feed === 'lista' ? lista() : (semana === 2 && personagens()) || (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || (semana === 6 && colecao()) || lista();
+  const feed = opcoes.feed === 'lista' ? lista() : (semana === 0 && vistos()) || (semana === 2 && personagens()) || (semana === 3 && gostou()) || (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || (semana === 6 && colecao()) || lista();
   if (feed) pecas.push({ ...feed, lugar: 'feed' });
 
   const temEstreias = semana === 4 && estreias.length > 0;

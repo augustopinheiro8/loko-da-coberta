@@ -71,6 +71,7 @@ async function midia(dados, anterior, fontes, hoje) {
       nova[chave] = {
         p: i.poster_path || antes?.p || null, b: i.backdrop_path || antes?.b || null,
         ano: Number((i.first_air_date || i.release_date || '').slice(0, 4)) || null,
+        ...(i.belongs_to_collection && { col: i.belongs_to_collection.id }), // franquia: os cards não usam sequências
         ...await escolherTrailer(videos, antes, fontes.toca, diaSemana(hoje) === 4),
       };
     } catch (e) {
