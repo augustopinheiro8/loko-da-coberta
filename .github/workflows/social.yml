@@ -60,7 +60,9 @@ jobs:
         with:
           node-version: 24
       - name: Testes
-        run: node --test scripts/social/
+        shell: bash # com pipefail
+        # Os que falharem viram aviso na página da rodada
+        run: node --test scripts/social/*.test.js | tee /tmp/testes.txt || { grep -E '^ *(✖|[A-Za-z]*Error)' /tmp/testes.txt | head -9 | sed 's/^/::error::/'; exit 1; }
       - name: Gerar os cards do dia
         id: gerar
         env:

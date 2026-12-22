@@ -121,7 +121,7 @@ async function main() {
 }
 
 if (require.main === module) {
-  main().catch(e => { console.error(e.message); process.exitCode = 1; });
+  main().catch(e => { console.error(`::error::${e.message}`); process.exitCode = 1; });
 }
 
 module.exports = { gerarDia, variarCapa, outraCena, pautaConferida, streamingConfirmado };
