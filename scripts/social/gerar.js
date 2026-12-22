@@ -53,12 +53,13 @@ async function pautaConferida(dados, dia, historico, opcoes, confirma, vetadas) 
   const livre = tipo => o => !vetadas.has(`${tipo}/${o.tmdb_id}`);
   const streaming = Object.fromEntries([...dados.filmes.map(o => ['movie', o]), ...dados.series.map(o => ['tv', o])]
     .map(([tipo, o]) => [`${tipo}/${o.tmdb_id}`, o.streaming]));
-  for (let volta = 0; volta < 6; volta++) {
+  for (let volta = 0; volta < 60; volta++) {
     const pauta = pautaDoDia({ ...dados, filmes: dados.filmes.filter(livre('movie')), series: dados.series.filter(livre('tv')) }, dia, historico, opcoes);
     // Estreias vêm da busca do dia, não da base
     const novas = [...new Set(pauta.filter(p => p.formato !== 'estreias').flatMap(p => p.obras))].filter(c => !conferidas.has(c));
     if (!novas.length) return pauta;
     await Promise.all(novas.map(async c => { conferidas.add(c); if (!await confirma(c, streaming[c])) vetadas.add(c); }));
+    if (!volta && novas.length > 2 && novas.every(c => vetadas.has(c))) break; // nenhuma na primeira volta: é a fonte, não as obras
   }
   throw new Error('não deu para conferir o streaming das obras do dia (TMDB fora do ar?)');
 }

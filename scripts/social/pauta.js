@@ -124,7 +124,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
   const story = (formato, slide, obras, titulo) => pecas.push({ formato, lugar: 'story', obras, slides: [slide], legenda: [titulo, SITE, CREDITO].join('\n') });
 
   // Trocas primeiro: são notícia do dia e não podem ser tomadas pelo feed
-  const trocas = (dados.robo.trocas || []).filter(t => diasEntre(t.dia, hoje) <= 1)
+  const trocas = (dados.robo.trocas || []).filter(t => diasEntre(t.dia, hoje) <= 1 && !(historico.obras[t.chave] >= t.dia)) // já saiu desde a troca
     .map(t => ({ t, c: todas.find(c => c.chave === t.chave && c.obra.streaming === t.para) }))
     .filter(x => x.c && !usadas.has(x.c.chave)).slice(0, 2);
   usar(trocas.map(x => x.c));

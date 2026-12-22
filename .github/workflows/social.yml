@@ -25,6 +25,7 @@ on:
 # Uma por vez, sem cancelar a que está no meio
 concurrency:
   group: social
+  queue: max # sem isto, um terceiro disparo cancelaria o que está esperando
 
 permissions:
   contents: read
@@ -87,7 +88,7 @@ jobs:
         run: |
           node scripts/social/publicar.js --so "$SO" ${DIA:+--dia "$DIA"}
           sleep 300
-          node scripts/social/publicar.js --conferir
+          node scripts/social/publicar.js --conferir --teste
       - name: Salvar o registro
         if: always()
         run: bash scripts/social/salvar.sh

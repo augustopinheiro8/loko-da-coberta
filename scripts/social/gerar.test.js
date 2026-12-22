@@ -77,3 +77,15 @@ test('estreias não estão na base e não passam por esta conferência', async (
   assert.strictEqual(pauta[0].formato, 'estreias');
   assert.ok(vistas.length && !vistas.some(c => c.startsWith('movie/90')));
 });
+
+test('muitas obras sem confirmação, uma por volta, não derrubam o dia', async () => {
+  let primeira = true, vetos = 0;
+  const confirma = async () => {
+    if (!primeira) return true;
+    primeira = false;
+    queueMicrotask(() => { primeira = true; }); // as chamadas de uma volta saem juntas
+    return ++vetos > 12;
+  };
+  const pauta = await pautaConferida(base(100), '2026-12-21', vazio, {}, confirma, new Set());
+  assert.ok(pauta.length && vetos > 12);
+});

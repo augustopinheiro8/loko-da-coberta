@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { criarBuffer } = require('./buffer');
-const { horarios, publicarDia, conferirEnvios, avisoDaChave } = require('./publicar');
+const { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia } = require('./publicar');
 
 const DIA = '2026-12-23'; // quarta
 const CEDO = new Date('2026-12-23T09:10:00Z');
@@ -158,4 +158,21 @@ test('upload manda os bytes e só aceita imagem pronta', async () => {
 });
 test('situação de post apagado é null', async () => {
   assert.strictEqual(await criarBuffer('s3', rede([json({ errors: [{ message: 'x', extensions: { code: 'NOT_FOUND' } }] })])).situacao('p'), null);
+});
+
+test('repetir o teste no mesmo dia avisa em vez de terminar verde', async () => {
+  const { posts } = await rodar(falso(), vazio(), { so: 'story' });
+  const b = falso();
+  const { falhas } = await rodar(b, posts, { so: 'story' });
+  assert.strictEqual(b.envios.length, 0);
+  assert.match(falhas[0], /já foi enviada hoje/);
+});
+test('no teste, post ainda na fila conta como falha', async () => {
+  const r = await conferirEnvios({ posts: enviado(), buffer: { situacao: async () => ({ status: 'sending' }) }, agora: new Date('2026-12-23T21:05:00Z'), gravar: () => {}, tolerancia: 0 });
+  assert.strictEqual(r.falhas.length, 1);
+});
+test('a noite percebe que a rodada da manhã não aconteceu, mesmo conferindo após a meia-noite', () => {
+  assert.match(faltouODia([], new Date('2026-12-24T01:10:00Z')), /23\/12/);
+  assert.match(faltouODia([{ dia: '2026-12-22' }], new Date('2026-12-24T05:00:00Z')), /23\/12/);
+  assert.strictEqual(faltouODia([{ dia: DIA }], new Date('2026-12-24T05:00:00Z')), null);
 });

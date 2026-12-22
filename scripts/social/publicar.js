@@ -1,6 +1,7 @@
 // Agenda no Buffer os cards que gerar.js deixou em social/saida/<dia>/ e registra em data/posts.json.
 // Uso: node scripts/social/publicar.js [--dia AAAA-MM-DD] [--so feed|story]   (--so: só a primeira peça, daqui a 2 minutos)
 //      node scripts/social/publicar.js --conferir                             (o que já devia ter saído, saiu?)
+//      ... --conferir --teste                                                 (logo após o --so: não espera e não cobra o dia inteiro)
 const fs = require('fs');
 const path = require('path');
 const { criarBuffer } = require('./buffer');
@@ -24,7 +25,7 @@ function horarios(pecas, dia) {
 async function publicarDia({ relatorio, posts, buffer, canal, lerImagem, agora, gravar, so }) {
   const { dia } = relatorio;
   const falhas = [];
-  posts.registro = posts.registro.filter(r => Date.parse(dia) - Date.parse(r.dia) <= 90 * DIA_MS);
+  posts.registro = posts.registro.filter(r => agora.getTime() - Date.parse(r.dia) <= 90 * DIA_MS);
   let pecas = relatorio.pecas.filter(p => p.ok);
   const quando = horarios(relatorio.pecas, dia);
   if (so) {
@@ -37,7 +38,10 @@ async function publicarDia({ relatorio, posts, buffer, canal, lerImagem, agora, 
 
   for (const p of pecas) {
     const hora = quando.get(p.id);
-    if (feitas().some(r => r.id === p.id || r.quando === hora || (p.lugar === 'feed' && r.lugar === 'feed'))) continue;
+    if (feitas().some(r => r.id === p.id || r.quando === hora || (p.lugar === 'feed' && r.lugar === 'feed'))) {
+      if (so) falhas.push(`${p.id}: já foi enviada hoje`);
+      continue;
+    }
     const r = { dia, id: p.id, lugar: p.lugar, formato: p.formato, obras: p.obras, combo: p.combo, quando: hora };
     const contar = () => { p.obras.forEach(o => { posts.obras[o] = dia; }); if (p.combo) posts.listas[p.combo] = dia; };
     if (ocupados.some(o => Math.abs(o - Date.parse(hora)) < MINUTO)) {
@@ -67,18 +71,24 @@ async function publicarDia({ relatorio, posts, buffer, canal, lerImagem, agora, 
   return { posts, falhas };
 }
 
-async function conferirEnvios({ posts, buffer, agora, gravar }) {
+async function conferirEnvios({ posts, buffer, agora, gravar, tolerancia = 30 }) {
   const falhas = [];
   for (const r of posts.registro.filter(r => r.estado === 'agendada' && Date.parse(r.quando) <= agora.getTime())) {
     const s = await buffer.situacao(r.buffer);
     if (!s) Object.assign(r, { estado: 'pulada', motivo: 'apagado no Buffer' });
     else if (s.status === 'sent') Object.assign(r, { estado: 'publicada', link: s.link });
     else if (s.status === 'error') Object.assign(r, { estado: 'erro', motivo: s.erro || 'sem motivo' });
-    else if (agora.getTime() - Date.parse(r.quando) > 30 * MINUTO) falhas.push(`${r.id}: ainda não saiu (${s.status})`);
+    else if (agora.getTime() - Date.parse(r.quando) > tolerancia * MINUTO) falhas.push(`${r.id}: ainda não saiu (${s.status})`);
     if (r.estado === 'erro') falhas.push(`${r.id}: ${r.motivo}`);
     gravar(posts);
   }
   return { posts, falhas };
+}
+
+// Sem nenhum registro do dia, a rodada da manhã não aconteceu. 6 h de folga: o GitHub pode atrasar a noite para depois da meia-noite
+function faltouODia(registro, agora) {
+  const dia = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date(agora.getTime() - 6 * 36e5));
+  return registro.some(r => r.dia === dia) ? null : `nada foi agendado em ${dia.slice(8)}/${dia.slice(5, 7)}: a rodada da manhã não aconteceu`;
 }
 
 // `vence` vem da variável BUFFER_VENCE do GitHub; vazia = não avisa
@@ -97,9 +107,9 @@ async function main() {
   const comum = { posts: lerSeHouver('posts', { obras: {}, listas: {}, registro: [] }), buffer: criarBuffer(process.env.BUFFER_API_KEY), agora, gravar: gravarPosts };
   let r;
   if (process.argv.includes('--conferir')) {
-    r = await conferirEnvios(comum);
-    const aviso = avisoDaChave(process.env.BUFFER_VENCE, hoje);
-    if (aviso) r.falhas.push(aviso);
+    const teste = process.argv.includes('--teste');
+    r = await conferirEnvios({ ...comum, tolerancia: teste ? 0 : 30 });
+    if (!teste) r.falhas.push(...[faltouODia(r.posts.registro, agora), avisoDaChave(process.env.BUFFER_VENCE, hoje)].filter(Boolean));
   } else {
     const so = opcao('--so');
     if (process.argv.includes('--so') && !['feed', 'story'].includes(so)) throw new Error('--so aceita feed ou story');
@@ -116,4 +126,4 @@ if (require.main === module) {
   main().catch(e => { console.error(`::error::${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { horarios, publicarDia, conferirEnvios, avisoDaChave };
+module.exports = { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia };

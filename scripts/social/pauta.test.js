@@ -158,3 +158,10 @@ test('policial, crimes e máfia contam como o mesmo tema', () => {
     assert.ok(feed(p).combo.startsWith('tv|drama'));
   }
 });
+
+test('troca que já saiu ontem não se repete; obra que saiu antes da troca ainda é notícia', () => {
+  const filmes = Array.from({ length: 8 }, () => f());
+  const t = o => ({ chave: 'movie/' + o.tmdb_id, title: o.title, de: 'Netflix', para: 'Prime Video', dia: '2026-12-20' });
+  const p = pautaDoDia(base({ filmes, trocas: [t(filmes[6]), t(filmes[7])] }), SEG, { obras: { ['movie/' + filmes[6].tmdb_id]: '2026-12-20', ['movie/' + filmes[7].tmdb_id]: '2026-12-10' }, listas: {} });
+  assert.deepStrictEqual(p.filter(x => x.formato === 'troca').map(x => x.obras[0]), ['movie/' + filmes[7].tmdb_id]);
+});
