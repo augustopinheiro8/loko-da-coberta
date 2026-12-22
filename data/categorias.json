@@ -30,7 +30,7 @@
 {"key":"guerra","label":"Guerra","accent":"#f97316","count":27,"avg":7.78},
 {"key":"ficção","label":"Ficção","accent":"#67e8f9","count":45,"avg":7.42},
 {"key":"politica","label":"Política","accent":"#93c5fd","count":6,"avg":7.38},
-{"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":7.42},
+{"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":7.43},
 {"key":"assassinos","label":"Assassinos","accent":"#f87171","count":5,"avg":7.74},
 {"key":"terror","label":"Terror","accent":"#ef4444","count":13,"avg":7.01},
 {"key":"mafia_gângsteres","label":"Máfia/Gângsteres","accent":"#fca5a5","count":13,"avg":7.92},
@@ -41,7 +41,7 @@
 {"key":"aventura","label":"Aventura","accent":"#22c55e","count":10,"avg":7.02},
 {"key":"nacionais","label":"Nacionais","accent":"#22c55e","count":27,"avg":7.14},
 {"key":"animacao","label":"Animação","accent":"#f472b6","count":6,"avg":8.07},
-{"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":7,"avg":8.16},
+{"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":7,"avg":8.14},
 {"key":"superheroi","label":"Super-Heróis","accent":"#3b82f6","count":33,"avg":7.49}
 ]
 }
