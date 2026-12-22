@@ -1,7 +1,7 @@
 // Pauta do dia: escolhe as peças (1 feed + stories) só com dados da base.
 const { createHash } = require('crypto');
 const { SAIU } = require('../regras');
-const { artigo, nota } = require('./modelos');
+const { artigo } = require('./modelos');
 
 const MINIMO_LISTA = 7.5;
 const MINIMO_DICA = 8;
@@ -36,7 +36,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
   const livres = minimo => todas.filter(c => c.obra.rating >= minimo && !usadas.has(c.chave) && !recente(historico.obras[c.chave]));
   const porNota = (x, y) => y.obra.rating - x.obra.rating || x.obra.tmdb_id - y.obra.tmdb_id;
   const usar = cs => cs.forEach(c => usadas.add(c.chave));
-  const linha = (c, i) => `${i + 1}. ${c.obra.title}${c.obra.year ? ` (${c.obra.year})` : ''}, IMDb ${nota(c.obra.rating)}`;
+  const linha = (c, i) => `${i + 1}. ${c.obra.title}`;
   const legenda = (titulo, cs) => [titulo, '', ...cs.map(linha), '', SITE, CREDITO].join('\n');
   const item = (c, numero) => ({ modelo: 'itemObra', args: { obra: c.obra, numero, imagem: cena(c.b), logo: logo(c.obra.streaming), tipo: c.tipo } });
 

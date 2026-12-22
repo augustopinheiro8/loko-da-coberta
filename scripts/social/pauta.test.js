@@ -46,6 +46,8 @@ test('segunda gera lista com capa, 5 itens e fechamento', () => {
   assert.strictEqual(l.slides[0].args.titulo, 'Guerra: 5 filmes nota 7,5+ no Prime Video');
   assert.deepStrictEqual(l.slides.map(x => x.modelo), ['capaLista', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'fechamento']);
   assert.ok(l.legenda.includes('Fontes: TMDB, IMDb e JustWatch.'));
+  // Ano e nota de cada obra já estão no card
+  assert.ok(l.legenda.includes('\n1. ') && !/\(\d{4}\)|, IMDb \d/.test(l.legenda));
 });
 test('obra sem cena nunca entra', () => {
   const filmes = Array.from({ length: 6 }, () => f());
