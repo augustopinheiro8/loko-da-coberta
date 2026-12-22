@@ -89,8 +89,14 @@ function itemPersonagem({ obra, numero, nome, textos, foto, logo }) {
 <p class="meta">${esc(obra.title)}</p>${textos.map(([r, t]) => `<p class="ficha"><b>${esc(r)}:</b> ${esc(t)}</p>`).join('')}${selos(obra, logo)}</div></section>`;
 }
 
-function fechoPersonagens({ final }) {
-  return `<section class="ab feed fecho"><div class="txt"><h1>${esc(final)}</h1><p class="arraste">Comente o número de quem você escolheu</p>
+// Coleção: quatro cenas com o retrato oficial da pessoa no centro
+function capaColecao({ titulo, pessoa, imagens }) {
+  return `<section class="ab feed colecao"><div class="quadro">${imagens.map(i => `<img src="${esc(i)}" alt="">`).join('')}<img class="retrato" src="${esc(pessoa)}" alt=""></div>
+<div class="txt"><p class="tipo">Coleção</p><h1>${esc(titulo)}</h1><p class="arraste">Arraste para ver</p></div></section>`;
+}
+
+function fechoPersonagens({ final, pedido = 'Comente o número de quem você escolheu' }) {
+  return `<section class="ab feed fecho"><div class="txt"><h1>${esc(final)}</h1><p class="arraste">${esc(pedido)}</p>
 <p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
 }
 
@@ -100,5 +106,5 @@ function pagina(secao, largura, altura) {
 body { width:${largura}px; height:${altura}px; }</style></head><body>${secao}</body></html>`;
 }
 
-const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens };
+const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao };
 module.exports = { nota, oscarTexto, artigo, pagina, SLIDES, ...SLIDES };

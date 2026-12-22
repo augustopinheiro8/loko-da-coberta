@@ -151,6 +151,26 @@ test('o dia tem no máximo 5 peças, e troca e estreia têm prioridade', () => {
   assert.strictEqual(p.filter(x => x.formato === 'troca').length, 2);
   assert.ok(p.some(x => x.lugar === 'story' && x.formato === 'estreias'));
 });
+const SAB = '2026-12-26';
+test('sábado sai coleção: 4 obras da pessoa, a que nunca saiu primeiro; sem 4 livres, sai lista', () => {
+  const filmes = Array.from({ length: 10 }, (_, i) => f({ rating: 7 + i / 10 }));
+  const obras = filmes.map(o => 'movie/' + o.tmdb_id);
+  const d = { ...base({ filmes }), colecoes: [{ id: 'a', titulo: 'A', foto: 'x', obras }, { id: 'b', titulo: 'B', foto: 'x', obras }] };
+  const sai = (dados, listas = {}, h = {}) => feed(pautaDoDia(dados, SAB, { obras: h, listas }));
+  assert.strictEqual(sai(d).combo, 'colecao|a');
+  assert.deepStrictEqual(sai(d).obras, obras.slice(-4).reverse());
+  assert.strictEqual(sai(d, { 'colecao|a': '2026-01-03' }).combo, 'colecao|b');
+  assert.strictEqual(sai({ ...d, colecoes: [{ id: 'a', titulo: 'A', foto: 'x', obras: obras.slice(0, 3) }] }).formato, 'lista');
+  assert.notStrictEqual(feed(pautaDoDia(d, SEG, vazio)).formato, 'colecao');
+});
+test('colecoes.json: ids únicos, foto do TMDB e pelo menos 4 obras que existem na base', () => {
+  const { ler } = require('../dados');
+  const existe = new Set([...ler('series').map(o => 'tv/' + o.tmdb_id), ...ler('filmes').map(o => 'movie/' + o.tmdb_id)]);
+  const cs = require('../../social/colecoes.json');
+  assert.strictEqual(new Set(cs.map(c => c.id)).size, cs.length);
+  for (const c of cs) assert.ok(c.obras.length >= 4 && c.obras.every(o => existe.has(o)) && /^https:\/\/image\.tmdb\.org\/t\/p\/h632\/.+/.test(c.foto), c.id);
+});
+
 const TER = '2026-12-22';
 function comTema(extra = {}, obra = {}) {
   const series = [s(obra), s(), s(), s()];

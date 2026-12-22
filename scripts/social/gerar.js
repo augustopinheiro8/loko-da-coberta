@@ -107,7 +107,7 @@ async function main() {
   const i = process.argv.indexOf('--dia');
   const dia = i > 0 ? process.argv[i + 1] : new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
   const dados = { filmes: ler('filmes'), series: ler('series'), midia: ler('midia'), vitrine: ler('vitrine'), robo: ler('robo'),
-    temas: JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'social', 'temas.json'), 'utf8')) };
+    temas: require('../../social/temas.json'), colecoes: require('../../social/colecoes.json') };
   const historico = lerSeHouver('posts', { obras: {}, listas: {} });
   const pasta = path.join(__dirname, '..', '..', 'social', 'saida', dia);
   const nav = await abrirChrome();

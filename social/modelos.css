@@ -51,11 +51,17 @@ h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
 .grade b { display: block; font: 700 30px/1.2 var(--texto); color: var(--tinta); }
 .elenco .txt { margin-top: auto; margin-bottom: 70px; }
 .elenco h1 { font-size: 76px; }
+.colecao h1 { text-wrap: balance; }
 .personagem .foto { overflow: hidden; }
 .personagem .txt { margin: 36px 84px 84px; }
 .personagem .num { font-size: 92px; }
 .ficha { font: 400 30px/1.35 var(--texto); margin: 0 0 12px; }
 .personagem .rodape { margin-top: 28px; }
+
+/* Coleção */
+.quadro { position: relative; flex: 1 1 0; min-height: 440px; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quadro img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quadro .retrato { position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%); border-radius: 50%; border: 10px solid var(--papel); object-position: 50% 20%; }
 
 /* Embate: as duas obras empilhadas, com a pergunta no meio */
 .embate .foto { min-height: 340px; object-position: 50% 25%; }

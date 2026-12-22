@@ -5,6 +5,7 @@ const { artigo } = require('./modelos');
 
 const MINIMO_LISTA = 7.5;
 const MINIMO_DICA = 8;
+const MINIMO_COLECAO = 7;
 const DIAS_SEM_REPETIR = 60;
 const DIAS_SEM_REPETIR_CATEGORIA = 5;
 const MAX_PECAS = 5; // por dia, contando o feed
@@ -98,6 +99,24 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     return null;
   }
 
+  // Coleção de um diretor, ator ou autor: as que nunca saíram primeiro, depois a mais antiga
+  function colecao() {
+    const vez = t => historico.listas[`colecao|${t.id}`] || '';
+    for (const t of [...(dados.colecoes || [])].sort((x, y) => vez(x).localeCompare(vez(y)))) {
+      if (recente(vez(t))) continue;
+      const cs = livres(MINIMO_COLECAO).filter(c => t.obras.includes(c.chave)).sort(porNota).slice(0, 4);
+      if (cs.length < 4) continue;
+      usar(cs);
+      return {
+        formato: 'colecao', combo: `colecao|${t.id}`, obras: cs.map(c => c.chave),
+        legenda: [t.titulo, '', ...cs.map(linha), '', 'Qual você assiste primeiro? Comente o número.', '', SITE, CREDITO].join('\n'),
+        slides: [{ modelo: 'capaColecao', args: { titulo: t.titulo, pessoa: t.foto, imagens: cs.map(c => cena(c.b)) } },
+          ...cs.map((c, i) => item(c, i + 1)), { modelo: 'fechoPersonagens', args: { final: 'Qual você assiste primeiro?', pedido: 'Comente o número' } }],
+      };
+    }
+    return null;
+  }
+
   function fimDeSemana() {
     const pool = livres(MINIMO_DICA).sort((x, y) => x.chave.localeCompare(y.chave));
     if (pool.length < 4) return null;
@@ -153,7 +172,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     .filter(x => x.c && !usadas.has(x.c.chave)).slice(0, 2);
   usar(trocas.map(x => x.c));
 
-  const feed = opcoes.feed === 'lista' ? lista() : (semana === 2 && personagens()) || (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || lista();
+  const feed = opcoes.feed === 'lista' ? lista() : (semana === 2 && personagens()) || (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || (semana === 6 && colecao()) || lista();
   if (feed) pecas.push({ ...feed, lugar: 'feed' });
 
   const temEstreias = semana === 4 && estreias.length > 0;
