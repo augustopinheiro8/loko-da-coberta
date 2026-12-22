@@ -90,22 +90,6 @@
     "dur": 97
    },
    {
-    "id": 1454680,
-    "t": "Victor, como Hugo",
-    "gen": [
-     "Drama",
-     "Comédia"
-    ],
-    "p": "/n9cEIvxhT5KVIUP8wIRqze08WEc.jpg",
-    "b": "/vmgg3BZ7xSTawLcm2ATg7telLpF.jpg",
-    "sin": "Inspirado por Victor Hugo, o ator Robert Zucchini carrega consigo uma doce melancolia quando não está no palco. Todas as noites, ele lota as salas de espetáculos, transmitindo seu amor pelas palavras. Até o dia em que reaparece sua filha, que ele não viu crescer… E se, pela primeira vez, amar fosse melhor do que admirar?",
-    "yt": "h651263waC0",
-    "fala": "leg",
-    "data": "2026-12-24",
-    "onde": "Cinema",
-    "dur": 88
-   },
-   {
     "id": 1523898,
     "t": "Se Eu Fosse Você 3",
     "gen": [
@@ -164,6 +148,19 @@
     "data": "2026-12-25",
     "onde": "Digital",
     "dur": null
+   },
+   {
+    "id": 1881058,
+    "t": "MARTA",
+    "gen": [
+     "Drama"
+    ],
+    "p": "/re0EgoLbmKg9pivI6H8YIFopdtd.jpg",
+    "b": "/oM7IE814EkacrovoIur1LUPpTHV.jpg",
+    "sin": "Marta, uma adolescente de 16 anos, vive sob o controle de uma mãe religiosa que a prepara para o convento. Ao se apaixonar por Francisco, o jovem jardineiro da propriedade, desperta em si o desejo de amor e liberdade. Quando a mãe descobre o romance e afasta o rapaz, Marta busca em sua fé forças para desafiar o destino que lhe foi imposto. Entre a repressão e a devoção, ela precisará encontrar seu próprio caminho para a liberdade.",
+    "data": "2026-12-23",
+    "onde": "Cinema",
+    "dur": 13
    }
   ],
   "tv": [
