@@ -1,25 +1,15 @@
 // Confere se o Instagram está ligado ao Buffer. Só lê: não publica nada e nunca mostra a chave.
 // Uso: BUFFER_API_KEY no ambiente (basta a permissão account:read); node scripts/social/conferir-buffer.js
+const { criarBuffer } = require('./buffer');
+
 const CONTA = 'lokodacoberta8';
 
 async function conferir(chave, buscar = fetch) {
   if (!chave) throw new Error('falta BUFFER_API_KEY');
-  const consultar = async (query, variables) => {
-    try {
-      const r = await buscar('https://api.buffer.com', {
-        method: 'POST', headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, variables }), signal: AbortSignal.timeout(20000),
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.errors) throw new Error(j.errors?.[0]?.message || `HTTP ${r.status}`);
-      return j.data;
-    } catch (e) {
-      throw new Error(`Buffer: ${e.message.replaceAll(chave, '***')}`);
-    }
-  };
+  const { consultar } = criarBuffer(chave, buscar);
   const canais = [];
   for (const o of (await consultar('query { account { organizations { id } } }')).account.organizations) {
-    canais.push(...(await consultar('query ($id: OrganizationId!) { channels(input: { organizationId: $id }) { name service type isDisconnected isLocked isQueuePaused } }', { id: o.id })).channels);
+    canais.push(...(await consultar('query ($id: OrganizationId!) { channels(input: { organizationId: $id }) { id name service type isDisconnected isLocked isQueuePaused } }', { id: o.id })).channels.map(c => ({ ...c, organizacao: o.id })));
   }
   const canal = canais.find(c => c.service === 'instagram' && c.name.replace('@', '').toLowerCase() === CONTA);
   if (!canal) throw new Error(`@${CONTA} não está conectado ao Buffer (canais: ${canais.map(c => `${c.service} ${c.name}`).join(', ') || 'nenhum'})`);

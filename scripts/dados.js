@@ -20,6 +20,7 @@ function gravar({ series, filmes, categorias, robo }) {
 
 const gravarMidia = m => fs.writeFileSync(arquivo('midia'), `{\n${Object.entries(m).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
 const gravarVitrine = v => fs.writeFileSync(arquivo('vitrine'), JSON.stringify(v, null, 1) + '\n');
+const gravarPosts = p => fs.writeFileSync(arquivo('posts'), `{\n"obras": ${JSON.stringify(p.obras)},\n"listas": ${JSON.stringify(p.listas)},\n"registro": ${lista(p.registro)}\n}\n`);
 
 function recalcular(categorias, dados) {
   for (const tipo of ['series', 'filmes']) {
@@ -32,4 +33,4 @@ function recalcular(categorias, dados) {
   }
 }
 
-module.exports = { ler, lerSeHouver, gravar, gravarMidia, gravarVitrine, recalcular };
+module.exports = { ler, lerSeHouver, gravar, gravarMidia, gravarVitrine, gravarPosts, recalcular };

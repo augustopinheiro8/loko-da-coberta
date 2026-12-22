@@ -11,7 +11,7 @@ const buffer = canais => async (url, o) => {
 };
 
 test('acha o canal do Instagram', async () => {
-  assert.deepStrictEqual(await conferir('segredo', buffer([{ ...canal, service: 'threads' }, canal])), canal);
+  assert.deepStrictEqual(await conferir('segredo', buffer([{ ...canal, service: 'threads' }, canal])), { ...canal, organizacao: '1' });
 });
 test('recusa outra conta, conta pessoal, desconectada, bloqueada ou com fila pausada', async () => {
   for (const [extra, erro] of [[{ name: 'outra' }, /não está conectado/], [{ type: 'profile' }, /pessoal/], [{ isDisconnected: true }, /desconectou/], [{ isLocked: true }, /bloqueado/], [{ isQueuePaused: true }, /pausada/]]) {
