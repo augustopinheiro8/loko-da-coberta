@@ -29,8 +29,8 @@ jobs:
         with:
           node-version: 24
       - env:
-          IG_TOKEN: ${{ secrets.IG_TOKEN }}
-        run: node scripts/social/conferir-instagram.js
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node scripts/social/conferir-buffer.js
 
   cards:
     if: ${{ !inputs.conferir_instagram }}
