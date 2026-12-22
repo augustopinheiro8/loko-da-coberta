@@ -1,0 +1,54 @@
+/* Cards do Instagram, visual claro (aprovado em 18/12). Feed 1080x1350, story 1080x1920. */
+:root {
+  --papel: oklch(99% 0.002 250);
+  --tinta: oklch(21% 0.012 70);
+  --amarelo: oklch(86% 0.17 92);
+  --cinza: oklch(50% 0.01 70);
+  --titulo: 'Besley', serif;
+  --texto: 'Public Sans', sans-serif;
+}
+html, body { margin: 0; overflow: clip; background: var(--papel); }
+.ab { position: relative; overflow: hidden; display: flex; flex-direction: column; background: var(--papel); color: var(--tinta); font-family: var(--texto); }
+.feed { width: 1080px; height: 1350px; }
+.story { width: 1080px; height: 1920px; }
+
+/* A foto ocupa o que o texto deixa, com um mínimo; texto que não cabe nem assim faz a peça ser pulada */
+.foto { flex: 1 1 0; min-height: 440px; width: 100%; object-fit: cover; display: block; }
+.story .foto { min-height: 760px; }
+.fecho .foto { display: none; }
+
+/* Texto ancorado embaixo; laterais de 84px (o miolo 3:4 pede só 34px) */
+.txt { flex: none; margin: 48px 84px 110px; }
+.story .txt { margin-bottom: 360px; }
+
+.tipo { display: inline-block; background: var(--amarelo); color: var(--tinta); font: 700 30px var(--texto); padding: 8px 18px; margin: 0 0 24px; }
+h1 { font: 800 84px/1.04 var(--titulo); margin: 0; }
+h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
+.story h2 { font-size: 96px; }
+.num { font: 800 120px/1 var(--titulo); color: var(--amarelo); margin: 0; }
+.meta { font: 600 30px var(--texto); margin: 0 0 20px; color: var(--cinza); }
+.sin { font: 400 30px/1.4 var(--texto); margin: 0 0 32px; max-width: 860px; }
+.frase { font: 600 44px/1.25 var(--texto); margin: 0 0 32px; }
+.arraste, .site { font: 600 30px var(--texto); margin: 28px 0 0; }
+.story .site { font-size: 32px; margin-top: 40px; }
+
+.rodape { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; }
+.capa .rodape { margin-top: 32px; }
+.selo { display: flex; align-items: center; gap: 14px; }
+.selo .imdb { background: var(--amarelo); color: var(--tinta); font: 800 28px var(--texto); padding: 4px 10px; }
+.selo b { font: 800 60px var(--titulo); }
+.onde { display: flex; align-items: center; gap: 16px; font: 600 30px/1.2 var(--texto); }
+.onde img { width: 72px; height: 72px; border-radius: 14px; }
+.oscar { font: 800 40px/1 var(--titulo); border-left: 6px solid var(--amarelo); padding-left: 18px; }
+.oscar span { display: block; font: 600 24px var(--texto); margin-bottom: 6px; color: var(--cinza); }
+
+.lista-estreias { list-style: none; padding: 0; margin: 0; }
+.lista-estreias li { font: 800 52px/1.1 var(--titulo); margin: 0 0 20px; }
+.lista-estreias small { display: block; font: 600 28px var(--texto); color: var(--cinza); margin-top: 6px; }
+
+.marca { position: absolute; right: 84px; top: 40px; font: 600 26px var(--texto); margin: 0; color: var(--papel); text-shadow: 0 1px 6px oklch(0% 0 0 / .6); }
+.story .marca { top: 270px; }
+.fecho { display: grid; place-items: center; text-align: center; }
+.fecho .txt { margin: 0 84px; }
+.fecho h1 { font-size: 64px; }
+.fecho .marca { color: var(--tinta); text-shadow: none; }

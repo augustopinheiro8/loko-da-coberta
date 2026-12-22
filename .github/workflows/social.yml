@@ -1,0 +1,39 @@
+name: Social
+
+# Fase C1: só gera os cards do dia e guarda como artefato. Não publica nada.
+on:
+  schedule:
+    - cron: '10 9 * * *' # 06:10 em Brasília, depois da rodada do site
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: Dia da pauta (AAAA-MM-DD). Vazio = hoje
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Testes
+        run: node --test scripts/social/
+      - name: Gerar os cards do dia
+        env:
+          DIA: ${{ inputs.dia }}
+        run: node scripts/social/gerar.js ${DIA:+--dia "$DIA"}
+      - name: Guardar os cards
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: cards
+          path: social/saida/
+          retention-days: 7
+          if-no-files-found: ignore

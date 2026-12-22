@@ -1,0 +1,118 @@
+// Testes da pauta diária dos cards. Uso: node --test scripts/social/
+const test = require('node:test');
+const assert = require('node:assert');
+const { pautaDoDia } = require('./pauta');
+const { SAIU } = require('../regras');
+
+// 2026-12-21 = segunda, 24 = quinta, 25 = sexta
+const SEG = '2026-12-21', QUI = '2026-12-24', SEX = '2026-12-25';
+let n = 0;
+const f = extra => ({ title: `F${++n}`, rating: 8, cat: 'guerra', catLabel: 'Guerra', streaming: 'Prime Video', synopsis: 's', year: 2000, duration: 100, oscars: 0, tmdb_id: n, ...extra });
+const s = extra => ({ title: `S${++n}`, rating: 8.5, cat: 'crimes', catLabel: 'Crimes', streaming: 'Netflix', synopsis: 's', seasons: 2, episodes: 10, tmdb_id: n, ...extra });
+function base({ filmes, series, estreias = null, trocas = [], semCena = [] } = {}) {
+  filmes ??= Array.from({ length: 6 }, () => f());
+  series ??= Array.from({ length: 6 }, () => s());
+  const midia = {};
+  for (const o of filmes) if (!semCena.includes(o.title)) midia['movie/' + o.tmdb_id] = { b: `/b${o.tmdb_id}.jpg` };
+  for (const o of series) if (!semCena.includes(o.title)) midia['tv/' + o.tmdb_id] = { b: `/b${o.tmdb_id}.jpg` };
+  return { filmes, series, midia, vitrine: { logos: { 'Prime Video': '/p.png' }, estreias }, robo: { trocas } };
+}
+const vazio = { obras: {}, listas: {} };
+const feed = p => p.find(x => x.lugar === 'feed');
+const obrasDe = p => p.flatMap(x => x.obras);
+const estreia = (i, extra) => ({ id: 900 + i, t: `E${i}`, b: `/e${i}.jpg`, sin: 's', data: '2026-12-23', onde: 'Cinema', dur: 100, ...extra });
+
+test('quinta com estreias gera feed de estreias e story de estreias', () => {
+  const p = pautaDoDia(base({ estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [estreia(1), estreia(2)], tv: [estreia(3)] } }), QUI, vazio);
+  assert.strictEqual(feed(p).formato, 'estreias');
+  assert.ok(p.some(x => x.lugar === 'story' && x.formato === 'estreias'));
+});
+test('quinta sem estreias gera lista, sem erro', () => {
+  const p = pautaDoDia(base(), QUI, vazio);
+  assert.strictEqual(feed(p).formato, 'lista');
+  assert.ok(!p.some(x => x.formato === 'estreias'));
+});
+test('sexta gera fim de semana com 4 obras', () => {
+  const p = pautaDoDia(base(), SEX, vazio);
+  assert.strictEqual(feed(p).formato, 'fimdesemana');
+  assert.strictEqual(feed(p).obras.length, 4);
+});
+test('segunda gera lista com capa, 5 itens e fechamento', () => {
+  const d = base({ series: [] });
+  const p = pautaDoDia(d, SEG, vazio);
+  const l = feed(p);
+  assert.strictEqual(l.formato, 'lista');
+  assert.strictEqual(l.slides.length, 7);
+  assert.strictEqual(l.slides[0].args.titulo, 'Guerra: 5 filmes nota 7,5+ no Prime Video');
+  assert.deepStrictEqual(l.slides.map(x => x.modelo), ['capaLista', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'fechamento']);
+  assert.ok(l.legenda.includes('Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.'));
+});
+test('obra sem cena nunca entra', () => {
+  const filmes = Array.from({ length: 6 }, () => f());
+  const p = pautaDoDia(base({ filmes, semCena: [filmes[0].title] }), SEG, vazio);
+  assert.ok(!obrasDe(p).includes('movie/' + filmes[0].tmdb_id));
+});
+test('nota vazia, streaming vazio e fora do catálogo nunca entram', () => {
+  const ruins = [f({ rating: null }), f({ streaming: null }), f({ streaming: SAIU }), f({ rating: 7.4 })];
+  const p = pautaDoDia(base({ filmes: [...Array.from({ length: 5 }, () => f()), ...ruins] }), SEG, vazio);
+  for (const r of ruins) assert.ok(!obrasDe(p).includes('movie/' + r.tmdb_id));
+});
+test('obra no feed há 30 dias fica de fora; há 61 dias volta', () => {
+  const filmes = Array.from({ length: 6 }, () => f());
+  const x = 'movie/' + filmes[0].tmdb_id;
+  const p30 = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: { [x]: '2026-11-21' }, listas: {} });
+  assert.ok(!obrasDe(p30).includes(x));
+  const p61 = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: { [x]: '2026-10-21' }, listas: {} });
+  assert.ok(feed(p61).obras.includes(x));
+});
+test('nenhuma obra aparece em duas peças do mesmo dia', () => {
+  for (const dia of [SEG, QUI, SEX]) {
+    const o = obrasDe(pautaDoDia(base(), dia, vazio));
+    assert.strictEqual(new Set(o).size, o.length, dia);
+  }
+});
+test('troca de ontem gera story; troca de 5 dias atrás não', () => {
+  const filmes = Array.from({ length: 8 }, () => f());
+  const t = (o, dia) => ({ chave: 'movie/' + o.tmdb_id, title: o.title, de: 'Netflix', para: 'Prime Video', dia });
+  const p = pautaDoDia(base({ filmes, trocas: [t(filmes[6], '2026-12-20'), t(filmes[7], '2026-12-16')] }), SEG, vazio);
+  const trocas = p.filter(x => x.formato === 'troca');
+  assert.deepStrictEqual(trocas.map(x => x.obras[0]), ['movie/' + filmes[6].tmdb_id]);
+});
+test('dias diferentes escolhem listas diferentes quando há mais de um combo', () => {
+  const filmes = [...Array.from({ length: 5 }, () => f()), ...Array.from({ length: 5 }, () => f({ cat: 'drama', catLabel: 'Drama' }))];
+  const titulos = new Set(['2026-12-21', '2026-12-22'].map(d => feed(pautaDoDia(base({ filmes, series: [] }), d, vazio)).slides[0].args.titulo));
+  assert.strictEqual(titulos.size, 2);
+});
+test('lista usada nos últimos 60 dias não se repete', () => {
+  const filmes = [...Array.from({ length: 5 }, () => f()), ...Array.from({ length: 5 }, () => f({ cat: 'drama', catLabel: 'Drama' }))];
+  const p = pautaDoDia(base({ filmes, series: [] }), SEG, { obras: {}, listas: { 'movie|guerra|Prime Video': '2026-12-01' } });
+  assert.ok(feed(p).slides[0].args.titulo.startsWith('Drama'));
+});
+test('stories do dia: dica de filme e de série', () => {
+  const p = pautaDoDia(base({ filmes: Array.from({ length: 12 }, () => f()) }), SEG, vazio);
+  assert.deepStrictEqual(p.filter(x => x.formato === 'dica').map(x => x.slides[0].args.tipo), ['movie', 'tv']);
+});
+test('reserva: com feed forçado em lista, sexta também gera lista', () => {
+  const p = pautaDoDia(base(), SEX, vazio, { feed: 'lista' });
+  assert.strictEqual(feed(p).formato, 'lista');
+});
+test('sinopse longa demais para o card (mais de 200 caracteres) não entra', () => {
+  const longa = f({ synopsis: 'x'.repeat(201) });
+  const p = pautaDoDia(base({ filmes: [...Array.from({ length: 5 }, () => f()), longa] }), SEG, vazio);
+  assert.ok(!obrasDe(p).includes('movie/' + longa.tmdb_id));
+});
+test('estreia com sinopse longa demais fica fora do carrossel', () => {
+  const p = pautaDoDia(base({ estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [estreia(1), estreia(2), estreia(4, { sin: 'x'.repeat(201) })], tv: [estreia(3)] } }), QUI, vazio);
+  assert.ok(!feed(p).obras.includes('movie/904'));
+});
+test('estreias de outra semana (dado velho) não saem: quinta cai para lista', () => {
+  const p = pautaDoDia(base({ estreias: { de: '2026-12-14', ate: '2026-12-20', movie: [estreia(1), estreia(2)], tv: [estreia(3)] } }), QUI, vazio);
+  assert.strictEqual(feed(p).formato, 'lista');
+  assert.ok(!p.some(x => x.formato === 'estreias'));
+});
+test('crédito da legenda diz de onde vem cada coisa', () => {
+  assert.ok(feed(pautaDoDia(base(), SEG, vazio)).legenda.includes('Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.'));
+});
+test('dia inválido é recusado', () => {
+  assert.throws(() => pautaDoDia(base(), '../x', vazio), /dia inválido/);
+});

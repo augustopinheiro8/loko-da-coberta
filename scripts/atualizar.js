@@ -60,11 +60,16 @@ async function rodada(dados, fontes, hoje, { aceitarPerdas = false } = {}) {
     obra[campo] = valor;
   };
   const { pendentes } = dados.robo;
+  const trocas = (dados.robo.trocas ??= []);
+  const real = v => v != null && v !== SAIU;
 
   for (const { obra, tipo, info, br, streaming } of lidos) {
     const chave = `${tipo}/${obra.tmdb_id}`;
     if (streaming === obra.streaming) delete pendentes[chave];
-    else if (obra.streaming === null || confirmar(pendentes, chave, streaming, hoje)) mudar(obra, 'streaming', streaming);
+    else if (obra.streaming === null || confirmar(pendentes, chave, streaming, hoje)) {
+      if (real(obra.streaming) && real(streaming)) trocas.push({ chave, title: obra.title, de: obra.streaming, para: streaming, dia: hoje });
+      mudar(obra, 'streaming', streaming);
+    }
 
     const ofertas = ['flatrate', 'free', 'ads'].flatMap(t => (br && br[t]) || []).map(o => o.provider_name);
     if (!br && obra.streaming) avisos.push(`${obra.title}: sem registro no Brasil, mantido ${obra.streaming}`);
@@ -90,6 +95,9 @@ async function rodada(dados, fontes, hoje, { aceitarPerdas = false } = {}) {
     if (n && n.votos >= MIN_VOTOS) mudar(obra, 'rating', n.nota);
   }
 
+  // "Mudou de casa" nos stories usa só as trocas recentes
+  const limite = new Date(Date.parse(hoje) - 14 * 864e5).toISOString().slice(0, 10);
+  dados.robo.trocas = trocas.filter(t => t.dia >= limite);
   recalcular(dados.categorias, dados);
   dados.robo.atualizado_em = hoje;
   return { abortou: null, mudancas, avisos };
