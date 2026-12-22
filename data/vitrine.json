@@ -48,7 +48,7 @@
     "t": "As Novas Desventuras de Cliff Booth",
     "gen": [
      "Thriller",
-     "Crime"
+     "Comédia"
     ],
     "p": "/60KWghhG3I3bKNEPT2i7ak7GiVg.jpg",
     "b": "/kfbJCBrhrC7eoFVyx0npbvMD9So.jpg",
@@ -134,6 +134,22 @@
     "dur": 75
    },
    {
+    "id": 1324893,
+    "t": "Cinco Júlias",
+    "gen": [
+     "Comédia",
+     "Drama"
+    ],
+    "p": "/fJVkyK2BH91LXyr1b4fX0E39g7S.jpg",
+    "b": "/e82cS0IxX71Nm7BRJvNyCbZoPoh.jpg",
+    "sin": "De madrugada, sem o menor aviso, todas as mensagens que todo mundo já enviou por e-mail e pelas redes sociais vazam na internet. E a vida de cinco jovens que têm o mesmo nome — Julia — vira de cabeça para baixo. Uma série de incidentes faz com que as cinco se encontrem. Cada uma tem o seu motivo, mas todas querem fugir de suas vidas o quanto antes.",
+    "yt": "K2aReKrrT0c",
+    "fala": "pt",
+    "data": "2026-12-24",
+    "onde": "Cinema",
+    "dur": 105
+   },
+   {
     "id": 1866258,
     "t": "15 Dias para Sempre",
     "gen": [
@@ -148,19 +164,6 @@
     "data": "2026-12-25",
     "onde": "Digital",
     "dur": null
-   },
-   {
-    "id": 1881058,
-    "t": "MARTA",
-    "gen": [
-     "Drama"
-    ],
-    "p": "/re0EgoLbmKg9pivI6H8YIFopdtd.jpg",
-    "b": "/oM7IE814EkacrovoIur1LUPpTHV.jpg",
-    "sin": "Marta, uma adolescente de 16 anos, vive sob o controle de uma mãe religiosa que a prepara para o convento. Ao se apaixonar por Francisco, o jovem jardineiro da propriedade, desperta em si o desejo de amor e liberdade. Quando a mãe descobre o romance e afasta o rapaz, Marta busca em sua fé forças para desafiar o destino que lhe foi imposto. Entre a repressão e a devoção, ela precisará encontrar seu próprio caminho para a liberdade.",
-    "data": "2026-12-23",
-    "onde": "Cinema",
-    "dur": 13
    }
   ],
   "tv": [
