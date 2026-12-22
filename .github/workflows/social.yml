@@ -13,7 +13,7 @@ on:
         type: string
         default: ''
       conferir_instagram:
-        description: Só conferir a ligação com o Instagram (não gera nem publica)
+        description: Só conferir a ligação e se os posts agendados saíram (não gera nem publica)
         type: boolean
         default: false
       testar:
@@ -35,14 +35,21 @@ jobs:
     if: inputs.conferir_instagram
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: node scripts/social/conferir-buffer.js
+        run: node scripts/social/conferir-buffer.js && node scripts/social/publicar.js --conferir --teste
+      - name: Salvar o registro
+        if: always()
+        run: bash scripts/social/salvar.sh
 
   cards:
     if: ${{ !inputs.conferir_instagram && github.event.schedule != '10 1 * * *' }}
