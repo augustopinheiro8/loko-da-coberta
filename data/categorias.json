@@ -33,7 +33,7 @@
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":7.42},
 {"key":"assassinos","label":"Assassinos","accent":"#f87171","count":5,"avg":7.74},
 {"key":"terror","label":"Terror","accent":"#ef4444","count":13,"avg":7.01},
-{"key":"mafia_gângsteres","label":"Mafia/Gângsteres","accent":"#fca5a5","count":12,"avg":7.88},
+{"key":"mafia_gângsteres","label":"Mafia/Gângsteres","accent":"#fca5a5","count":13,"avg":7.92},
 {"key":"fantasia","label":"Fantasia","accent":"#a78bfa","count":23,"avg":7.52},
 {"key":"suspence","label":"Suspence/Mistério","accent":"#94a3b8","count":20,"avg":7.58},
 {"key":"comedia_dramatica","label":"Comedia Dramatica","accent":"#fcd34d","count":25,"avg":7.46},

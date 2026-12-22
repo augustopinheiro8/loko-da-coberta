@@ -90,19 +90,20 @@
     "dur": 97
    },
    {
-    "id": 1523898,
-    "t": "Se Eu Fosse Você 3",
+    "id": 1454680,
+    "t": "Victor, como Hugo",
     "gen": [
+     "Drama",
      "Comédia"
     ],
-    "p": "/sudM1v7QIBplgYGexydNv7ZMLxr.jpg",
-    "b": "/1NtHLLXZHNilJ1d8st16ly0CTyW.jpg",
-    "sin": "Duas décadas depois da última troca de corpos, Cláudio e Helena vivem uma nova fase da vida ao lado da filha Bia, agora adulta e casada com Aquiles. Tudo parece em equilíbrio até que uma situação inesperada abala a dinâmica da família e coloca as relações à prova. Quando o raio parece cair mais uma vez no mesmo lugar, a família toda é levada a aprender a se colocar no lugar do outro, de um jeito bem literal.",
-    "yt": "Cmq9gsha7dU",
-    "fala": "pt",
-    "data": "2026-12-23",
-    "onde": "Digital",
-    "dur": 92
+    "p": "/n9cEIvxhT5KVIUP8wIRqze08WEc.jpg",
+    "b": "/vmgg3BZ7xSTawLcm2ATg7telLpF.jpg",
+    "sin": "Inspirado por Victor Hugo, o ator Robert Zucchini carrega consigo uma doce melancolia quando não está no palco. Todas as noites, ele lota as salas de espetáculos, transmitindo seu amor pelas palavras. Até o dia em que reaparece sua filha, que ele não viu crescer… E se, pela primeira vez, amar fosse melhor do que admirar?",
+    "yt": "h651263waC0",
+    "fala": "leg",
+    "data": "2026-12-24",
+    "onde": "Cinema",
+    "dur": 88
    },
    {
     "id": 1216052,
@@ -117,6 +118,21 @@
     "data": "2026-12-24",
     "onde": "Cinema",
     "dur": 95
+   },
+   {
+    "id": 1523898,
+    "t": "Se Eu Fosse Você 3",
+    "gen": [
+     "Comédia"
+    ],
+    "p": "/sudM1v7QIBplgYGexydNv7ZMLxr.jpg",
+    "b": "/1NtHLLXZHNilJ1d8st16ly0CTyW.jpg",
+    "sin": "Duas décadas depois da última troca de corpos, Cláudio e Helena vivem uma nova fase da vida ao lado da filha Bia, agora adulta e casada com Aquiles. Tudo parece em equilíbrio até que uma situação inesperada abala a dinâmica da família e coloca as relações à prova. Quando o raio parece cair mais uma vez no mesmo lugar, a família toda é levada a aprender a se colocar no lugar do outro, de um jeito bem literal.",
+    "yt": "Cmq9gsha7dU",
+    "fala": "pt",
+    "data": "2026-12-23",
+    "onde": "Digital",
+    "dur": 92
    },
    {
     "id": 1487852,
@@ -148,22 +164,6 @@
     "data": "2026-12-24",
     "onde": "Cinema",
     "dur": 105
-   },
-   {
-    "id": 1866258,
-    "t": "15 Dias para Sempre",
-    "gen": [
-     "Romance",
-     "Comédia"
-    ],
-    "p": "/bydKrBEEGcuNaQp41Ra2Dm3qpgC.jpg",
-    "b": "/pzQARMuTc0D1aD6IypuMuIJ25L4.jpg",
-    "sin": "Maya Hart, uma cantora arrogante e em decadência, aceita uma estranha e irrecusável proposta para salvar sua carreira. O que ela não imaginava era que quinze dias em sua cidade natal a fariam reencontrar um amor do passado e embarcar em uma jornada capaz de transformar sua vida para sempre.  Uma comédia romântica cristã sobre fé, amor e recomeços.",
-    "yt": "i9nux4dyZSk",
-    "fala": "pt",
-    "data": "2026-12-25",
-    "onde": "Digital",
-    "dur": null
    }
   ],
   "tv": [
