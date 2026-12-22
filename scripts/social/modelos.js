@@ -6,6 +6,7 @@ const path = require('path');
 const CSS = fs.readFileSync(path.join(__dirname, '..', '..', 'social', 'modelos.css'), 'utf8');
 const FONTES = 'https://fonts.googleapis.com/css2?family=Besley:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap';
 const COM_NA = ['Netflix', 'HBO Max', 'Crunchyroll', 'Apple TV+'];
+const ROTULO = { 'Sony One': 'Sony One, no Prime Video' }; // canal pago dentro do Prime Video
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const nota = r => r.toFixed(1).replace('.', ',');
@@ -15,7 +16,7 @@ const artigo = (plat, prep = 'em') => (prep === 'de' ? 'd' : 'n') + (COM_NA.incl
 const dataCurta = d => d.slice(8, 10) + '/' + d.slice(5, 7);
 const foto = src => `<img class="foto" src="${esc(src)}" alt="">`;
 
-const onde = (plat, logo) => `<div class="onde">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<span>${esc(plat)}</span></div>`;
+const onde = (plat, logo) => `<div class="onde">${logo ? `<img src="${esc(logo)}" alt="">` : ''}<span>${esc(ROTULO[plat] || plat)}</span></div>`;
 const selos = (obra, logo) => {
   const o = oscarTexto(obra.oscars);
   return `<div class="rodape"><div class="selo"><span class="imdb">IMDb</span><b>${nota(obra.rating)}</b></div>${onde(obra.streaming, logo)}${o ? `<div class="oscar"><span>Vencedor de</span> ${o.slice('Vencedor de '.length)}</div>` : ''}</div>`;
@@ -74,11 +75,30 @@ function fechamento() {
 <p class="arraste">Salve para ver depois</p></div></section>`;
 }
 
+// Embate de personagens: fotos e textos vêm de social/temas.json, aprovados um a um
+const corte = f => `<img src="${esc(f.src)}" alt="" style="object-position:${esc(f.pos)};transform-origin:${esc(f.pos)};transform:scale(${Number(f.zoom)})">`;
+
+function capaPersonagens({ pergunta, personagens }) {
+  const cel = personagens.map(p => `<figure><div>${corte(p.foto)}</div><figcaption><b>${esc(p.nome)}</b>${esc(p.titulo)}</figcaption></figure>`).join('');
+  return `<section class="ab feed elenco"><div class="grade">${cel}</div><div class="txt"><p class="tipo">Embate</p><h1>${esc(pergunta)}</h1>
+<p class="arraste">Arraste e escolha</p></div></section>`;
+}
+
+function itemPersonagem({ obra, numero, nome, textos, foto, logo }) {
+  return `<section class="ab feed item personagem"><div class="foto">${corte(foto)}</div><div class="txt"><p class="num">${numero}</p><h2>${esc(nome)}</h2>
+<p class="meta">${esc(obra.title)}</p>${textos.map(([r, t]) => `<p class="ficha"><b>${esc(r)}:</b> ${esc(t)}</p>`).join('')}${selos(obra, logo)}</div></section>`;
+}
+
+function fechoPersonagens({ final }) {
+  return `<section class="ab feed fecho"><div class="txt"><h1>${esc(final)}</h1><p class="arraste">Comente o número de quem você escolheu</p>
+<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
+}
+
 function pagina(secao, largura, altura) {
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link href="${FONTES}" rel="stylesheet">
 <style>${CSS}
 body { width:${largura}px; height:${altura}px; }</style></head><body>${secao}</body></html>`;
 }
 
-const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento };
+const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens };
 module.exports = { nota, oscarTexto, artigo, pagina, SLIDES, ...SLIDES };

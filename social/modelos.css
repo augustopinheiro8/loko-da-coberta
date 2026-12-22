@@ -42,6 +42,21 @@ h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
 .oscar { font: 800 40px/1 var(--titulo); border-left: 6px solid var(--amarelo); padding-left: 18px; }
 .oscar span { display: block; font: 600 24px var(--texto); margin-bottom: 6px; color: var(--cinza); }
 
+/* Embate de personagens */
+.grade { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.grade figure { margin: 0; }
+.grade figure div { height: 330px; overflow: hidden; }
+.grade img, .personagem .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.grade figcaption { padding: 12px 16px 14px; font: 400 26px/1.2 var(--texto); color: var(--cinza); text-wrap: balance; }
+.grade b { display: block; font: 700 30px/1.2 var(--texto); color: var(--tinta); }
+.elenco .txt { margin-top: auto; margin-bottom: 70px; }
+.elenco h1 { font-size: 76px; }
+.personagem .foto { overflow: hidden; }
+.personagem .txt { margin: 36px 84px 84px; }
+.personagem .num { font-size: 92px; }
+.ficha { font: 400 30px/1.35 var(--texto); margin: 0 0 12px; }
+.personagem .rodape { margin-top: 28px; }
+
 /* Embate: as duas obras empilhadas, com a pergunta no meio */
 .embate .foto { min-height: 340px; object-position: 50% 25%; }
 .embate .txt { margin: 28px 84px 32px; }
@@ -57,4 +72,4 @@ h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
 
 .fecho { display: grid; place-items: center; text-align: center; }
 .fecho .txt { margin: 0 84px; }
-.fecho h1 { font-size: 64px; }
+.fecho h1 { font-size: 64px; text-wrap: balance; }

@@ -75,6 +75,29 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     };
   }
 
+  // Embate de personagens: só tema aprovado, uma vez, e só com todas as obras ainda na base e num streaming
+  function personagens() {
+    for (const t of dados.temas || []) {
+      const combo = `tema|${t.id}`;
+      if (!t.aprovado || historico.listas[combo]) continue;
+      const cs = t.personagens.map(p => {
+        const [tipo, id] = p.chave.split('/');
+        const obra = dados[tipo === 'tv' ? 'series' : 'filmes'].find(o => String(o.tmdb_id) === id);
+        return { ...p, obra };
+      });
+      if (cs.some(c => usadas.has(c.chave) || !c.obra?.streaming || c.obra.streaming === SAIU || typeof c.obra.rating !== 'number')) continue;
+      usar(cs);
+      return {
+        formato: 'personagens', combo, obras: cs.map(c => c.chave),
+        legenda: [t.pergunta, '', ...cs.map((c, i) => `${i + 1}. ${c.nome} (${c.obra.title})`), '', 'Comente o número de quem você escolheu.', '', SITE, CREDITO].join('\n'),
+        slides: [{ modelo: 'capaPersonagens', args: { pergunta: t.pergunta, personagens: cs.map(c => ({ nome: c.nome, titulo: c.obra.title, foto: c.capa })) } },
+          ...cs.map((c, i) => ({ modelo: 'itemPersonagem', args: { obra: c.obra, numero: i + 1, nome: c.nome, textos: c.textos.map((x, j) => [t.rotulos[j], x]), foto: c.foto, logo: logo(c.obra.streaming) } })),
+          { modelo: 'fechoPersonagens', args: { final: t.final } }],
+      };
+    }
+    return null;
+  }
+
   function fimDeSemana() {
     const pool = livres(MINIMO_DICA).sort((x, y) => x.chave.localeCompare(y.chave));
     if (pool.length < 4) return null;
@@ -130,7 +153,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     .filter(x => x.c && !usadas.has(x.c.chave)).slice(0, 2);
   usar(trocas.map(x => x.c));
 
-  const feed = opcoes.feed === 'lista' ? lista() : (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || lista();
+  const feed = opcoes.feed === 'lista' ? lista() : (semana === 2 && personagens()) || (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || lista();
   if (feed) pecas.push({ ...feed, lugar: 'feed' });
 
   const temEstreias = semana === 4 && estreias.length > 0;

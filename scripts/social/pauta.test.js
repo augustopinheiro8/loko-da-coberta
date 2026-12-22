@@ -151,6 +151,40 @@ test('o dia tem no máximo 5 peças, e troca e estreia têm prioridade', () => {
   assert.strictEqual(p.filter(x => x.formato === 'troca').length, 2);
   assert.ok(p.some(x => x.lugar === 'story' && x.formato === 'estreias'));
 });
+const TER = '2026-12-22';
+function comTema(extra = {}, obra = {}) {
+  const series = [s(obra), s(), s(), s()];
+  const foto = { src: 'x', pos: '50% 50%', zoom: 1 };
+  const personagens = series.map((o, i) => ({ chave: 'tv/' + o.tmdb_id, nome: 'P' + i, textos: ['a', 'b', 'c'], capa: foto, foto }));
+  return { ...base({ series }), temas: [{ id: 'x', aprovado: true, pergunta: 'Quem?', final: 'E aí?', rotulos: ['Q', 'C', 'S'], personagens, ...extra }] };
+}
+test('terça sai o embate de personagens aprovado', () => {
+  const p = feed(pautaDoDia(comTema(), TER, vazio));
+  assert.strictEqual(p.formato, 'personagens');
+  assert.strictEqual(p.combo, 'tema|x');
+  assert.deepStrictEqual(p.slides.map(x => x.modelo), ['capaPersonagens', ...Array(4).fill('itemPersonagem'), 'fechoPersonagens']);
+  assert.ok(p.legenda.startsWith('Quem?\n\n1. P0 (S'));
+});
+test('tema não aprovado, já usado, sem streaming ou fora da terça não sai', () => {
+  const formato = (d, dia = TER, h = vazio) => feed(pautaDoDia(d, dia, h))?.formato;
+  assert.strictEqual(formato(comTema({ aprovado: false })), 'lista');
+  assert.strictEqual(formato(comTema(), TER, { obras: {}, listas: { 'tema|x': '2026-01-06' } }), 'lista');
+  for (const streaming of [null, SAIU]) assert.strictEqual(formato(comTema({}, { streaming })), 'lista');
+  assert.strictEqual(formato(comTema(), SEG), 'lista');
+});
+test('temas.json: todo personagem tem obra na base, um texto por rótulo e foto do TMDB', () => {
+  const { ler } = require('../dados');
+  const base = { tv: ler('series'), movie: ler('filmes') };
+  for (const t of require('../../social/temas.json')) {
+    assert.strictEqual(t.personagens.length, 6, t.id); // a capa é uma grade de 3 x 2
+    for (const p of t.personagens) {
+      const [tipo, id] = p.chave.split('/');
+      assert.ok(base[tipo].some(o => String(o.tmdb_id) === id), p.nome);
+      assert.strictEqual(p.textos.length, t.rotulos.length, p.nome);
+      for (const f of [p.capa, p.foto]) assert.ok(f.src.startsWith('https://image.tmdb.org/t/p/') && f.pos && f.zoom >= 1, p.nome);
+    }
+  }
+});
 test('sem 5 obras num streaming só, a lista sai pela categoria, sem citar streaming na capa', () => {
   const filmes = ['Netflix', 'HBO Max', 'Prime Video', 'Disney+', 'Globoplay'].map(streaming => f({ streaming }));
   const capa = feed(pautaDoDia(base({ filmes, series: [] }), SEG, vazio)).slides[0].args;
