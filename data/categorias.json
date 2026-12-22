@@ -20,7 +20,7 @@
 {"key":"documentarios","label":"Documentários","accent":"#22d3ee","count":10,"avg":7.98}
 ],
 "filmes": [
-{"key":"crimes","label":"Crimes","accent":"#7dd3fc","count":18,"avg":7.76},
+{"key":"crimes","label":"Crimes","accent":"#7dd3fc","count":19,"avg":7.78},
 {"key":"drama","label":"Drama","accent":"#c084fc","count":67,"avg":7.85},
 {"key":"advogados","label":"Advogados","accent":"#eab676","count":10,"avg":7.4},
 {"key":"espionagem","label":"Espionagem","accent":"#fb7185","count":8,"avg":7.45},
