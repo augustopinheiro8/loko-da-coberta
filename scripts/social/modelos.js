@@ -39,7 +39,7 @@ function itemObra({ obra, numero, imagem, logo, tipo }) {
 
 function storyObra({ obra, imagem, logo, tipo, rotulo }) {
   return `<section class="ab story">${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h2>${esc(obra.title)}</h2>
-<p class="meta">${meta(obra, tipo)}</p>${selos(obra, logo)}<p class="site">Mais dicas em lokodacoberta.com.br</p></div>${MARCA}</section>`;
+<p class="meta">${meta(obra, tipo)}</p>${selos(obra, logo)}<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
 }
 
 function capaEstreias({ de, ate, imagem }) {
@@ -55,19 +55,19 @@ function itemEstreia({ e, imagem }) {
 function storyEstreias({ itens, imagem }) {
   const li = itens.slice(0, 3).map(e => `<li>${esc(e.t)}<small>${dataCurta(e.data)}, ${esc(e.onde)}</small></li>`).join('');
   return `<section class="ab story">${foto(imagem)}<div class="txt"><p class="tipo">Estreias da semana</p><ul class="lista-estreias">${li}</ul>
-<p class="site">Mais dicas em lokodacoberta.com.br</p></div>${MARCA}</section>`;
+<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
 }
 
 function storyTroca({ obra, de, para, logoPara, imagem }) {
   return `<section class="ab story">${foto(imagem)}<div class="txt"><p class="tipo">Mudou de casa</p><h2>${esc(obra.title)}</h2>
 <p class="frase">Saiu ${artigo(de, 'de')} ${esc(de)}. Agora está ${artigo(para)} ${esc(para)}.</p>${onde(para, logoPara)}
-<p class="site">Mais dicas em lokodacoberta.com.br</p></div>${MARCA}</section>`;
+<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
 }
 
 function storyEmbate({ lados }) {
   const [a, b] = lados.map(({ obra, tipo, imagem, logo }) => `${foto(imagem)}<div class="txt"><h2>${esc(obra.title)}</h2>
 <p class="meta">${tipo === 'tv' ? 'Série' : 'Filme'}, ${meta(obra, tipo)}</p>${selos(obra, logo)}</div>`);
-  return `<section class="ab story embate">${a}<p class="pergunta">Qual você assiste primeiro?</p>${b}${MARCA}</section>`;
+  return `<section class="ab story embate">${a}<p class="pergunta">Qual você assiste primeiro?</p>${b}</section>`;
 }
 
 function fechamento() {
