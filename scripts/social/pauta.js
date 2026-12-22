@@ -9,7 +9,7 @@ const DIAS_SEM_REPETIR = 60;
 const DIAS_SEM_REPETIR_CATEGORIA = 5;
 const MAX_PECAS = 5; // por dia, contando o feed
 const MAX_SINOPSE = 200; // cerca de 30 palavras por card (spec, seção 6)
-const CREDITO = 'Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.';
+const CREDITO = 'Fontes: TMDB, IMDb e JustWatch.';
 const SITE = 'Mais dicas: lokodacoberta.com.br';
 
 const DIA_MS = 864e5;

@@ -5,7 +5,6 @@ const path = require('path');
 
 const CSS = fs.readFileSync(path.join(__dirname, '..', '..', 'social', 'modelos.css'), 'utf8');
 const FONTES = 'https://fonts.googleapis.com/css2?family=Besley:wght@600;800&family=Public+Sans:wght@400;600;700&display=swap';
-const MARCA = '<p class="marca">@lokodacoberta8</p>';
 const COM_NA = ['Netflix', 'HBO Max', 'Crunchyroll', 'Apple TV+'];
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -29,12 +28,12 @@ function capaLista({ titulo, minimo, plat, logo, imagem, tipoLabel }) {
   return `<section class="ab feed capa">${foto(imagem)}<div class="txt"><p class="tipo">${esc(tipoLabel)}</p>
 <h1>${esc(titulo).replace(/\//g, '/<wbr>')}</h1>
 <div class="rodape">${minimo ? `<div class="selo"><span class="imdb">IMDb</span><b>${nota(minimo)}+</b></div>` : ''}${plat ? onde(plat, logo) : ''}</div>
-<p class="arraste">Arraste para ver</p></div>${MARCA}</section>`;
+<p class="arraste">Arraste para ver</p></div></section>`;
 }
 
 function itemObra({ obra, numero, imagem, logo, tipo }) {
   return `<section class="ab feed item">${foto(imagem)}<div class="txt">${numero ? `<p class="num">${numero}</p>` : ''}<h2>${esc(obra.title)}</h2>
-<p class="meta">${meta(obra, tipo)}</p><p class="sin">${esc(obra.synopsis)}</p>${selos(obra, logo)}</div>${MARCA}</section>`;
+<p class="meta">${meta(obra, tipo)}</p><p class="sin">${esc(obra.synopsis)}</p>${selos(obra, logo)}</div></section>`;
 }
 
 function storyObra({ obra, imagem, logo, tipo, rotulo }) {
@@ -49,7 +48,7 @@ function capaEstreias({ de, ate, imagem }) {
 function itemEstreia({ e, imagem }) {
   const extra = e.temp ? `${e.temp}ª temporada` : e.dur ? `${e.dur} min` : '';
   return `<section class="ab feed item">${foto(imagem)}<div class="txt"><p class="tipo">Estreia ${dataCurta(e.data)}</p><h2>${esc(e.t)}</h2>
-<p class="meta">${esc(e.onde)}${extra ? `, ${extra}` : ''}</p><p class="sin">${esc(e.sin)}</p></div>${MARCA}</section>`;
+<p class="meta">${esc(e.onde)}${extra ? `, ${extra}` : ''}</p><p class="sin">${esc(e.sin)}</p></div></section>`;
 }
 
 function storyEstreias({ itens, imagem }) {
@@ -72,7 +71,7 @@ function storyEmbate({ lados }) {
 
 function fechamento() {
   return `<section class="ab feed fecho"><div class="txt"><h1>Mais dicas em<br>lokodacoberta.com.br</h1>
-<p class="arraste">Salve para ver depois</p></div>${MARCA}</section>`;
+<p class="arraste">Salve para ver depois</p></div></section>`;
 }
 
 function pagina(secao, largura, altura) {

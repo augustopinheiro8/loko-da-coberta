@@ -45,7 +45,7 @@ test('segunda gera lista com capa, 5 itens e fechamento', () => {
   assert.strictEqual(l.slides.length, 7);
   assert.strictEqual(l.slides[0].args.titulo, 'Guerra: 5 filmes nota 7,5+ no Prime Video');
   assert.deepStrictEqual(l.slides.map(x => x.modelo), ['capaLista', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'itemObra', 'fechamento']);
-  assert.ok(l.legenda.includes('Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.'));
+  assert.ok(l.legenda.includes('Fontes: TMDB, IMDb e JustWatch.'));
 });
 test('obra sem cena nunca entra', () => {
   const filmes = Array.from({ length: 6 }, () => f());
@@ -111,7 +111,7 @@ test('estreias de outra semana (dado velho) não saem: quinta cai para lista', (
   assert.ok(!p.some(x => x.formato === 'estreias'));
 });
 test('crédito da legenda diz de onde vem cada coisa', () => {
-  assert.ok(feed(pautaDoDia(base(), SEG, vazio)).legenda.includes('Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.'));
+  assert.ok(feed(pautaDoDia(base(), SEG, vazio)).legenda.includes('Fontes: TMDB, IMDb e JustWatch.'));
 });
 test('dia inválido é recusado', () => {
   assert.throws(() => pautaDoDia(base(), '../x', vazio), /dia inválido/);

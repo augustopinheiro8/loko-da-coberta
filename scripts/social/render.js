@@ -31,7 +31,7 @@ const CHECAGEM = `(async () => {
   const topo = story ? 250 : 0, base = story ? 340 : 0;
   const txts = [...ab.querySelectorAll('.txt')];
   if (ab.scrollHeight > ab.clientHeight + 1) p.push('texto vazou: altura ' + ab.scrollHeight + '/' + ab.clientHeight);
-  for (const el of ab.querySelectorAll('.txt, .txt *, .marca')) {
+  for (const el of ab.querySelectorAll('.txt, .txt *')) {
     if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline') p.push('texto vazou: largura em ' + (el.className || el.tagName));
     const r = el.getBoundingClientRect();
     if (r.width && (r.left < 34 || r.right > W - 34 || r.top < topo || r.bottom > H - base)) p.push('texto fora da área segura: ' + (el.className || el.tagName));

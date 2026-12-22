@@ -55,8 +55,6 @@ h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
 .lista-estreias li { font: 800 52px/1.1 var(--titulo); margin: 0 0 20px; }
 .lista-estreias small { display: block; font: 600 28px var(--texto); color: var(--cinza); margin-top: 6px; }
 
-.marca { position: absolute; right: 84px; top: 40px; font: 600 26px var(--texto); margin: 0; color: var(--papel); text-shadow: 0 1px 6px oklch(0% 0 0 / .6); }
 .fecho { display: grid; place-items: center; text-align: center; }
 .fecho .txt { margin: 0 84px; }
 .fecho h1 { font-size: 64px; }
-.fecho .marca { color: var(--tinta); text-shadow: none; }

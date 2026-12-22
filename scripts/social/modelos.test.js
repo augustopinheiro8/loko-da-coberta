@@ -50,9 +50,8 @@ test('pagina monta documento do tamanho do slide', () => {
   assert.ok(p.includes('width:1080px') && p.includes('height:1920px'));
   assert.ok(p.includes('Besley'));
 });
-test('story não leva o @ (o Instagram já mostra o perfil); o feed leva', () => {
+test('nenhum card leva o @: o Instagram já mostra o perfil', () => {
   const o = { title: 'A', rating: 8, year: 2000, duration: 100, oscars: 0, streaming: 'Netflix', synopsis: 's' };
   const l = { obra: o, tipo: 'movie', imagem: 'i', logo: null };
-  for (const h of [m.storyObra({ ...l, rotulo: 'r' }), m.storyEmbate({ lados: [l, l] }), m.storyTroca({ obra: o, de: 'Netflix', para: 'HBO Max', imagem: 'i' }), m.storyEstreias({ itens: [], imagem: 'i' })]) assert.ok(!h.includes('@lokodacoberta8'));
-  assert.ok(m.itemObra({ ...l, numero: 1 }).includes('@lokodacoberta8'));
+  for (const h of [m.storyObra({ ...l, rotulo: 'r' }), m.storyEmbate({ lados: [l, l] }), m.storyTroca({ obra: o, de: 'Netflix', para: 'HBO Max', imagem: 'i' }), m.storyEstreias({ itens: [], imagem: 'i' }), m.itemObra({ ...l, numero: 1 }), m.capaLista({ titulo: 't', minimo: 7.5, plat: 'Netflix', logo: null, imagem: 'i', tipoLabel: 'x' }), m.itemEstreia({ e: { t: 't', onde: 'Netflix', data: '2026-12-23', sin: 's' }, imagem: 'i' }), m.fechamento()]) assert.ok(!h.includes('@lokodacoberta8'));
 });
