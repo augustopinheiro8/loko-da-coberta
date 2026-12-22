@@ -64,6 +64,12 @@ function storyTroca({ obra, de, para, logoPara, imagem }) {
 <p class="site">Mais dicas em lokodacoberta.com.br</p></div>${MARCA}</section>`;
 }
 
+function storyEmbate({ lados }) {
+  const [a, b] = lados.map(({ obra, tipo, imagem, logo }) => `${foto(imagem)}<div class="txt"><h2>${esc(obra.title)}</h2>
+<p class="meta">${tipo === 'tv' ? 'Série' : 'Filme'}, ${meta(obra, tipo)}</p>${selos(obra, logo)}</div>`);
+  return `<section class="ab story embate">${a}<p class="pergunta">Qual você assiste primeiro?</p>${b}${MARCA}</section>`;
+}
+
 function fechamento() {
   return `<section class="ab feed fecho"><div class="txt"><h1>Mais dicas em<br>lokodacoberta.com.br</h1>
 <p class="arraste">Salve para ver depois</p></div>${MARCA}</section>`;
@@ -75,5 +81,5 @@ function pagina(secao, largura, altura) {
 body { width:${largura}px; height:${altura}px; }</style></head><body>${secao}</body></html>`;
 }
 
-const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, fechamento };
+const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento };
 module.exports = { nota, oscarTexto, artigo, pagina, SLIDES, ...SLIDES };

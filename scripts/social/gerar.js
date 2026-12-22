@@ -1,13 +1,38 @@
 // Gera os cards do dia em social/saida/<dia>/ (JPEG + relatorio.json). Não publica nada.
-// Uso: node scripts/social/gerar.js [--dia AAAA-MM-DD]
+// Uso: node --env-file-if-exists=.env scripts/social/gerar.js [--dia AAAA-MM-DD]
 const fs = require('fs');
 const path = require('path');
 const { pautaDoDia } = require('./pauta');
 const { SLIDES, pagina } = require('./modelos');
 const { abrirChrome } = require('./render');
+const { tmdb } = require('../fontes');
 const { ler, lerSeHouver } = require('../dados');
 
 const TAMANHO = { feed: [1080, 1350], story: [1080, 1920] };
+
+// Outra cena da mesma obra, sem texto; null quando o TMDB só tem a que já usamos
+async function outraCena(chave, atual) {
+  const { backdrops } = await tmdb(`/${chave}/images`, { include_image_language: 'null' });
+  const b = backdrops.find(x => !x.iso_639_1 && x.width >= 1280 && !atual.endsWith(x.file_path));
+  return b ? `https://image.tmdb.org/t/p/w1280${b.file_path}` : null;
+}
+
+// Capa do carrossel não repete a foto de um item: usa outra cena da primeira obra que tiver.
+// Sem nenhuma, a peça sai como está
+async function variarCapa(peca, buscar) {
+  const [capa, ...resto] = peca.slides;
+  if (!resto.some(s => s.args.imagem && s.args.imagem === capa.args.imagem)) return peca;
+  try {
+    for (const [i, chave] of peca.obras.entries()) {
+      const imagem = await buscar(chave, resto[i].args.imagem);
+      if (imagem) return { ...peca, slides: [{ ...capa, args: { ...capa.args, imagem } }, ...resto] };
+    }
+    return peca;
+  } catch (e) {
+    console.warn(`AVISO: capa de ${peca.id} repete a foto do item 1 (${e.message})`);
+    return peca;
+  }
+}
 
 async function renderizar(peca, nav, pasta) {
   const [largura, altura] = TAMANHO[peca.lugar];
@@ -24,11 +49,11 @@ async function renderizar(peca, nav, pasta) {
   return { id: peca.id, formato: peca.formato, lugar: peca.lugar, ok: !problemas.length, arquivos, problemas, legenda: peca.legenda, obras: peca.obras };
 }
 
-async function gerarDia({ dados, dia, historico, nav, pasta }) {
+async function gerarDia({ dados, dia, historico, nav, pasta, buscarCena = outraCena }) {
   const pauta = pautaDoDia(dados, dia, historico); // valida o dia antes de criar a pasta
   fs.mkdirSync(pasta, { recursive: true });
   const pecas = [];
-  for (const p of pauta) pecas.push(await renderizar(p, nav, pasta));
+  for (const p of pauta) pecas.push(await renderizar(await variarCapa(p, buscarCena), nav, pasta));
 
   // Cascata do spec: formato do dia -> Lista (sem as obras que falharam) -> nada
   let feedFalhou = false;
@@ -38,7 +63,7 @@ async function gerarDia({ dados, dia, historico, nav, pasta }) {
     const usadasHoje = Object.fromEntries(pecas.filter(p => p.lugar === 'story').flatMap(p => p.obras).map(o => [o, dia]));
     const reserva = pautaDoDia(dados, dia, { ...historico, obras: { ...historico.obras, ...fora, ...usadasHoje } }, { feed: 'lista' })
       .find(p => p.lugar === 'feed');
-    const r = reserva && await renderizar({ ...reserva, id: `${dia}-feed-reserva` }, nav, pasta);
+    const r = reserva && await renderizar(await variarCapa({ ...reserva, id: `${dia}-feed-reserva` }, buscarCena), nav, pasta);
     if (r) pecas.push(r);
     feedFalhou = !r || !r.ok;
   }
@@ -67,4 +92,4 @@ if (require.main === module) {
   main().catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 
-module.exports = { gerarDia };
+module.exports = { gerarDia, variarCapa, outraCena };

@@ -29,15 +29,17 @@ const CHECAGEM = `(async () => {
   const ab = document.querySelector('.ab');
   const W = ab.clientWidth, H = ab.clientHeight, story = ab.classList.contains('story');
   const topo = story ? 250 : 0, base = story ? 340 : 0;
-  const txt = ab.querySelector('.txt');
+  const txts = [...ab.querySelectorAll('.txt')];
   if (ab.scrollHeight > ab.clientHeight + 1) p.push('texto vazou: altura ' + ab.scrollHeight + '/' + ab.clientHeight);
-  for (const el of [txt, ...txt.querySelectorAll('*'), ...ab.querySelectorAll('.marca')]) {
+  for (const el of ab.querySelectorAll('.txt, .txt *, .marca')) {
     if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).display !== 'inline') p.push('texto vazou: largura em ' + (el.className || el.tagName));
     const r = el.getBoundingClientRect();
     if (r.width && (r.left < 34 || r.right > W - 34 || r.top < topo || r.bottom > H - base)) p.push('texto fora da área segura: ' + (el.className || el.tagName));
   }
-  const foto = ab.querySelector('.foto');
-  if (foto && foto.offsetParent !== null && txt.getBoundingClientRect().top < foto.getBoundingClientRect().bottom - 1) p.push('texto vazou: em cima da foto');
+  // cada foto vem logo antes do seu texto (o embate tem dois pares)
+  [...ab.querySelectorAll('.foto')].forEach((foto, i) => {
+    if (foto.offsetParent !== null && txts[i].getBoundingClientRect().top < foto.getBoundingClientRect().bottom - 1) p.push('texto vazou: em cima da foto');
+  });
   return [...new Set(p)];
 })()`;
 
