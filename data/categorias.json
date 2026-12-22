@@ -35,7 +35,7 @@
 {"key":"terror","label":"Terror","accent":"#ef4444","count":12,"avg":6.98},
 {"key":"mafia_gângsteres","label":"Mafia/Gângsteres","accent":"#fca5a5","count":12,"avg":7.88},
 {"key":"fantasia","label":"Fantasia","accent":"#a78bfa","count":23,"avg":7.52},
-{"key":"suspence","label":"Suspence/Mistério","accent":"#94a3b8","count":19,"avg":7.62},
+{"key":"suspence","label":"Suspence/Mistério","accent":"#94a3b8","count":20,"avg":7.58},
 {"key":"comedia_dramatica","label":"Comedia Dramatica","accent":"#fcd34d","count":25,"avg":7.46},
 {"key":"policial","label":"Policial","accent":"#38bdf8","count":11,"avg":6.75},
 {"key":"aventura","label":"Aventura","accent":"#22c55e","count":10,"avg":7.02},
