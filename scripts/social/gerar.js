@@ -7,6 +7,7 @@ const { SLIDES, pagina } = require('./modelos');
 const { abrirChrome } = require('./render');
 const { tmdb } = require('../fontes');
 const { ler, lerSeHouver } = require('../dados');
+const { plataforma } = require('../regras');
 
 const TAMANHO = { feed: [1080, 1350], story: [1080, 1920] };
 
@@ -34,6 +35,34 @@ async function variarCapa(peca, buscar) {
   }
 }
 
+// Só vale "está no X" se o TMDB mostra o X hoje no Brasil. Sem registro, sem resposta ou serviço desconhecido: não.
+// plataforma() devolve a atual quando não sabe; a segunda chamada, com um nome que não existe, separa "não sei" de "sim"
+async function streamingConfirmado(chave, atual, consultar = tmdb) {
+  try {
+    const br = (await consultar(`/${chave}/watch/providers`)).results?.BR;
+    return plataforma(atual, br) === atual && plataforma('?', br) !== '?';
+  } catch (e) {
+    console.warn(`AVISO: streaming de ${chave} não conferido (${e.message})`);
+    return false;
+  }
+}
+
+// Pauta só com streaming confirmado: tira as obras que falharam e monta de novo até fechar
+async function pautaConferida(dados, dia, historico, opcoes, confirma, vetadas) {
+  const conferidas = new Set();
+  const livre = tipo => o => !vetadas.has(`${tipo}/${o.tmdb_id}`);
+  const streaming = Object.fromEntries([...dados.filmes.map(o => ['movie', o]), ...dados.series.map(o => ['tv', o])]
+    .map(([tipo, o]) => [`${tipo}/${o.tmdb_id}`, o.streaming]));
+  for (let volta = 0; volta < 6; volta++) {
+    const pauta = pautaDoDia({ ...dados, filmes: dados.filmes.filter(livre('movie')), series: dados.series.filter(livre('tv')) }, dia, historico, opcoes);
+    // Estreias vêm da busca do dia, não da base
+    const novas = [...new Set(pauta.filter(p => p.formato !== 'estreias').flatMap(p => p.obras))].filter(c => !conferidas.has(c));
+    if (!novas.length) return pauta;
+    await Promise.all(novas.map(async c => { conferidas.add(c); if (!await confirma(c, streaming[c])) vetadas.add(c); }));
+  }
+  throw new Error('não deu para conferir o streaming das obras do dia (TMDB fora do ar?)');
+}
+
 async function renderizar(peca, nav, pasta) {
   const [largura, altura] = TAMANHO[peca.lugar];
   const arquivos = [], problemas = [];
@@ -46,11 +75,12 @@ async function renderizar(peca, nav, pasta) {
   }
   // Peça pela metade não sai
   if (problemas.length) arquivos.splice(0).forEach(a => fs.rmSync(path.join(pasta, a)));
-  return { id: peca.id, formato: peca.formato, lugar: peca.lugar, ok: !problemas.length, arquivos, problemas, legenda: peca.legenda, obras: peca.obras };
+  return { id: peca.id, formato: peca.formato, lugar: peca.lugar, ok: !problemas.length, arquivos, problemas, legenda: peca.legenda, obras: peca.obras, combo: peca.combo };
 }
 
-async function gerarDia({ dados, dia, historico, nav, pasta, buscarCena = outraCena }) {
-  const pauta = pautaDoDia(dados, dia, historico); // valida o dia antes de criar a pasta
+async function gerarDia({ dados, dia, historico, nav, pasta, buscarCena = outraCena, confirma = streamingConfirmado }) {
+  const vetadas = new Set();
+  const pauta = await pautaConferida(dados, dia, historico, {}, confirma, vetadas); // valida o dia antes de criar a pasta
   fs.mkdirSync(pasta, { recursive: true });
   const pecas = [];
   for (const p of pauta) pecas.push(await renderizar(await variarCapa(p, buscarCena), nav, pasta));
@@ -61,13 +91,13 @@ async function gerarDia({ dados, dia, historico, nav, pasta, buscarCena = outraC
   if (!feed || !feed.ok) {
     const fora = Object.fromEntries((feed?.obras || []).map(o => [o, dia]));
     const usadasHoje = Object.fromEntries(pecas.filter(p => p.lugar === 'story').flatMap(p => p.obras).map(o => [o, dia]));
-    const reserva = pautaDoDia(dados, dia, { ...historico, obras: { ...historico.obras, ...fora, ...usadasHoje } }, { feed: 'lista' })
+    const reserva = (await pautaConferida(dados, dia, { ...historico, obras: { ...historico.obras, ...fora, ...usadasHoje } }, { feed: 'lista' }, confirma, vetadas))
       .find(p => p.lugar === 'feed');
     const r = reserva && await renderizar(await variarCapa({ ...reserva, id: `${dia}-feed-reserva` }, buscarCena), nav, pasta);
     if (r) pecas.push(r);
     feedFalhou = !r || !r.ok;
   }
-  const relatorio = { dia, feedFalhou, pecas };
+  const relatorio = { dia, feedFalhou, vetadas: [...vetadas], pecas };
   fs.writeFileSync(path.join(pasta, 'relatorio.json'), JSON.stringify(relatorio, null, 1) + '\n');
   return relatorio;
 }
@@ -82,6 +112,7 @@ async function main() {
   try {
     const r = await gerarDia({ dados, dia, historico, nav, pasta });
     for (const p of r.pecas) console.log(`${p.ok ? 'OK    ' : 'PULADA'} ${p.lugar} ${p.formato} ${p.ok ? p.arquivos.length + ' slides' : p.problemas.join('; ')}`);
+    if (r.vetadas.length) console.log(`Sem confirmação de streaming hoje: ${r.vetadas.join(', ')}`);
     if (r.feedFalhou) throw new Error('AVISO: o dia ficou sem post no feed (formato do dia e lista de reserva falharam)');
   } finally {
     await nav.fechar();
@@ -92,4 +123,4 @@ if (require.main === module) {
   main().catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 
-module.exports = { gerarDia, variarCapa, outraCena };
+module.exports = { gerarDia, variarCapa, outraCena, pautaConferida, streamingConfirmado };

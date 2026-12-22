@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { gerarDia, variarCapa } = require('./gerar');
+const { gerarDia, variarCapa, pautaConferida, streamingConfirmado } = require('./gerar');
 const { abrirChrome, chromeDisponivel } = require('./render');
 
 // Cenas reais do TMDB (da base) e uma que não existe
@@ -18,7 +18,7 @@ test('peça com imagem quebrada é pulada e o relatório diz por quê', { skip: 
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'loko-saida-'));
   const nav = await abrirChrome();
   try {
-    const r = await gerarDia({ dados, dia: '2026-12-21', historico: { obras: {}, listas: {} }, nav, pasta, buscarCena: async () => null });
+    const r = await gerarDia({ dados, dia: '2026-12-21', historico: { obras: {}, listas: {} }, nav, pasta, buscarCena: async () => null, confirma: async () => true });
     const lista = r.pecas.find(p => p.lugar === 'feed');
     assert.strictEqual(lista.ok, false);
     assert.ok(lista.problemas.some(p => p.includes('nao-existe-loko')), lista.problemas.join('; '));
@@ -43,4 +43,37 @@ test('primeira obra sem outra cena: a capa usa a segunda', async () => {
 test('sem outra cena, ou com o TMDB fora do ar, a peça sai como estava', async () => {
   assert.strictEqual(await variarCapa(carrossel, async () => null), carrossel);
   assert.strictEqual(await variarCapa(carrossel, async () => { throw new Error('HTTP 500'); }), carrossel);
+});
+
+const br = nome => async () => ({ results: { BR: { flatrate: [{ provider_name: nome, display_priority: 1 }] } } });
+test('streaming só é confirmado quando o TMDB mostra a mesma plataforma no Brasil', async () => {
+  assert.strictEqual(await streamingConfirmado('movie/1', 'Prime Video', br('Amazon Prime Video')), true);
+  assert.strictEqual(await streamingConfirmado('movie/1', 'Prime Video', br('Netflix')), false);
+  assert.strictEqual(await streamingConfirmado('movie/1', 'Prime Video', br('Serviço desconhecido')), false);
+  assert.strictEqual(await streamingConfirmado('movie/1', 'Prime Video', async () => ({ results: {} })), false);
+  assert.strictEqual(await streamingConfirmado('movie/1', 'Prime Video', async () => { throw new Error('HTTP 500'); }), false);
+});
+
+const base = n => {
+  const filmes = Array.from({ length: n }, (_, i) => f(i + 1));
+  return { filmes, series: [], midia: Object.fromEntries(filmes.map(o => [`movie/${o.tmdb_id}`, { b: '/x.jpg' }])), vitrine: { logos: {}, estreias: null }, robo: { trocas: [] } };
+};
+const vazio = { obras: {}, listas: {} };
+test('obra sem confirmação sai da pauta e outra entra no lugar', async () => {
+  const vetadas = new Set();
+  const pauta = await pautaConferida(base(12), '2026-12-21', vazio, {}, async chave => chave !== 'movie/1', vetadas);
+  assert.strictEqual(pauta.find(p => p.lugar === 'feed').obras.length, 5);
+  assert.ok(!pauta.some(p => p.obras.includes('movie/1')));
+  assert.deepStrictEqual([...vetadas], ['movie/1']);
+});
+test('TMDB fora do ar: ninguém é confirmado e o dia não sai', async () => {
+  await assert.rejects(pautaConferida(base(100), '2026-12-21', vazio, {}, async () => false, new Set()), /conferir o streaming/);
+});
+test('estreias não estão na base e não passam por esta conferência', async () => {
+  const e = id => ({ id, t: 'E' + id, b: '/e.jpg', sin: 'Sinopse.', data: '2026-12-24', onde: 'Netflix' });
+  const d = { ...base(12), vitrine: { logos: {}, estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [e(901), e(902), e(903)], tv: [] } } };
+  const vistas = [];
+  const pauta = await pautaConferida(d, '2026-12-24', vazio, {}, async c => { vistas.push(c); return true; }, new Set());
+  assert.strictEqual(pauta[0].formato, 'estreias');
+  assert.ok(vistas.length && !vistas.some(c => c.startsWith('movie/90')));
 });
