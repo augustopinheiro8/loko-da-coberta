@@ -1,9 +1,11 @@
 name: Social
 
-# Fase C1: só gera os cards do dia e guarda como artefato. Não publica nada.
+# Gera os cards do dia, agenda no Instagram pelo Buffer e confere à noite se saíram.
+# A publicação diária só acontece com a variável PUBLICAR = sim (Settings > Secrets and variables > Actions > Variables).
 on:
   schedule:
-    - cron: '10 9 * * *' # 06:10 em Brasília, depois da rodada do site
+    - cron: '10 9 * * *' # 06:10 em Brasília, depois da rodada do site: gera e agenda
+    - cron: '10 1 * * *' # 22:10 em Brasília, depois do último story: confere
   workflow_dispatch:
     inputs:
       dia:
@@ -14,6 +16,15 @@ on:
         description: Só conferir a ligação com o Instagram (não gera nem publica)
         type: boolean
         default: false
+      testar:
+        description: PUBLICA DE VERDADE uma peça agora, para teste
+        type: choice
+        options: [nada, story, feed]
+        default: nada
+
+# Uma por vez, sem cancelar a que está no meio
+concurrency:
+  group: social
 
 permissions:
   contents: read
@@ -33,19 +44,25 @@ jobs:
         run: node scripts/social/conferir-buffer.js
 
   cards:
-    if: ${{ !inputs.conferir_instagram }}
+    if: ${{ !inputs.conferir_instagram && github.event.schedule != '10 1 * * *' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      DIA: ${{ inputs.dia }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Testes
         run: node --test scripts/social/
       - name: Gerar os cards do dia
+        id: gerar
         env:
-          DIA: ${{ inputs.dia }}
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: node scripts/social/gerar.js ${DIA:+--dia "$DIA"}
       - name: Guardar os cards
@@ -56,3 +73,43 @@ jobs:
           path: social/saida/
           retention-days: 7
           if-no-files-found: ignore
+      # Roda mesmo se o gerador avisou que faltou o feed: os stories bons saem e a rodada termina vermelha
+      - name: Agendar no Instagram
+        if: ${{ !cancelled() && steps.gerar.outcome != 'skipped' && github.event_name == 'schedule' && vars.PUBLICAR == 'sim' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node scripts/social/publicar.js
+      - name: Publicar uma peça de teste e conferir
+        if: ${{ !cancelled() && steps.gerar.outcome != 'skipped' && (inputs.testar == 'story' || inputs.testar == 'feed') }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          SO: ${{ inputs.testar }}
+        run: |
+          node scripts/social/publicar.js --so "$SO" ${DIA:+--dia "$DIA"}
+          sleep 300
+          node scripts/social/publicar.js --conferir
+      - name: Salvar o registro
+        if: always()
+        run: bash scripts/social/salvar.sh
+
+  conferir:
+    if: ${{ github.event.schedule == '10 1 * * *' && vars.PUBLICAR == 'sim' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Conferir se os posts saíram
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_VENCE: ${{ vars.BUFFER_VENCE }}
+        run: node scripts/social/publicar.js --conferir
+      - name: Salvar o registro
+        if: always()
+        run: bash scripts/social/salvar.sh
