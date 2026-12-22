@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { gerarDia } = require('./gerar');
+const { gerarDia, variarCapa } = require('./gerar');
 const { abrirChrome, chromeDisponivel } = require('./render');
 
 // Cenas reais do TMDB (da base) e uma que não existe
@@ -18,7 +18,7 @@ test('peça com imagem quebrada é pulada e o relatório diz por quê', { skip: 
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'loko-saida-'));
   const nav = await abrirChrome();
   try {
-    const r = await gerarDia({ dados, dia: '2026-12-21', historico: { obras: {}, listas: {} }, nav, pasta });
+    const r = await gerarDia({ dados, dia: '2026-12-21', historico: { obras: {}, listas: {} }, nav, pasta, buscarCena: async () => null });
     const lista = r.pecas.find(p => p.lugar === 'feed');
     assert.strictEqual(lista.ok, false);
     assert.ok(lista.problemas.some(p => p.includes('nao-existe-loko')), lista.problemas.join('; '));
@@ -29,4 +29,18 @@ test('peça com imagem quebrada é pulada e o relatório diz por quê', { skip: 
     await nav.fechar();
     fs.rmSync(pasta, { recursive: true, force: true });
   }
+});
+
+const carrossel = { id: 'x', obras: ['movie/1', 'movie/2'], slides: [{ args: { imagem: 'a' } }, { args: { imagem: 'a' } }, { args: { imagem: 'b' } }] };
+test('capa do carrossel troca a foto repetida; os itens não mudam', async () => {
+  const p = await variarCapa(carrossel, async () => 'c');
+  assert.deepStrictEqual(p.slides.map(s => s.args.imagem), ['c', 'a', 'b']);
+});
+test('primeira obra sem outra cena: a capa usa a segunda', async () => {
+  const p = await variarCapa(carrossel, async (chave, atual) => chave === 'movie/2' && atual === 'b' ? 'd' : null);
+  assert.strictEqual(p.slides[0].args.imagem, 'd');
+});
+test('sem outra cena, ou com o TMDB fora do ar, a peça sai como estava', async () => {
+  assert.strictEqual(await variarCapa(carrossel, async () => null), carrossel);
+  assert.strictEqual(await variarCapa(carrossel, async () => { throw new Error('HTTP 500'); }), carrossel);
 });

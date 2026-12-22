@@ -42,6 +42,15 @@ h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
 .oscar { font: 800 40px/1 var(--titulo); border-left: 6px solid var(--amarelo); padding-left: 18px; }
 .oscar span { display: block; font: 600 24px var(--texto); margin-bottom: 6px; color: var(--cinza); }
 
+/* Embate: as duas obras empilhadas, com a pergunta no meio */
+.embate .foto { min-height: 340px; object-position: 50% 25%; }
+.embate .txt { margin: 28px 84px 32px; }
+.embate .pergunta + .foto + .txt { margin-bottom: 360px; }
+.embate h2 { font-size: 56px; margin-bottom: 8px; }
+.embate .meta { margin-bottom: 16px; }
+.embate .selo b { font-size: 52px; }
+.pergunta { flex: none; margin: 0; padding: 22px 84px; background: var(--amarelo); font: 800 56px/1.1 var(--titulo); text-align: center; }
+
 .lista-estreias { list-style: none; padding: 0; margin: 0; }
 .lista-estreias li { font: 800 52px/1.1 var(--titulo); margin: 0 0 20px; }
 .lista-estreias small { display: block; font: 600 28px var(--texto); color: var(--cinza); margin-top: 6px; }

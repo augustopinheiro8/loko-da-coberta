@@ -116,3 +116,45 @@ test('crédito da legenda diz de onde vem cada coisa', () => {
 test('dia inválido é recusado', () => {
   assert.throws(() => pautaDoDia(base(), '../x', vazio), /dia inválido/);
 });
+test('dias seguidos nunca repetem a categoria da lista, mesmo com vários streamings', () => {
+  const series = ['crimes', 'drama', 'ficção'].flatMap(cat => ['Netflix', 'HBO Max', 'Prime Video'].flatMap(streaming => Array.from({ length: 5 }, () => s({ cat, catLabel: cat, streaming }))));
+  const d = base({ filmes: [], series });
+  const cats = Array.from({ length: 14 }, (_, i) => feed(pautaDoDia(d, `2026-12-${10 + i}`, vazio, { feed: 'lista' })).combo.split('|')[1]);
+  cats.slice(1).forEach((c, i) => assert.notStrictEqual(c, cats[i]));
+});
+test('categoria postada há menos de 5 dias espera, mesmo em outro streaming e em filmes', () => {
+  const filmes = [...Array.from({ length: 5 }, () => f({ cat: 'ficção' })), ...Array.from({ length: 5 }, () => f())];
+  for (const dia of ['2026-12-21', '2026-12-22']) {
+    const p = pautaDoDia(base({ filmes, series: [] }), dia, { obras: {}, listas: { 'tv|ficcao|Netflix': '2026-12-19' } });
+    assert.ok(feed(p).combo.startsWith('movie|guerra'));
+  }
+});
+test('embate: um dia da mesma categoria, no outro de categorias diferentes', () => {
+  const d = base({ filmes: [...Array.from({ length: 12 }, () => f()), ...Array.from({ length: 12 }, () => f({ cat: 'drama', catLabel: 'Drama' }))] });
+  const iguais = ['2026-12-21', '2026-12-22'].map(dia => {
+    const [a, b] = pautaDoDia(d, dia, vazio).find(x => x.formato === 'embate').slides[0].args.lados;
+    return a.obra.cat === b.obra.cat;
+  });
+  assert.deepStrictEqual(iguais.sort(), [false, true]);
+});
+test('o dia tem no máximo 5 peças, e troca e estreia têm prioridade', () => {
+  const filmes = Array.from({ length: 20 }, () => f());
+  const trocas = filmes.slice(0, 2).map(o => ({ chave: 'movie/' + o.tmdb_id, title: o.title, de: 'Netflix', para: 'Prime Video', dia: QUI }));
+  const p = pautaDoDia(base({ filmes, trocas, estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [estreia(1), estreia(2)], tv: [estreia(3)] } }), QUI, vazio);
+  assert.strictEqual(p.length, 5);
+  assert.strictEqual(p.filter(x => x.formato === 'troca').length, 2);
+  assert.ok(p.some(x => x.lugar === 'story' && x.formato === 'estreias'));
+});
+test('sem 5 obras num streaming só, a lista sai pela categoria, sem citar streaming na capa', () => {
+  const filmes = ['Netflix', 'HBO Max', 'Prime Video', 'Disney+', 'Globoplay'].map(streaming => f({ streaming }));
+  const capa = feed(pautaDoDia(base({ filmes, series: [] }), SEG, vazio)).slides[0].args;
+  assert.strictEqual(capa.titulo, 'Guerra: 5 filmes nota 7,5+');
+  assert.strictEqual(capa.plat, null);
+});
+test('policial, crimes e máfia contam como o mesmo tema', () => {
+  const series = [...Array.from({ length: 5 }, () => s({ cat: 'policial' })), ...Array.from({ length: 5 }, () => s({ cat: 'drama' }))];
+  for (const dia of ['2026-12-21', '2026-12-22']) {
+    const p = pautaDoDia(base({ filmes: [], series }), dia, { obras: {}, listas: { 'tv|crimes|HBO Max': '2026-12-19' } });
+    assert.ok(feed(p).combo.startsWith('tv|drama'));
+  }
+});

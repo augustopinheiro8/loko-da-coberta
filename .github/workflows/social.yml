@@ -28,6 +28,7 @@ jobs:
       - name: Gerar os cards do dia
         env:
           DIA: ${{ inputs.dia }}
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: node scripts/social/gerar.js ${DIA:+--dia "$DIA"}
       - name: Guardar os cards
         if: always()

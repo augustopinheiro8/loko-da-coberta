@@ -1,16 +1,22 @@
 // Pauta do dia: escolhe as peças (1 feed + stories) só com dados da base.
+const { createHash } = require('crypto');
 const { SAIU } = require('../regras');
 const { artigo, nota } = require('./modelos');
 
 const MINIMO_LISTA = 7.5;
 const MINIMO_DICA = 8;
 const DIAS_SEM_REPETIR = 60;
+const DIAS_SEM_REPETIR_CATEGORIA = 5;
+const MAX_PECAS = 5; // por dia, contando o feed
 const MAX_SINOPSE = 200; // cerca de 30 palavras por card (spec, seção 6)
 const CREDITO = 'Imagens: TMDB. Notas: IMDb. Onde assistir: JustWatch.';
 const SITE = 'Mais dicas: lokodacoberta.com.br';
 
 const DIA_MS = 864e5;
 const diasEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DIA_MS);
+// 'ficção' (filmes) e 'ficcao' (séries) são a mesma categoria; o público também vê estas como um tema só
+const TEMA = { policial: 'crimes', assassinos: 'crimes', mafia: 'crimes', mafia_gangsteres: 'crimes' };
+const categoria = cat => { const c = cat.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return TEMA[c] || c; };
 const cena = b => `https://image.tmdb.org/t/p/w1280${b}`;
 
 // opcoes.feed = 'lista' força a reserva da cascata (quando o formato do dia falhou no render)
@@ -35,22 +41,36 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
   const item = (c, numero) => ({ modelo: 'itemObra', args: { obra: c.obra, numero, imagem: cena(c.b), logo: logo(c.obra.streaming), tipo: c.tipo } });
 
   function lista() {
-    const combos = new Map();
-    for (const c of livres(MINIMO_LISTA)) {
-      const k = `${c.tipo}|${c.obra.cat}|${c.obra.streaming}`;
-      if (!combos.has(k)) combos.set(k, []);
-      combos.get(k).push(c);
-    }
-    const ok = [...combos.keys()].filter(k => combos.get(k).length >= 5 && !recente(historico.listas[k])).sort();
-    if (!ok.length) return null;
-    const k = ok[giro % ok.length];
+    const agrupar = plat => {
+      const combos = new Map();
+      for (const c of livres(MINIMO_LISTA)) {
+        const k = `${c.tipo}|${c.obra.cat}|${plat(c)}`;
+        if (!combos.has(k)) combos.set(k, []);
+        combos.get(k).push(c);
+      }
+      return new Map([...combos].filter(([k, cs]) => cs.length >= 5 && !recente(historico.listas[k])));
+    };
+    // Acabaram as listas de um streaming só: vale a categoria em qualquer streaming
+    let combos = agrupar(c => c.obra.streaming);
+    if (!combos.size) combos = agrupar(() => 'todos');
+    if (!combos.size) return null;
+    const ok = [...combos.keys()].sort();
+    // Gira primeiro a categoria e depois a combinação: dias seguidos nunca ficam na mesma categoria
+    const catDe = k => categoria(k.split('|')[1]);
+    const recentes = new Set(Object.entries(historico.listas).filter(([, dia]) => diasEntre(dia, hoje) < DIAS_SEM_REPETIR_CATEGORIA).map(([k]) => catDe(k)));
+    const todasCats = [...new Set(ok.map(catDe))].sort();
+    const novas = todasCats.filter(c => !recentes.has(c));
+    const cats = novas.length ? novas : todasCats;
+    const daCat = ok.filter(k => catDe(k) === cats[giro % cats.length]);
+    const k = daCat[Math.floor(giro / cats.length) % daCat.length];
     const cs = combos.get(k).sort(porNota).slice(0, 5);
     const { tipo, obra } = cs[0];
-    const titulo = `${obra.catLabel}: 5 ${tipo === 'tv' ? 'séries' : 'filmes'} nota 7,5+ ${artigo(obra.streaming)} ${obra.streaming}`;
+    const plat = k.endsWith('|todos') ? null : obra.streaming;
+    const titulo = `${obra.catLabel}: 5 ${tipo === 'tv' ? 'séries' : 'filmes'} nota 7,5+${plat ? ` ${artigo(plat)} ${plat}` : ''}`;
     usar(cs);
     return {
       formato: 'lista', combo: k, obras: cs.map(c => c.chave), legenda: legenda(titulo, cs),
-      slides: [{ modelo: 'capaLista', args: { titulo, minimo: MINIMO_LISTA, plat: obra.streaming, logo: logo(obra.streaming), imagem: cena(cs[0].b), tipoLabel: 'Lista da semana' } },
+      slides: [{ modelo: 'capaLista', args: { titulo, minimo: MINIMO_LISTA, plat, logo: plat && logo(plat), imagem: cena(cs[0].b), tipoLabel: 'Lista da semana' } },
         ...cs.map((c, i) => item(c, i + 1)), { modelo: 'fechamento', args: {} }],
     };
   }
@@ -88,6 +108,18 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     };
   }
 
+  // Dia par: mesma categoria. Dia ímpar: duas obras de categorias diferentes. Filme e série podem se enfrentar.
+  function embate() {
+    const sorte = c => createHash('sha256').update(hoje + c.chave).digest('hex');
+    const pool = livres(MINIMO_DICA).map(c => ({ ...c, sorte: sorte(c) })).sort((x, y) => x.sorte.localeCompare(y.sorte));
+    const mesma = giro % 2 === 0;
+    for (const a of pool) {
+      const b = pool.find(c => c !== a && c.obra.title !== a.obra.title && (categoria(c.obra.cat) === categoria(a.obra.cat)) === mesma);
+      if (b) return [a, b];
+    }
+    return null;
+  }
+
   const pecas = [];
   const story = (formato, slide, obras, titulo) => pecas.push({ formato, lugar: 'story', obras, slides: [slide], legenda: [titulo, SITE, CREDITO].join('\n') });
 
@@ -100,17 +132,27 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
   const feed = opcoes.feed === 'lista' ? lista() : (semana === 4 && feedEstreias()) || (semana === 5 && fimDeSemana()) || lista();
   if (feed) pecas.push({ ...feed, lugar: 'feed' });
 
+  const temEstreias = semana === 4 && estreias.length > 0;
+  const reservadas = trocas.length + (temEstreias ? 1 : 0); // notícia do dia tem prioridade sobre dica e embate
+  const cabe = () => pecas.length + reservadas < MAX_PECAS;
   for (const tipo of ['movie', 'tv']) {
+    if (!cabe()) break;
     const pool = livres(MINIMO_DICA).filter(c => c.tipo === tipo).sort((x, y) => x.chave.localeCompare(y.chave));
     if (!pool.length) continue;
     const c = pool[giro % pool.length];
     usar([c]);
     story('dica', { modelo: 'storyObra', args: { obra: c.obra, imagem: cena(c.b), logo: logo(c.obra.streaming), tipo, rotulo: 'Dica de hoje' } }, [c.chave], `Dica de hoje: ${c.obra.title}`);
   }
+  const par = cabe() && embate();
+  if (par) {
+    usar(par);
+    story('embate', { modelo: 'storyEmbate', args: { lados: par.map(c => ({ obra: c.obra, tipo: c.tipo, imagem: cena(c.b), logo: logo(c.obra.streaming) })) } },
+      par.map(c => c.chave), `Embate: ${par[0].obra.title} x ${par[1].obra.title}`);
+  }
   for (const { t, c } of trocas) {
     story('troca', { modelo: 'storyTroca', args: { obra: c.obra, de: t.de, para: t.para, logoPara: logo(t.para), imagem: cena(c.b) } }, [c.chave], `${c.obra.title} mudou de casa`);
   }
-  if (semana === 4 && estreias.length) {
+  if (temEstreias) {
     story('estreias', { modelo: 'storyEstreias', args: { itens: estreias.slice(0, 3), imagem: cena(estreias[0].b) } }, estreias.slice(0, 3).map(e => `${e.tipo}/${e.id}`), 'Estreias da semana');
   }
   return pecas.map((p, i) => ({ id: `${hoje}-${p.lugar}-${i + 1}`, ...p }));
