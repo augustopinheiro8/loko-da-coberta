@@ -139,6 +139,10 @@ test('embate: um dia da mesma categoria, no outro de categorias diferentes', () 
   });
   assert.deepStrictEqual(iguais.sort(), [false, true]);
 });
+test('documentário não entra em embate', () => {
+  const d = base({ filmes: [f(), ...Array.from({ length: 12 }, () => f({ cat: 'documentarios', catLabel: 'Documentários' }))], series: [] });
+  for (const dia of ['2026-12-21', '2026-12-22']) assert.ok(!pautaDoDia(d, dia, vazio).some(x => x.formato === 'embate'));
+});
 test('o dia tem no máximo 5 peças, e troca e estreia têm prioridade', () => {
   const filmes = Array.from({ length: 20 }, () => f());
   const trocas = filmes.slice(0, 2).map(o => ({ chave: 'movie/' + o.tmdb_id, title: o.title, de: 'Netflix', para: 'Prime Video', dia: QUI }));
