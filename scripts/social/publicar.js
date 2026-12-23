@@ -1,6 +1,7 @@
 // Agenda no Buffer os cards que gerar.js deixou em social/saida/<dia>/ e registra em data/posts.json.
 // Uso: node scripts/social/publicar.js [--dia AAAA-MM-DD] [--so feed|story]   (--so: só a primeira peça, daqui a 2 minutos)
 //      node scripts/social/publicar.js --conferir                             (o que já devia ter saído, saiu?)
+//      node scripts/social/publicar.js --noticia                              (a peça de social/saida/noticias, daqui a 2 minutos, só com a matéria no ar)
 //      ... --conferir --teste                                                 (logo após o --so: não espera e não cobra o dia inteiro)
 const fs = require('fs');
 const path = require('path');
@@ -13,6 +14,8 @@ const FEED = ['20:00', '19:00', '19:00', '18:00', '18:00', '20:00', '20:00']; //
 const STORIES = ['11:00', '12:30', '14:00', '21:30', '17:00'];
 const MINUTO = 6e4;
 const DIA_MS = 864e5;
+const SITE = 'https://www.lokodacoberta.com.br/noticias/';
+const eNoticia = p => !!p.formato?.startsWith('noticia'); // é um post a mais: não ocupa o feed do dia
 const FEITAS = ['agendada', 'publicada', 'erro']; // 'erro' pode ter saído: não tenta de novo
 
 function horarios(pecas, dia) {
@@ -38,8 +41,8 @@ async function publicarDia({ relatorio, posts, buffer, canal, lerImagem, agora, 
 
   for (const p of pecas) {
     const hora = quando.get(p.id);
-    if (feitas().some(r => r.id === p.id || r.quando === hora || (p.lugar === 'feed' && r.lugar === 'feed'))) {
-      if (so) falhas.push(`${p.id}: já foi enviada hoje`);
+    if (feitas().some(r => r.id === p.id || r.quando === hora || (p.lugar === 'feed' && r.lugar === 'feed' && !eNoticia(p) && !eNoticia(r))) || (eNoticia(p) && posts.listas[p.combo])) {
+      if (so) falhas.push(`${p.id}: já foi enviada`);
       continue;
     }
     const r = { dia, id: p.id, lugar: p.lugar, formato: p.formato, obras: p.obras, combo: p.combo, quando: hora };
@@ -88,7 +91,7 @@ async function conferirEnvios({ posts, buffer, agora, gravar, tolerancia = 30 })
 // Sem nenhum registro do dia, a rodada da manhã não aconteceu. 6 h de folga: o GitHub pode atrasar a noite para depois da meia-noite
 function faltouODia(registro, agora) {
   const dia = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date(agora.getTime() - 6 * 36e5));
-  return registro.some(r => r.dia === dia) ? null : `nada foi agendado em ${dia.slice(8)}/${dia.slice(5, 7)}: a rodada da manhã não aconteceu`;
+  return registro.some(r => r.dia === dia && !eNoticia(r)) ? null : `nada foi agendado em ${dia.slice(8)}/${dia.slice(5, 7)}: a rodada da manhã não aconteceu`;
 }
 
 // `vence` vem da variável BUFFER_VENCE do GitHub; vazia = não avisa
@@ -97,6 +100,14 @@ function avisoDaChave(vence, hoje) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(vence) || Number.isNaN(Date.parse(vence))) return 'BUFFER_VENCE precisa ser AAAA-MM-DD';
   const [, m, d] = vence.split('-');
   return Date.parse(vence) - Date.parse(hoje) <= 10 * DIA_MS ? `a chave do Buffer vence em ${d}/${m}: gere outra` : null;
+}
+
+async function materiaNoAr(slug, buscar = fetch, esperar = 10000) {
+  for (let i = 0; i < 36; i++) {
+    if ((await buscar(`${SITE}${slug}/`)).ok) return;
+    await new Promise(ok => setTimeout(ok, esperar));
+  }
+  throw new Error(`a matéria não entrou no ar, o post não foi criado: ${slug}`);
 }
 
 async function main() {
@@ -111,10 +122,16 @@ async function main() {
     r = await conferirEnvios({ ...comum, tolerancia: teste ? 0 : 30 });
     if (!teste) r.falhas.push(...[faltouODia(r.posts.registro, agora), avisoDaChave(process.env.BUFFER_VENCE, hoje)].filter(Boolean));
   } else {
-    const so = opcao('--so');
+    const noticia = process.argv.includes('--noticia'), so = noticia ? 'feed' : opcao('--so');
     if (process.argv.includes('--so') && !['feed', 'story'].includes(so)) throw new Error('--so aceita feed ou story');
-    const pasta = path.join(__dirname, '..', '..', 'social', 'saida', opcao('--dia') || hoje);
+    const pasta = path.join(__dirname, '..', '..', 'social', 'saida', noticia ? 'noticias' : opcao('--dia') || hoje);
     const relatorio = JSON.parse(fs.readFileSync(path.join(pasta, 'relatorio.json'), 'utf8'));
+    if (noticia) {
+      const p = relatorio.pecas.find(x => x.ok);
+      if (!p) throw new Error('nenhuma notícia pronta');
+      await materiaNoAr(p.slug);
+      comum.agora = new Date(); // a espera pode ter levado minutos
+    }
     r = await publicarDia({ ...comum, relatorio, canal, so, lerImagem: a => fs.readFileSync(path.join(pasta, a)) });
   }
   for (const x of r.posts.registro.slice(-10)) console.log(`${x.estado} ${x.quando} ${x.id} ${x.link || x.motivo || ''}`);
@@ -126,4 +143,4 @@ if (require.main === module) {
   main().catch(e => { console.error(`::error::${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia };
+module.exports = { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia, materiaNoAr };

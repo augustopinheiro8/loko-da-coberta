@@ -64,6 +64,8 @@ h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
 
 /* Notícia */
 .noticia h1 { text-wrap: balance; }
+.retrato .foto { object-position: 50% 27%; }
+.retrato .txt { margin: 36px 84px 56px; }
 .noticia .frase { margin: 24px 0 0; }
 .noticia .onde { margin-top: 28px; }
 

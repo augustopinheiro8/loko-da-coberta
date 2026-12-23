@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { criarBuffer } = require('./buffer');
-const { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia } = require('./publicar');
+const { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia, materiaNoAr } = require('./publicar');
 
 const DIA = '2026-12-23'; // quarta
 const CEDO = new Date('2026-12-23T09:10:00Z');
@@ -165,7 +165,7 @@ test('repetir o teste no mesmo dia avisa em vez de terminar verde', async () => 
   const b = falso();
   const { falhas } = await rodar(b, posts, { so: 'story' });
   assert.strictEqual(b.envios.length, 0);
-  assert.match(falhas[0], /já foi enviada hoje/);
+  assert.match(falhas[0], /já foi enviada/);
 });
 test('no teste, post ainda na fila conta como falha', async () => {
   const r = await conferirEnvios({ posts: enviado(), buffer: { situacao: async () => ({ status: 'sending' }) }, agora: new Date('2026-12-23T21:05:00Z'), gravar: () => {}, tolerancia: 0 });
@@ -175,4 +175,21 @@ test('a noite percebe que a rodada da manhã não aconteceu, mesmo conferindo ap
   assert.match(faltouODia([], new Date('2026-12-24T01:10:00Z')), /23\/12/);
   assert.match(faltouODia([{ dia: '2026-12-22' }], new Date('2026-12-24T05:00:00Z')), /23\/12/);
   assert.strictEqual(faltouODia([{ dia: DIA }], new Date('2026-12-24T05:00:00Z')), null);
+});
+
+test('notícia é um post a mais: não ocupa o feed do dia e nunca sai duas vezes', async () => {
+  const noticia = dia => ({ dia, pecas: [{ ...peca('x', 'feed', ['movie/70'], { combo: 'noticia|homenagem|clint' }), id: 'homenagem-clint', formato: 'noticia-homenagem' }] });
+  const b = falso();
+  const { posts } = await rodar(b, vazio(), { relatorio: noticia(DIA), so: 'feed' });
+  assert.ok(faltouODia(posts.registro, new Date('2026-12-24T01:10:00Z')));
+  await rodar(b, posts); // rotina da manhã: o feed do dia sai normalmente
+  assert.deepStrictEqual(b.envios.map(e => e.lugar), ['feed', 'feed', 'story', 'story']);
+  const { falhas } = await rodar(b, posts, { relatorio: noticia('2026-12-24'), so: 'feed', agora: new Date('2026-12-24T12:00:00Z') });
+  assert.strictEqual(b.envios.length, 4);
+  assert.strictEqual(falhas.length, 1);
+});
+
+test('sem a matéria no ar, não há post', async () => {
+  await assert.rejects(materiaNoAr('x', async () => ({ ok: false }), 0), /não entrou no ar/);
+  await materiaNoAr('x', async () => ({ ok: true }), 0);
 });

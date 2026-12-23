@@ -1,5 +1,5 @@
 // Robô de notícias: lê as manchetes, confirma no TMDB e desenha os cards em social/saida/noticias/. NÃO publica.
-// Uso: node --env-file-if-exists=.env scripts/noticias/gerar.js [--horas 24] [--premio globo-2027] [--salvar]
+// Uso: node --env-file-if-exists=.env scripts/noticias/gerar.js [--horas 24] [--premio globo-2027 | --homenagem clint-eastwood] [--salvar]
 // --salvar guarda as matérias em data/noticias.json, de onde saem as páginas do site.
 const fs = require('fs');
 const path = require('path');
@@ -54,6 +54,29 @@ async function pecaIndicados(p, { base, midia, logo }, vetadas) {
   };
 }
 
+// Morte nunca é publicada sozinha: só entra o que está escrito em social/homenagens.json, já conferido por gente.
+async function pecaHomenagem(h, { base, midia, logo }) {
+  const creditos = await tmdb(`/person/${h.pessoa}/combined_credits`);
+  const papeis = new Map(), anotar = (x, p) => { const k = `${x.media_type}/${x.id}`; papeis.set(k, (papeis.get(k) || new Set()).add(p)); };
+  creditos.crew.filter(x => x.job === 'Director').forEach(x => anotar(x, 'Direção'));
+  creditos.cast.filter(x => x.character && !/uncredited|self/i.test(x.character)).forEach(x => anotar(x, 'Atuação'));
+  // Primeiro as obras em que a pessoa fez mais de um papel, depois a nota
+  const obras = base.filter(b => papeis.has(b.chave) && b.obra.rating !== null).map(b => ({ ...b, papeis: [...papeis.get(b.chave)] }))
+    .sort((a, b) => b.papeis.length - a.papeis.length || b.obra.rating - a.obra.rating);
+  const ok = [];
+  for (const x of obras) if (ok.length < 5 && x.obra.streaming && midia[x.chave]?.b && await streamingConfirmado(x.chave, x.obra.streaming)) ok.push(x);
+  if (ok.length < 3) return { motivo: `${h.nome}: só ${ok.length} obras com streaming confirmado` };
+  const papel = x => x.papeis.join(' e ').replace(' e A', ' e a');
+  return {
+    id: `homenagem-${h.id}`, lugar: 'feed', formato: 'noticia-homenagem', obras: ok.map(x => x.chave), combo: `noticia|homenagem|${h.id}`,
+    legenda: [h.titulo, '', ...h.texto, '', 'Para rever:', ...ok.map((x, i) => `${i + 1}. ${x.obra.title}`), '', 'Qual filme marcou você? Comente.', '', 'Matéria completa: link na bio', 'Fontes: TMDB, IMDb e JustWatch.'].join('\n'),
+    materia: { slug: slug(h.titulo), dia: h.dia, grupo: 'filmes', tipo: 'homenagem', titulo: h.titulo, detalhe: h.detalhe, texto: h.texto, nome: h.nome, sin: null, b: midia[h.cena].b, p: h.foto, lista: obras.map(x => [x.chave, papel(x)]), fontes: h.fontes },
+    slides: [{ modelo: 'noticia', args: { titulo: h.titulo, detalhe: h.detalhe, rotulo: 'Notícia', imagem: `https://image.tmdb.org/t/p/original${h.foto}`, plat: null, retrato: true } },
+      ...ok.map(x => ({ modelo: 'itemObra', args: { obra: x.obra, tipo: x.chave.split('/')[0], imagem: `https://image.tmdb.org/t/p/w1280${midia[x.chave].b}`, logo: logo(x.obra.streaming), rotulo: papel(x) } })),
+      { modelo: 'fechoPersonagens', args: { final: 'Qual filme marcou você?', pedido: 'Comente aqui. Matéria completa: link na bio' } }],
+  };
+}
+
 async function main() {
   const opcao = (nome, padrao) => { const i = process.argv.indexOf(nome); return i > 0 ? process.argv[i + 1] : padrao; };
   const titulos = require('../../social/titulos.json');
@@ -68,9 +91,13 @@ async function main() {
   fs.mkdirSync(pasta, { recursive: true });
 
   const relatorio = { dia: hojeBR(), pecas: [], fora: [] };
-  const premio = opcao('--premio');
+  const premio = opcao('--premio'), homenagem = opcao('--homenagem');
   let pecas, refazer;
-  if (premio) {
+  if (homenagem) {
+    const h = require('../../social/homenagens.json').find(x => x.id === homenagem);
+    if (!h) throw new Error(`homenagem desconhecida: ${homenagem}`);
+    pecas = [await pecaHomenagem(h, ctx)];
+  } else if (premio) {
     const p = require('../../social/premiacoes.json').find(x => x.id === premio);
     if (!p) throw new Error(`premiação desconhecida: ${premio}`);
     const vetadas = new Set();
@@ -111,7 +138,7 @@ async function main() {
       if (!p) continue;
       const { slides, materia: m, ...resto } = p;
       if (m && !problemas.length) materias.push(m);
-      relatorio.pecas.push({ ...resto, ok: !problemas.length, arquivos, problemas });
+      relatorio.pecas.push({ ...resto, ...(m && { slug: m.slug }), ok: !problemas.length, arquivos, problemas });
       console.log(`${problemas.length ? 'PULADA' : 'OK    '} ${p.fontes || ''} ${p.legenda?.split('\n')[0] || ''} ${problemas.join('; ')}`);
     }
   } finally { await nav.fechar(); }

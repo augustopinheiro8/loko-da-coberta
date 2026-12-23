@@ -1,7 +1,7 @@
 name: Notícias
 
 # Escolhe as notícias, salva as matérias em data/noticias.json e atualiza o site.
-# Os cards ainda estão em observação: ficam na página da rodada e NÃO vão para o Instagram.
+# Os cards ficam na página da rodada; só a homenagem com "postar" marcado vai para o Instagram.
 on:
   schedule:
     - cron: '40 11 * * *' # 08:40 em Brasília
@@ -13,6 +13,15 @@ on:
         type: choice
         options: ['', critics-2027, globo-2027, oscar-2027]
         default: ''
+      homenagem:
+        description: Matéria e carrossel de homenagem (social/homenagens.json)
+        type: choice
+        options: ['', clint-eastwood]
+        default: ''
+      postar:
+        description: PUBLICA DE VERDADE a homenagem no Instagram
+        type: boolean
+        default: false
 
 # Uma por vez, sem cancelar a que está no meio
 concurrency:
@@ -26,9 +35,10 @@ permissions:
 jobs:
   noticias:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       PREMIO: ${{ inputs.premio }}
+      HOMENAGEM: ${{ inputs.homenagem }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,7 +51,7 @@ jobs:
         shell: bash # com pipefail
         env:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
-        run: node scripts/noticias/gerar.js --salvar ${PREMIO:+--premio "$PREMIO"} | tee -a "$GITHUB_STEP_SUMMARY"
+        run: node scripts/noticias/gerar.js --salvar ${PREMIO:+--premio "$PREMIO"} ${HOMENAGEM:+--homenagem "$HOMENAGEM"} | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Guardar os cards
         if: always()
         uses: actions/upload-artifact@v6
@@ -66,3 +76,14 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Publicar no Instagram e conferir
+        if: ${{ inputs.postar && inputs.homenagem != '' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          node scripts/social/publicar.js --noticia
+          sleep 300
+          node scripts/social/publicar.js --conferir --teste
+      - name: Salvar o registro do Instagram
+        if: ${{ always() && inputs.postar }}
+        run: bash scripts/social/salvar.sh

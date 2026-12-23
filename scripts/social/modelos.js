@@ -45,8 +45,8 @@ function itemVisto({ x, numero, imagem }) {
 }
 
 // Notícia: um card só, com o fato no título e a data ou o complemento embaixo
-function noticia({ titulo, detalhe, rotulo, imagem, plat, logo }) {
-  return `<section class="ab feed noticia">${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h1>${esc(titulo).replace(/“(\S{1,3}) /g, '“$1\u00a0')}</h1>
+function noticia({ titulo, detalhe, rotulo, imagem, plat, logo, retrato }) {
+  return `<section class="ab feed noticia${retrato ? ' retrato' : ''}">${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h1>${esc(titulo).replace(/“(\S{1,3}) /g, '“$1\u00a0')}</h1>
 ${detalhe ? `<p class="frase">${esc(detalhe)}</p>` : ''}${plat ? onde(plat, logo) : ''}</div></section>`;
 }
 
