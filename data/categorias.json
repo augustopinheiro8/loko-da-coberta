@@ -27,7 +27,7 @@
 {"key":"apocalíptica","label":"Apocalíptica","accent":"#fb923c","count":4,"avg":7.27},
 {"key":"comedia","label":"Comédia","accent":"#fbbf24","count":80,"avg":6.63},
 {"key":"ação","label":"Ação","accent":"#ef4444","count":55,"avg":7.08},
-{"key":"guerra","label":"Guerra","accent":"#f97316","count":28,"avg":7.76},
+{"key":"guerra","label":"Guerra","accent":"#f97316","count":29,"avg":7.72},
 {"key":"ficção","label":"Ficção","accent":"#67e8f9","count":46,"avg":7.39},
 {"key":"politica","label":"Política","accent":"#93c5fd","count":6,"avg":7.38},
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":7.43},
