@@ -50,29 +50,14 @@
      "Thriller",
      "Comédia"
     ],
-    "p": "/ujzQn2oZ1ilHBVOa9RLUMqw5YSp.jpg",
+    "p": "/a4iq22ikbcICABQEvPbbABvI5Rf.jpg",
     "b": "/kfbJCBrhrC7eoFVyx0npbvMD9So.jpg",
     "sin": "Oito anos após os eventos de “Era uma vez em… Hollywood”, Cliff Booth navega pelo sistema de estúdio em seu novo papel como um arrumador.",
-    "yt": "FSffvoEZZNE",
+    "yt": "uCDRRKs3Ji0",
     "fala": "pt",
     "data": "2026-12-23",
     "onde": "Digital",
     "dur": 141
-   },
-   {
-    "id": 1487852,
-    "t": "Marcha das Onças",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/xm2uT07hbJ0O0Gux2la3Ghj6tZs.jpg",
-    "b": "/hP2fwUHdm7AP64GU5lkn5BYsBsz.jpg",
-    "sin": "No Pantanal, a onça-pintada Patrícia precisa proteger sua família de ameaças naturais e humanas que colocam seu lar em risco neste documentário sobre a vida selvagem.",
-    "yt": "NH5wjVBFMqs",
-    "fala": "pt",
-    "data": "2026-12-22",
-    "onde": "Digital",
-    "dur": 75
    },
    {
     "id": 1827575,
@@ -90,6 +75,21 @@
     "dur": 92
    },
    {
+    "id": 1487852,
+    "t": "Marcha das Onças",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/xm2uT07hbJ0O0Gux2la3Ghj6tZs.jpg",
+    "b": "/hP2fwUHdm7AP64GU5lkn5BYsBsz.jpg",
+    "sin": "No Pantanal, a onça-pintada Patrícia precisa proteger sua família de ameaças naturais e humanas que colocam seu lar em risco neste documentário sobre a vida selvagem.",
+    "yt": "NH5wjVBFMqs",
+    "fala": "pt",
+    "data": "2026-12-22",
+    "onde": "Digital",
+    "dur": 75
+   },
+   {
     "id": 1341138,
     "t": "Amigas Sem Filtro",
     "gen": [
@@ -103,6 +103,22 @@
     "data": "2026-12-23",
     "onde": "Digital",
     "dur": 97
+   },
+   {
+    "id": 1742458,
+    "t": "Enclausurada",
+    "gen": [
+     "Thriller",
+     "Terror"
+    ],
+    "p": "/i92X6pBSqZgHAvIX28p0AZJU8xz.jpg",
+    "b": "/xQbHmeJdT95pSDMzP92CrvjceBh.jpg",
+    "sin": "Grávida e recém-viúva, Stella vai à casa da família do falecido marido. Mas, por trás da generosidade deles, há algo perturbador, e Stella precisa lutar pela vida enquanto enfrenta a perigosa obsessão dos familiares pelo bebê nascituro.",
+    "yt": "pKD5M0JAH3w",
+    "fala": "orig",
+    "data": "2026-12-23",
+    "onde": "Digital",
+    "dur": 92
    },
    {
     "id": 1454680,
@@ -148,41 +164,9 @@
     "data": "2026-12-23",
     "onde": "Digital",
     "dur": 92
-   },
-   {
-    "id": 1324893,
-    "t": "Cinco Júlias",
-    "gen": [
-     "Comédia",
-     "Drama"
-    ],
-    "p": "/fJVkyK2BH91LXyr1b4fX0E39g7S.jpg",
-    "b": "/e82cS0IxX71Nm7BRJvNyCbZoPoh.jpg",
-    "sin": "De madrugada, sem o menor aviso, todas as mensagens que todo mundo já enviou por e-mail e pelas redes sociais vazam na internet. E a vida de cinco jovens que têm o mesmo nome — Julia — vira de cabeça para baixo. Uma série de incidentes faz com que as cinco se encontrem. Cada uma tem o seu motivo, mas todas querem fugir de suas vidas o quanto antes.",
-    "yt": "K2aReKrrT0c",
-    "fala": "pt",
-    "data": "2026-12-24",
-    "onde": "Cinema",
-    "dur": 105
    }
   ],
   "tv": [
-   {
-    "id": 82596,
-    "t": "Emily em Paris",
-    "gen": [
-     "Drama",
-     "Comédia"
-    ],
-    "p": "/m1IoMBaQaYQPCRIpsH60XXxx7Vl.jpg",
-    "b": "/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg",
-    "sin": "Novas paixões, novas roupas... Nova Emily? Uma impetuosa especialista em marketing conquista o emprego dos sonhos em Paris, ganhando independência na vida e no amor.",
-    "yt": "d1sP0QTYWUo",
-    "fala": "pt",
-    "data": "2026-12-24",
-    "onde": "Netflix",
-    "temp": 6
-   },
    {
     "id": 224377,
     "t": "Harry Potter",
@@ -198,6 +182,22 @@
     "data": "2026-12-25",
     "onde": "HBO Max",
     "temp": 1
+   },
+   {
+    "id": 82596,
+    "t": "Emily em Paris",
+    "gen": [
+     "Drama",
+     "Comédia"
+    ],
+    "p": "/m1IoMBaQaYQPCRIpsH60XXxx7Vl.jpg",
+    "b": "/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg",
+    "sin": "Novas paixões, novas roupas... Nova Emily? Uma impetuosa especialista em marketing conquista o emprego dos sonhos em Paris, ganhando independência na vida e no amor.",
+    "yt": "d1sP0QTYWUo",
+    "fala": "pt",
+    "data": "2026-12-24",
+    "onde": "Netflix",
+    "temp": 6
    },
    {
     "id": 342075,
