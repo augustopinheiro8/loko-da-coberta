@@ -232,7 +232,10 @@ const TELAS = {
   estreia: (t, id) => titulo(estreias.find(e => e.tipo === t && e.id === +id)),
 };
 // Voltar devolve a pessoa ao ponto da página em que ela estava.
-const rolagem = {}; let atual = null, clicou = false, origem = null;
+const rolagem = {}; let atual = null, clicou = false;
+// Quem abre a ficha a partir de uma notícia volta para ela.
+const noticia = document.referrer.startsWith(location.origin) && /^\/noticias\/[a-z0-9-]+\//.exec(new URL(document.referrer).pathname)?.[0];
+let origem = noticia ? { h: noticia, t: 'a notícia' } : null;
 history.scrollRestoration = 'manual';
 addEventListener('scroll', () => { if (atual === location.hash) rolagem[atual] = scrollY; }, { passive: true });
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#/"]'); if (a) clicou = !a.matches('.volta'); }, true);
