@@ -579,7 +579,7 @@
 "movie/6637": {"p":"/9B4vP6EbfDqh9semKDqeDgMO5GJ.jpg","b":"/7PH1dwlcL2zNLKMfZh01m2Q7gM6.jpg","ano":2007,"col":52984,"yt":"xETUj1j8TmQ","fala":"pt"},
 "movie/353486": {"p":"/62RFp8bvulylVm3YBagALNuXYNY.jpg","b":"/cpz070zEKbPGXzCWuQsNt42PqXY.jpg","ano":2017,"col":495527,"yt":"FT6yZKrgQ-0","fala":"dub"},
 "movie/254": {"p":"/rdat3dqmakvhE2oRnUml9g5gZJg.jpg","b":"/mRM2NB0i3wv4HqxXvwIjEVi4Qqq.jpg","ano":2005,"yt":"9extfjDZCts","fala":"orig"},
-"movie/293167": {"p":"/y7ZdnfEA8AEyCFdojYBxeevtZtc.jpg","b":"/nVodCGKYLpqNC8YwQAbivKlWCgZ.jpg","ano":2017,"yt":"KOTaGnFr0Bg","fala":"leg"},
+"movie/293167": {"p":"/y7ZdnfEA8AEyCFdojYBxeevtZtc.jpg","b":"/nVodCGKYLpqNC8YwQAbivKlWCgZ.jpg","ano":2017,"col":1767969,"yt":"KOTaGnFr0Bg","fala":"leg"},
 "movie/137221": {"p":"/rbJzNu0dlb1dsamzd2EtheNXXdM.jpg","b":"/exBquFka8KixakvkMaZQgSPAuHa.jpg","ano":2012,"yt":"CfJAnKUD3K0","fala":"pt"},
 "movie/1320400": {"p":"/azeGbAUMGQesSCRMYkUZ6C9y70E.jpg","b":"/kfzZ7oaZrM6O6gc6NVY33Gm4NFW.jpg","ano":2025,"yt":"Ii29Gvno1Mo","fala":"orig"},
 "movie/40096": {"p":"/y3IhuITELtprMhUd7bccu629rba.jpg","b":"/alQqTpmEkxSLgajfEYTsTH6nAKB.jpg","ano":2000,"col":1219938,"yt":"Yq30FGmZExI","fala":"pt"},
@@ -774,5 +774,6 @@
 "movie/13008": {"p":"/vJx8tA2JtEQeEg6wR3uwEgf18hv.jpg","b":"/7Ww2p8mXVVOyj3RLKRg6GzeYIAv.jpg","ano":2007,"yt":"Yn-RqhFl3Xs","fala":"orig"},
 "movie/134": {"p":"/aZ9YMtRcTZg0CBsqD2Abr9Up0He.jpg","b":"/rbsm633lnt3hKHEpk7FOt3dy82a.jpg","ano":2000,"yt":"TyWMRGoggZA","fala":"pt"},
 "movie/1236153": {"p":"/vI7bNC07BaSEvZ9ATzV57wpAYwQ.jpg","b":"/gIClklFGYBe0uiOoiP2vtocJbss.jpg","ano":2026,"yt":"ZbJgK7wQ7sM","fala":"dub"},
-"movie/1492198": {"p":"/4QmPINfCQiUKnpi2ZJrpQGmMVY4.jpg","b":"/ovHvZm64SPWJyE3xbEFfDsFmaR8.jpg","ano":2026,"yt":"ardrEdpXdKE","fala":"dub"}
+"movie/1492198": {"p":"/4QmPINfCQiUKnpi2ZJrpQGmMVY4.jpg","b":"/ovHvZm64SPWJyE3xbEFfDsFmaR8.jpg","ano":2026,"yt":"ardrEdpXdKE","fala":"dub"},
+"movie/10590": {"p":"/eyR74V84d3u5QNYGRKXfaJmHo5M.jpg","b":"/sGDXh6QU6CRqHVXfoYOBwqEnBVO.jpg","ano":2002,"yt":"HnLHmGzByPA","fala":"orig"}
 }
