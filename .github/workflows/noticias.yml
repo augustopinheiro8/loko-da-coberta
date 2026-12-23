@@ -1,0 +1,43 @@
+name: Notícias
+
+# Em observação: escolhe as notícias e desenha os cards, mas NÃO publica. O resultado fica na página da rodada.
+on:
+  schedule:
+    - cron: '40 11 * * *' # 08:40 em Brasília
+    - cron: '40 21 * * *' # 18:40 em Brasília
+  workflow_dispatch:
+    inputs:
+      premio:
+        description: Só o carrossel de indicados desta premiação
+        type: choice
+        options: ['', critics-2027, globo-2027, oscar-2027]
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  observar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PREMIO: ${{ inputs.premio }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test scripts/noticias/*.test.js
+      - name: Escolher as notícias e gerar os cards
+        shell: bash # com pipefail
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: node scripts/noticias/gerar.js ${PREMIO:+--premio "$PREMIO"} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar os cards
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: noticias
+          path: social/saida/noticias/
+          retention-days: 14
+          if-no-files-found: ignore

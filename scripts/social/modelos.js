@@ -32,8 +32,8 @@ function capaLista({ titulo, minimo, plat, logo, imagem, tipoLabel }) {
 <p class="arraste">Arraste para ver</p></div></section>`;
 }
 
-function itemObra({ obra, numero, imagem, logo, tipo }) {
-  return `<section class="ab feed item">${foto(imagem)}<div class="txt">${numero ? `<p class="num">${numero}</p>` : ''}<h2>${esc(obra.title)}</h2>
+function itemObra({ obra, numero, rotulo, imagem, logo, tipo }) {
+  return `<section class="ab feed item">${foto(imagem)}<div class="txt">${numero ? `<p class="num">${numero}</p>` : ''}${rotulo ? `<p class="tipo">${esc(rotulo)}</p>` : ''}<h2>${esc(obra.title)}</h2>
 <p class="meta">${meta(obra, tipo)}</p><p class="sin">${esc(obra.synopsis)}</p>${selos(obra, logo)}</div></section>`;
 }
 
@@ -42,6 +42,12 @@ function itemVisto({ x, numero, imagem }) {
   return `<section class="ab feed item">${foto(imagem)}<div class="txt"><p class="num">${numero}</p><h2>${esc(x.t)}</h2>
 <p class="meta">${x.temp ? `${x.temp}ª temporada` : x.ano}</p><p class="sin">${esc(x.sin)}</p>
 <div class="rodape"><div class="visto"><b>${milhoes} milhões</b><span>de visualizações nos primeiros 91 dias</span></div></div></div></section>`;
+}
+
+// Notícia: um card só, com o fato no título e a data ou o complemento embaixo
+function noticia({ titulo, detalhe, rotulo, imagem, plat, logo }) {
+  return `<section class="ab feed noticia">${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h1>${esc(titulo).replace(/“(\S{1,3}) /g, '“$1\u00a0')}</h1>
+${detalhe ? `<p class="frase">${esc(detalhe)}</p>` : ''}${plat ? onde(plat, logo) : ''}</div></section>`;
 }
 
 function storyObra({ obra, imagem, logo, tipo, rotulo }) {
@@ -113,5 +119,5 @@ function pagina(secao, largura, altura) {
 body { width:${largura}px; height:${altura}px; }</style></head><body>${secao}</body></html>`;
 }
 
-const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao, itemVisto };
+const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao, itemVisto, noticia };
 module.exports = { nota, oscarTexto, artigo, pagina, SLIDES, ...SLIDES };

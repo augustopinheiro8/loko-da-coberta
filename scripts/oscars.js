@@ -60,4 +60,4 @@ async function completar(filmes, fontes) {
   return avisos;
 }
 
-module.exports = { completar, lerLista, contar, baixarLista, naWikidata };
+module.exports = { completar, lerLista, contar, baixarLista, naWikidata, pegar };
