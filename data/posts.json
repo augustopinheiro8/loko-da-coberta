@@ -6,10 +6,10 @@
 {"dia":"2026-12-22","id":"2026-12-22-feed-1","lugar":"feed","formato":"lista","obras":["movie/122","movie/120","movie/121","movie/12445","movie/673"],"combo":"movie|fantasia|HBO Max","quando":"2026-12-22T18:04:27.212Z","buffer":"6b2abb386fe4b730c8e939d4","estado":"publicada","link":"https://www.instagram.com/p/DhQrVclFExs/"},
 {"dia":"2026-12-23","id":"homenagem-clint-eastwood","lugar":"feed","formato":"noticia-homenagem","obras":["movie/70","movie/504172","movie/322","movie/292011","movie/363676"],"combo":"noticia|homenagem|clint-eastwood","quando":"2026-12-23T03:11:13.773Z","buffer":"6b2b3b5d0e2d6912ecca4b0b","estado":"publicada","link":"https://www.instagram.com/p/DhRog5gkVvQ/"},
 {"dia":"2026-12-23","id":"2026-12-23-feed-1","lugar":"feed","formato":"gostou","obras":["tv/4607","tv/124364","tv/95396","tv/196322","tv/108545","tv/1920"],"combo":"gostou|tv/70523","quando":"2026-12-23T21:00:00.000Z","buffer":"6b2bd600cec113a4e0714485","estado":"agendada"},
-{"dia":"2026-12-23","id":"2026-12-23-story-2","lugar":"story","formato":"dica","obras":["movie/62"],"quando":"2026-12-23T14:00:00.000Z","estado":"atrasada","motivo":"o horário já tinha passado"},
 {"dia":"2026-12-23","id":"2026-12-23-story-3","lugar":"story","formato":"dica","obras":["tv/21510"],"quando":"2026-12-23T15:30:00.000Z","buffer":"6b2bd601cec113a4e0714487","estado":"agendada"},
 {"dia":"2026-12-23","id":"2026-12-23-story-4","lugar":"story","formato":"embate","obras":["tv/117465","tv/207468"],"quando":"2026-12-23T17:00:00.000Z","buffer":"6b2bd60299c01d442d59fa51","estado":"agendada"},
 {"dia":"2026-12-23","id":"trailer-movie-1177369","lugar":"feed","formato":"noticia-trailer","obras":["movie/1177369"],"combo":"noticia|saiu-o-trailer-de-a-lenda-de-zelda","quando":"2026-12-23T14:43:46.393Z","buffer":"6b2bdbcd371954722002a9ab","estado":"agendada"},
-{"dia":"2026-12-23","id":"trailer-tv-250307","lugar":"feed","formato":"noticia-trailer","obras":["tv/250307"],"combo":"noticia|saiu-o-trailer-da-3-temporada-de-the-pitt","quando":"2026-12-24T12:00:00.000Z","buffer":"6b2bdbcf99c01d442d5cccef","estado":"agendada"}
+{"dia":"2026-12-23","id":"trailer-tv-250307","lugar":"feed","formato":"noticia-trailer","obras":["tv/250307"],"combo":"noticia|saiu-o-trailer-da-3-temporada-de-the-pitt","quando":"2026-12-24T12:00:00.000Z","buffer":"6b2bdbcf99c01d442d5cccef","estado":"agendada"},
+{"dia":"2026-12-23","id":"2026-12-23-story-2","lugar":"story","formato":"dica","obras":["movie/62"],"quando":"2026-12-23T14:00:00.000Z","estado":"atrasada","motivo":"o horário já tinha passado"}
 ]
 }
