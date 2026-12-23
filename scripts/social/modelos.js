@@ -60,9 +60,13 @@ function itemConhecido({ nome, texto, foto, posteres }) {
   return `<section class="ab feed item conhecido"><div class="foto"><img src="${esc(foto)}" alt=""><div>${posteres.map(p => `<img src="${esc(p)}" alt="">`).join('')}</div></div><div class="txt"><p class="tipo">De onde você conhece</p><h2>${esc(nome)}</h2><p class="sin">${esc(texto)}</p></div></section>`;
 }
 
-function storyObra({ obra, imagem, logo, tipo, rotulo }) {
-  return `<section class="ab story">${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h2>${esc(obra.title)}</h2>
-<p class="meta">${meta(obra, tipo)}</p>${selos(obra, logo)}<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
+// A barra de resposta do Instagram cobre a base do story: ali só vai imagem, nunca texto
+const abreStory = base => `<section class="ab story${base ? ' cheio' : ''}">`;
+const pe = base => base ? `<img class="pe" src="${esc(base)}" alt="">` : '';
+
+function storyObra({ obra, imagem, logo, tipo, rotulo, base, semSinopse }) {
+  return `${abreStory(base)}${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h2>${esc(obra.title)}</h2>
+<p class="meta">${meta(obra, tipo)}</p>${base && !semSinopse ? `<p class="sin">${esc(obra.synopsis)}</p>` : ''}${selos(obra, logo)}<p class="site">Mais dicas em lokodacoberta.com.br</p></div>${pe(base)}</section>`;
 }
 
 function capaEstreias({ de, ate, imagem }) {
@@ -75,22 +79,22 @@ function itemEstreia({ e, imagem }) {
 <p class="meta">${esc(e.onde)}${extra ? `, ${extra}` : ''}</p><p class="sin">${esc(e.sin)}</p></div></section>`;
 }
 
-function storyEstreias({ itens, imagem }) {
+function storyEstreias({ itens, imagem, base }) {
   const li = itens.slice(0, 3).map(e => `<li>${esc(e.t)}<small>${dataCurta(e.data)}, ${esc(e.onde)}</small></li>`).join('');
-  return `<section class="ab story">${foto(imagem)}<div class="txt"><p class="tipo">Estreias da semana</p><ul class="lista-estreias">${li}</ul>
-<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
+  return `${abreStory(base)}${foto(imagem)}<div class="txt"><p class="tipo">Estreias da semana</p><ul class="lista-estreias">${li}</ul>
+<p class="site">Mais dicas em lokodacoberta.com.br</p></div>${pe(base)}</section>`;
 }
 
-function storyTroca({ obra, de, para, logoPara, imagem }) {
-  return `<section class="ab story">${foto(imagem)}<div class="txt"><p class="tipo">Mudou de casa</p><h2>${esc(obra.title)}</h2>
+function storyTroca({ obra, de, para, logoPara, imagem, base }) {
+  return `${abreStory(base)}${foto(imagem)}<div class="txt"><p class="tipo">Mudou de casa</p><h2>${esc(obra.title)}</h2>
 <p class="frase">Saiu ${artigo(de, 'de')} ${esc(de)}. Agora está ${artigo(para)} ${esc(para)}.</p>${onde(para, logoPara)}
-<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
+<p class="site">Mais dicas em lokodacoberta.com.br</p></div>${pe(base)}</section>`;
 }
 
 function storyEmbate({ lados }) {
-  const [a, b] = lados.map(({ obra, tipo, imagem, logo }) => `${foto(imagem)}<div class="txt"><h2>${esc(obra.title)}</h2>
+  const [a, b] = lados.map(({ obra, tipo, logo }) => `<div class="txt"><h2>${esc(obra.title)}</h2>
 <p class="meta">${tipo === 'tv' ? 'Série' : 'Filme'}, ${meta(obra, tipo)}</p>${selos(obra, logo)}</div>`);
-  return `<section class="ab story embate">${a}<p class="pergunta">Qual você assiste primeiro?</p>${b}</section>`;
+  return `<section class="ab story embate">${foto(lados[0].imagem)}${a}<p class="pergunta">Qual você assiste primeiro?</p>${b}${pe(lados[1].imagem)}</section>`;
 }
 
 function fechamento() {

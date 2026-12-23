@@ -247,7 +247,7 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
     story('troca', { modelo: 'storyTroca', args: { obra: c.obra, de: t.de, para: t.para, logoPara: logo(t.para), imagem: cena(c.b) } }, [c.chave], `${c.obra.title} mudou de casa`);
   }
   if (temEstreias) {
-    story('estreias', { modelo: 'storyEstreias', args: { itens: estreias.slice(0, 3), imagem: cena(estreias[0].b) } }, estreias.slice(0, 3).map(e => `${e.tipo}/${e.id}`), 'Estreias da semana');
+    story('estreias', { modelo: 'storyEstreias', args: { itens: estreias.slice(0, 3), imagem: cena(estreias[0].b), base: estreias[1]?.b ? cena(estreias[1].b) : null } }, estreias.slice(0, 3).map(e => `${e.tipo}/${e.id}`), 'Estreias da semana');
   }
   return pecas.map((p, i) => ({ id: `${hoje}-${p.lugar}-${i + 1}`, ...p }));
 }

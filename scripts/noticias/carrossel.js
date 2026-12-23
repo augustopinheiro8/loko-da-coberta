@@ -6,10 +6,31 @@ const FOTO = 'https://image.tmdb.org/t/p/';
 const FAMA_MIN = 1500; // votos no TMDB para chamar um trabalho de conhecido
 const SIN_MAX = 380;
 
-// Tira a mesma arte com outro corte: cores 70% iguais (medido em 7 obras: as repetidas dão 76% ou mais)
-function diferentes(urls, cores) {
+const L = 48, A = 27;
+// Quanto o desenho de `a`, encolhido, aparece dentro de `b` (0 a 1). Ignora brilho: pega a mesma foto clareada ou cortada
+function encaixe(a, b) {
+  let melhor = 0;
+  for (const escala of [1, 0.9, 0.8, 0.7, 0.6, 0.5]) {
+    const w = Math.round(L * escala), h = Math.round(A * escala), p = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) p.push(a[(y / escala | 0) * L + (x / escala | 0)]);
+    const mp = p.reduce((s, v) => s + v, 0) / p.length, vp = p.reduce((s, v) => s + (v - mp) ** 2, 0);
+    for (let oy = 0; oy <= A - h; oy++) for (let ox = 0; ox <= L - w; ox++) {
+      let s = 0, s2 = 0, c = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = b[(oy + y) * L + ox + x]; s += v; s2 += v * v; c += v * (p[y * w + x] - mp); }
+      const vb = s2 - s * s / p.length;
+      if (vp > 0 && vb > 0) melhor = Math.max(melhor, c / Math.sqrt(vp * vb));
+    }
+  }
+  return melhor;
+}
+
+const CORES_IGUAIS = 0.7, DESENHO_IGUAL = 0.8;
+const repetida = (a, b) => a.h.reduce((s, x, k) => s + Math.min(x, b.h[k]), 0) >= CORES_IGUAIS || Math.max(encaixe(a.g, b.g), encaixe(b.g, a.g)) >= DESENHO_IGUAL;
+
+// Tira a mesma arte com outro corte, cor ou brilho
+function diferentes(urls, fotos) {
   const ok = [];
-  urls.forEach((u, i) => { if (cores[i] && ok.every(j => cores[i].reduce((s, x, k) => s + Math.min(x, cores[j][k]), 0) < 0.7)) ok.push(i); });
+  urls.forEach((u, i) => { if (fotos[i] && ok.every(j => !repetida(fotos[i], fotos[j]))) ok.push(i); });
   return ok.map(i => urls[i]);
 }
 
@@ -70,4 +91,4 @@ async function miolo(n, sin, foto, tmdb) {
   return [...slides, { modelo: 'fechoPersonagens', args: { final: 'Já viu o trailer?', pedido: 'Matéria no link da bio' } }];
 }
 
-module.exports = { diferentes, cenas, sinopse, famosos, conhecido, miolo };
+module.exports = { diferentes, encaixe, cenas, sinopse, famosos, conhecido, miolo };

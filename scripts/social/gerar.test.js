@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { gerarDia, variarCapa, pautaConferida, streamingConfirmado } = require('./gerar');
+const { gerarDia, comBase, renderizarStory, variarCapa, pautaConferida, streamingConfirmado } = require('./gerar');
 const { abrirChrome, chromeDisponivel } = require('./render');
 
 // Cenas reais do TMDB (da base) e uma que não existe
@@ -88,4 +88,23 @@ test('muitas obras sem confirmação, uma por volta, não derrubam o dia', async
   };
   const pauta = await pautaConferida(base(100), '2026-12-21', vazio, {}, confirma, new Set());
   assert.ok(pauta.length && vetos > 12);
+});
+
+const story = { id: 's', lugar: 'story', obras: ['movie/1'], slides: [{ modelo: 'storyObra', args: { imagem: 'a', obra: f(1), tipo: 'movie', rotulo: 'r' } }] };
+test('story ganha uma segunda cena embaixo; sem ela, fica como estava', async () => {
+  assert.strictEqual((await comBase(story, null, async () => 'b')).slides[0].args.base, 'b');
+  assert.strictEqual(await comBase(story, null, async () => null), story);
+  assert.strictEqual(await comBase(story, null, async () => { throw new Error('HTTP 500'); }), story);
+});
+test('texto que não cabe: primeiro sai a sinopse, depois a cena de baixo', async () => {
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'loko-story-'));
+  const nav = { capturar: async html => html.includes('class="pe"') ? { ok: false, problemas: ['texto vazou'] } : { ok: true, jpeg: Buffer.from('x') } };
+  try {
+    const p = await comBase(story, null, async () => 'b'), vistos = [];
+    const r = await renderizarStory(p, nav, pasta);
+    assert.deepStrictEqual([r.ok, r.arquivos], [true, ['s-1.jpg']]);
+    const longa = { capturar: async html => { vistos.push(html.includes('class="pe"')); return html.includes('class="sin"') ? { ok: false, problemas: ['texto vazou'] } : { ok: true, jpeg: Buffer.from('x') }; } };
+    assert.ok((await renderizarStory(p, longa, pasta)).ok);
+    assert.deepStrictEqual(vistos, [true, true]); // a cena ficou
+  } finally { fs.rmSync(pasta, { recursive: true, force: true }); }
 });

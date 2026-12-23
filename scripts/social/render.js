@@ -106,18 +106,22 @@ async function abrirChrome() {
     }
   }
 
-  // Cores de cada foto (histograma), para achar a mesma arte com outro corte; null se a foto não abre
+  // Resumo de cada foto para achar repetidas: h = cores (histograma), g = desenho em cinza, 48x27; null se a foto não abre
   async function cores(urls) {
     const { targetId } = await enviar('Target.createTarget', { url: 'about:blank' });
     try {
       const { sessionId } = await enviar('Target.attachToTarget', { targetId, flatten: true });
       const r = await enviar('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `Promise.all(${JSON.stringify(urls)}.map(async u => {
         try {
-          const b = await createImageBitmap(await (await fetch(u, { signal: AbortSignal.timeout(15000) })).blob()), c = new OffscreenCanvas(96, 54).getContext('2d'), h = Array(512).fill(0);
+          const b = await createImageBitmap(await (await fetch(u, { signal: AbortSignal.timeout(15000) })).blob()), c = new OffscreenCanvas(96, 54).getContext('2d'), h = Array(512).fill(0), g = Array(1296).fill(0);
           c.drawImage(b, 0, 0, 96, 54);
           const d = c.getImageData(0, 0, 96, 54).data;
-          for (let i = 0; i < d.length; i += 4) h[(d[i] >> 5) * 64 + (d[i + 1] >> 5) * 8 + (d[i + 2] >> 5)] += 1 / 5184;
-          return h;
+          for (let i = 0; i < d.length; i += 4) {
+            h[(d[i] >> 5) * 64 + (d[i + 1] >> 5) * 8 + (d[i + 2] >> 5)] += 1 / 5184;
+            const n = i / 4;
+            g[(n / 192 | 0) * 48 + (n % 96 >> 1)] += (d[i] + d[i + 1] + d[i + 2]) / 12;
+          }
+          return { h, g: g.map(Math.round) };
         } catch { return null; }
       }))` }, sessionId);
       if (r.exceptionDetails) throw new Error('não deu para comparar as fotos');

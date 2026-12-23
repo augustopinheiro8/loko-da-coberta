@@ -6,7 +6,10 @@ const n = { chave: 'tv/1', nome: 'The Pitt', temp: 3, dia: '2026-12-23' };
 const papel = x => ({ media_type: 'movie', order: 0, vote_count: 5000, poster_path: '/p.jpg', release_date: '2000-01-01', character: 'X', ...x });
 
 test('a mesma arte com outro corte não entra duas vezes', () => {
-  assert.deepEqual(diferentes(['a', 'corte de a', 'quebrada', 'b'], [[1, 0], [0.8, 0.2], null, [0, 1]]), ['a', 'b']);
+  const desenho = f => Array.from({ length: 48 * 27 }, (_, i) => f(i % 48, i / 48 | 0));
+  const a = desenho((x, y) => 60 + 50 * Math.sin(x / 5) * Math.cos(y / 4)), b = desenho((x, y) => (x * 37 + y * 91) % 100);
+  const clara = a.map(v => v * 0.5 + 90), fotos = [{ h: [1, 0], g: a }, { h: [0.8, 0.2], g: b }, null, { h: [0, 1], g: clara }, { h: [0, 1], g: b }];
+  assert.deepEqual(diferentes(['a', 'mesmas cores', 'quebrada', 'a clareada', 'b'], fotos), ['a', 'b']);
 });
 
 test('sinopse: a da temporada primeiro; sem ela, a da obra com episódios e data', () => {

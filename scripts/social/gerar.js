@@ -8,6 +8,7 @@ const { abrirChrome } = require('./render');
 const { tmdb } = require('../fontes');
 const { ler, lerSeHouver } = require('../dados');
 const { plataforma } = require('../regras');
+const { diferentes } = require('../noticias/carrossel');
 
 const TAMANHO = { feed: [1080, 1350], story: [1080, 1920] };
 
@@ -33,6 +34,37 @@ async function variarCapa(peca, buscar) {
     console.warn(`AVISO: capa de ${peca.id} repete a foto do item 1 (${e.message})`);
     return peca;
   }
+}
+
+// Segunda cena da obra para a base do story, que não seja a mesma arte com outro corte
+async function cenaDeBaixo(chave, atual, nav) {
+  const { backdrops } = await tmdb(`/${chave}/images`, { include_image_language: 'null' });
+  const outras = backdrops.filter(b => !b.iso_639_1 && b.width >= 1280 && !atual.endsWith(b.file_path)).slice(0, 7).map(b => `https://image.tmdb.org/t/p/w1280${b.file_path}`);
+  const urls = [atual, ...outras];
+  return diferentes(urls, await nav.cores(urls.map(u => u.replace('/w1280/', '/w300/')))).find(u => u !== atual) || null;
+}
+
+// Sem segunda cena, o story sai no formato antigo
+async function comBase(peca, nav, buscar) {
+  const [s] = peca.slides;
+  if (!['storyObra', 'storyTroca'].includes(s.modelo)) return peca;
+  try {
+    const base = await buscar(peca.obras[0], s.args.imagem, nav);
+    return base ? { ...peca, slides: [{ ...s, args: { ...s.args, base } }] } : peca;
+  } catch (e) {
+    console.warn(`AVISO: ${peca.id} sem a cena de baixo (${e.message})`);
+    return peca;
+  }
+}
+
+// Texto que não coube com a cena de baixo: tira a sinopse e, por último, volta ao formato antigo
+async function renderizarStory(peca, nav, pasta) {
+  const [s] = peca.slides;
+  let r = await renderizar(peca, nav, pasta);
+  for (const muda of s.args.base ? [{ semSinopse: true }, { base: null }] : []) {
+    if (!r.ok) r = await renderizar({ ...peca, slides: [{ ...s, args: { ...s.args, ...muda } }] }, nav, pasta);
+  }
+  return r;
 }
 
 // Só vale "está no X" se o TMDB mostra o X hoje no Brasil. Sem registro, sem resposta ou serviço desconhecido: não.
@@ -79,12 +111,12 @@ async function renderizar(peca, nav, pasta) {
   return { id: peca.id, formato: peca.formato, lugar: peca.lugar, ok: !problemas.length, arquivos, problemas, legenda: peca.legenda, obras: peca.obras, combo: peca.combo };
 }
 
-async function gerarDia({ dados, dia, historico, nav, pasta, buscarCena = outraCena, confirma = streamingConfirmado }) {
+async function gerarDia({ dados, dia, historico, nav, pasta, buscarCena = outraCena, buscarBase = cenaDeBaixo, confirma = streamingConfirmado }) {
   const vetadas = new Set();
   const pauta = await pautaConferida(dados, dia, historico, {}, confirma, vetadas); // valida o dia antes de criar a pasta
   fs.mkdirSync(pasta, { recursive: true });
   const pecas = [];
-  for (const p of pauta) pecas.push(await renderizar(await variarCapa(p, buscarCena), nav, pasta));
+  for (const p of pauta) pecas.push(p.lugar === 'story' ? await renderizarStory(await comBase(p, nav, buscarBase), nav, pasta) : await renderizar(await variarCapa(p, buscarCena), nav, pasta));
 
   // Cascata do spec: formato do dia -> Lista (sem as obras que falharam) -> nada
   let feedFalhou = false;
@@ -128,4 +160,4 @@ if (require.main === module) {
   main().catch(e => { console.error(`::error::${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { gerarDia, variarCapa, outraCena, pautaConferida, streamingConfirmado };
+module.exports = { gerarDia, comBase, renderizarStory, cenaDeBaixo, variarCapa, outraCena, pautaConferida, streamingConfirmado };
