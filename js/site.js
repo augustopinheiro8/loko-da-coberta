@@ -1,7 +1,6 @@
 // Site do Loko da Coberta. Módulo único, sem dependências.
+import { img, esc, menu, FALA, player, creditos, cartaoNoticia } from './comum.js';
 const $ = s => document.querySelector(s);
-const img = (p, w) => `https://image.tmdb.org/t/p/w${w}${p}`;
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // Dados do repositório. series, filmes e categorias são obrigatórios; sem o resto o site abre, só que mais simples.
 async function carregar() {
@@ -11,7 +10,7 @@ async function carregar() {
     return r.json();
   };
   const opcional = nome => ler(nome).catch(e => { console.warn(e.message); return {}; });
-  const [series, filmes, cat, midia, vitrine, robo] = await Promise.all([ler('series'), ler('filmes'), ler('categorias'), opcional('midia'), opcional('vitrine'), opcional('robo')]);
+  const [series, filmes, cat, midia, vitrine, robo, noticias] = await Promise.all([ler('series'), ler('filmes'), ler('categorias'), opcional('midia'), opcional('vitrine'), opcional('robo'), opcional('noticias')]);
   const obra = tipo => o => {
     const m = midia[`${tipo}/${o.tmdb_id}`] || {};
     return { id: o.tmdb_id, tipo, t: o.title, nota: o.rating, cat: o.cat, catL: o.catLabel, sin: o.synopsis, st: o.streaming, ano: o.year ?? m.ano, dur: o.duration, temp: o.seasons, ep: o.episodes, sit: o.situacao, osc: o.oscars, p: m.p, b: m.b, yt: m.yt, fala: m.fala };
@@ -19,7 +18,7 @@ async function carregar() {
   // Estreia vencida não aparece: se o robô parar, a seção some em vez de mentir.
   const e = vitrine.estreias, ok = e && Date.now() < Date.parse(e.ate + 'T00:00-03:00') + 3 * 864e5;
   const est = tipo => ok ? e[tipo].map(x => ({ ...x, tipo, estreia: 1 })) : [];
-  return { obras: [...series.map(obra('tv')), ...filmes.map(obra('movie'))], cat, logos: vitrine.logos || {}, dicas: vitrine.dicas, estreias: [...est('movie'), ...est('tv')], atualizado: robo.atualizado_em };
+  return { obras: [...series.map(obra('tv')), ...filmes.map(obra('movie'))], cat, logos: vitrine.logos || {}, dicas: vitrine.dicas, estreias: [...est('movie'), ...est('tv')], atualizado: robo.atualizado_em, noticias: Array.isArray(noticias) ? noticias : [] };
 }
 const D = await carregar().catch(e => {
   $('#main').innerHTML = '<div class="container vazio" role="alert"><p>Não foi possível carregar o catálogo agora.</p><button class="bt" onclick="location.reload()">Tentar de novo</button></div>';
@@ -40,10 +39,8 @@ const lancou = e => e.onde === 'Cinema' ? 'Nos cinemas' : e.onde === 'Digital' ?
 const capa = (o, w = 342, extra = 'loading="lazy"') => !o.p ? `<span class="sempo">${esc(o.t)}</span>` : `<img src="${img(o.p, w)}" alt="Pôster de ${esc(o.t)}" width="342" height="513" ${extra}>`;
 const servicos = Object.entries(D.obras.reduce((c, o) => (o.st && D.logos[o.st] && (c[o.st] = (c[o.st] || 0) + 1), c), {})).sort((a, b) => b[1] - a[1]);
 const logo = s => `<img src="${img(D.logos[s], 92)}" alt="" width="46" height="46">`;
-const creditos = `<p class="cred">Site sem fins lucrativos. Filmes e séries mudam de catálogo. Vale confirmar no aplicativo antes de assistir. Onde assistir: dados da <a href="https://www.justwatch.com/br" target="_blank" rel="noopener">JustWatch</a>, via <a href="https://www.themoviedb.org" target="_blank" rel="noopener"><img src="img/tmdb.svg" alt="TMDB" width="33" height="14"></a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Notas: Information courtesy of <a href="https://www.imdb.com" target="_blank" rel="noopener">IMDb</a>. Used with permission.${D.atualizado ? ` Atualizado em ${D.atualizado.split('-').reverse().join('/')}.` : ''}</p>`;
 // Trailer: nada do YouTube carrega antes do clique.
 // Nas vitrines só entra trailer em português; 'todos' libera o original (página do título).
-const FALA = { dub: 'dublado', leg: 'legendado', pt: '', orig: 'original, sem legenda' };
 const trailer = (o, todos) => { const t = [o.yt, o.fala]; return o.yt && (todos || o.fala !== 'orig') ? `<button class="tr" data-yt="${t[0]}" data-fala="${FALA[t[1]]}" data-t="${esc(o.t)}" aria-label="Ver o trailer de ${esc(o.t)}"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg>Trailer${todos && FALA[t[1]] ? ' ' + FALA[t[1]] : ''}</button>` : ''; };
 document.body.insertAdjacentHTML('beforeend', '<dialog id="tv" aria-labelledby="tvt"><div class="tvc"><p id="tvt"></p><button id="tvx">Fechar</button></div><div id="tvv"></div></dialog>');
 $('#tvx').onclick = () => $('#tv').close();
@@ -52,7 +49,7 @@ $('#tv').onclick = e => { if (e.target === $('#tv')) $('#tv').close(); };
 document.addEventListener('click', e => {
   const b = e.target.closest('.tr'); if (!b) return;
   $('#tvt').textContent = b.dataset.t + (b.dataset.fala ? `, trailer ${b.dataset.fala}` : '');
-  $('#tvv').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&hl=pt-BR&cc_lang_pref=pt&cc_load_policy=1" title="Trailer de ${esc(b.dataset.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $('#tvv').innerHTML = player(b.dataset.yt, b.dataset.t);
   $('#tv').showModal();
 });
 
@@ -142,14 +139,16 @@ function capasDoDia(dia, ja) {
 }
 function inicio() {
   topo.className = 'topo'; aba('');
+  // Notícia velha sai do início: se o robô parar, a seção some.
+  const novas = D.noticias.filter(n => Date.now() - Date.parse(n.dia) < 10 * 864e5).slice(0, 4);
   const ja = new Set([...dicas.movie, ...dicas.tv]), capas = capasDoDia(Date.parse(new Date().toLocaleDateString('sv', { timeZone: 'America/Sao_Paulo' })) / 864e5, ja);
-  abre.innerHTML = `<h1 tabindex="-1">Meia hora procurando é meia hora sem filme</h1>${capas.length < 2 ? '' : `
+  abre.innerHTML = `<h1 tabindex="-1">Meia hora procurando é meia hora sem filme</h1>${novas.length ? `<a class="ultima" href="/noticias/"><b>Últimas notícias</b><span>${esc(novas[0].titulo)}</span></a>` : ''}${capas.length < 2 ? '' : `
 <div class="guia"><div class="abas" id="abas" role="group" aria-label="Escolha uma capa">${capas.map(([n], i) => `<button aria-current="${!i}">${n}</button>`).join('')}</div><div class="vira"><button id="ant" aria-label="Capa anterior">${seta('M8 1 3 6l5 5')}</button><button id="prox" aria-label="Próxima capa">${seta('m4 1 5 5-5 5')}</button></div></div>
 <div class="capas" id="capas" tabindex="0" role="group" aria-label="Capas por assunto">${capas.map(([n, [l, ...r], total], i) => `<div class="pacote" role="group" aria-label="${n}"><article class="lead"><img src="${img(l.b, 1280)}" alt="Cena de ${esc(l.t)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="1280" height="720"><div><h3><a href="${url(l)}">${esc(l.t)}</a></h3><p>${esc(l.sin)}</p><p class="fatos">${fatos(l)}</p>${trailer(l)}</div></article><div class="lado">${r.map(o => `<a href="${url(o)}">${capa(o, 185, i ? undefined : '')}<span><h3>${esc(o.t)}</h3>${fatos(o)}</span></a>`).join('')}<a class="bt" href="${rota('assunto', apelido(n))}" aria-label="Ver todos os ${total} títulos de ${n}">Ver todos os ${total}</a></div></div>`).join('')}</div>`}`;
   if (capas.length > 1) girar();
   const est = (tipo, f) => estreias.filter(e => e.tipo === tipo).slice(0, 8).map(e => `<a href="${url(e)}">${capa(e)}<b>${esc(e.t)}</b><small>${esc(f(e))}</small></a>`).join('');
   const temDicas = dicas.movie.length + dicas.tv.length > 0;
-  main.innerHTML = `<div class="preto">${temDicas ? `<section class="container">${cab('Dicas da semana')}<div class="oito">${[...dicas.movie, ...dicas.tv].map(o => `<article><span class="cena"><a href="${url(o)}" tabindex="-1" aria-hidden="true"><img src="${img(o.b, 780)}" alt="" loading="lazy" width="780" height="439"></a><span class="tag">${nota(o.nota)}</span>${trailer(o)}</span><h3><a href="${url(o)}">${esc(o.t)}</a></h3><span class="meta"><span>${TIPO[o.tipo]}, ${tempo(o)}</span><strong>${esc(onde(o))}</strong></span><p>${esc(o.sin)}</p></article>`).join('')}</div></section>` : ''}
+  main.innerHTML = `<div class="preto">${novas.length ? `<section class="container">${cab('Últimas notícias')}<div class="oito">${novas.map(cartaoNoticia).join('')}</div><p class="todas"><a href="/noticias/">Ver todas as notícias</a></p></section>` : ''}${temDicas ? `<section class="container">${cab('Dicas da semana')}<div class="oito">${[...dicas.movie, ...dicas.tv].map(o => `<article><span class="cena"><a href="${url(o)}" tabindex="-1" aria-hidden="true"><img src="${img(o.b, 780)}" alt="" loading="lazy" width="780" height="439"></a><span class="tag">${nota(o.nota)}</span>${trailer(o)}</span><h3><a href="${url(o)}">${esc(o.t)}</a></h3><span class="meta"><span>${TIPO[o.tipo]}, ${tempo(o)}</span><strong>${esc(onde(o))}</strong></span><p>${esc(o.sin)}</p></article>`).join('')}</div></section>` : ''}
 ${estreias.length ? `<section class="container">${cab('Estreias da semana')}<div class="estr">${[['movie', 'Filmes', lancou], ['tv', 'Séries', e => e.onde]].filter(([t]) => estreias.some(e => e.tipo === t)).map(([t, n, f]) => `<div><h3>${n}</h3><div class="est">${est(t, f)}</div></div>`).join('')}</div></section>` : ''}</div>
 <section class="container">${cab('O que você assina?')}<div class="serv">${servicos.slice(0, 10).map(([s, n]) => `<a href="${rota('onde', s)}">${logo(s)}<span><b>${esc(s)}</b><small>${n} títulos</small></span></a>`).join('')}</div></section>
 <div class="preto"><section class="container">${cab('Comece por um gênero')}<div class="gen">${generos('movie', false).slice(0, 12).join('')}</div></section></div>`;
@@ -225,7 +224,6 @@ function assunto(a) {
 }
 function naoTem() { faixa('Essa página não existe'); vazio('O título pode ter mudado de endereço.', 'Voltar ao início', '#/'); }
 
-const MENU = [['Início', ''], ['Filmes', 'filmes'], ['Séries', 'series'], ['Onde assistir', 'onde'], ['Categorias', 'categorias'], ['Minha lista', 'lista']];
 const TELAS = {
   '': inicio, onde: ondeAssistir, categorias, lista, busca, sobre, assunto,
   filmes: () => { faixa('Filmes'); parede(D.obras.filter(o => o.tipo === 'movie'), { tipo: 'movie' }); },
@@ -247,7 +245,7 @@ function abrir() {
   if (atual !== null && !FICHA.test(atual)) origem = { h: atual || '#/', t: (atual.split('?')[0].replace(/^#\/?/, '') && document.title.replace(' | Loko da Coberta', '')) || 'o início' };
   if (origem?.h.startsWith('#/assunto')) origem.t = `“${origem.t.replace(/[“”]/g, '')}”`; // evita "Voltar para Para rir"
   atual = location.hash;
-  $('#menu').innerHTML = MENU.map(([t, k]) => `<a href="#/${k}"${k === r ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  $('#menu').innerHTML = menu(r);
   const m = $('#menu'), x = m.querySelector('[aria-current]'); if (x) m.scrollLeft = x.offsetLeft - m.offsetLeft - 16;
   if (r !== 'busca') campo.value = ''; else if (document.activeElement !== campo) campo.value = a;
   (Object.hasOwn(TELAS, r) ? TELAS[r] : naoTem)(a, b);
@@ -260,6 +258,6 @@ const procurar = () => {
 };
 $('#busca').onsubmit = e => { e.preventDefault(); procurar(); };
 campo.oninput = () => { if (campo.value.trim().length > 1 || location.hash.startsWith('#/busca')) procurar(); };
-$('#cred').innerHTML = creditos;
+$('#cred').innerHTML = creditos(D.atualizado);
 addEventListener('hashchange', abrir);
 abrir();

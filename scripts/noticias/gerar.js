@@ -1,5 +1,6 @@
 // Robô de notícias: lê as manchetes, confirma no TMDB e desenha os cards em social/saida/noticias/. NÃO publica.
-// Uso: node --env-file-if-exists=.env scripts/noticias/gerar.js [--horas 24] [--premio globo-2027]
+// Uso: node --env-file-if-exists=.env scripts/noticias/gerar.js [--horas 24] [--premio globo-2027] [--salvar]
+// --salvar guarda as matérias em data/noticias.json, de onde saem as páginas do site.
 const fs = require('fs');
 const path = require('path');
 const { artigos, indice } = require('./fontes');
@@ -7,7 +8,8 @@ const { criarBusca, agrupar } = require('./regras');
 const { confirmar } = require('./confirmar');
 const premios = require('./premios');
 const { tmdb, emParalelo } = require('../fontes');
-const { ler } = require('../dados');
+const { materia, juntarNoticias, slug, porExtenso } = require('./materia');
+const { ler, lerSeHouver, gravarNoticias } = require('../dados');
 const { SLIDES, pagina } = require('../social/modelos');
 const { abrirChrome } = require('../social/render');
 const { streamingConfirmado, outraCena } = require('../social/gerar');
@@ -15,13 +17,15 @@ const { streamingConfirmado, outraCena } = require('../social/gerar');
 const SITE = 'Mais dicas em lokodacoberta.com.br';
 const hojeBR = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 
-async function pecaNoticia(n, { base, logo }) {
+async function pecaNoticia(n, artigos, { base, logo }) {
   const imagem = await outraCena(n.chave, '');
   if (!imagem) return { ...n, motivo: 'sem foto oficial' };
+  const m = await materia(n, artigos, { tmdb, base });
+  if (m.motivo) return { ...n, motivo: m.motivo };
   const obra = base.find(b => b.chave === n.chave)?.obra;
   const plat = obra?.streaming && await streamingConfirmado(n.chave, obra.streaming) ? obra.streaming : null;
   return {
-    id: n.id.replace(/\W+/g, '-'), formato: `noticia-${n.tipo}`, obras: [n.chave], combo: `noticia|${n.id}`,
+    id: n.id.replace(/\W+/g, '-'), formato: `noticia-${n.tipo}`, obras: [n.chave], combo: `noticia|${n.id}`, materia: m,
     legenda: [n.titulo, n.detalhe, '', 'O que você achou? Comente.', '', SITE, 'Fontes: TMDB e GDELT (gdeltproject.org).'].filter(x => x !== null).join('\n'),
     slides: [{ modelo: 'noticia', args: { titulo: n.titulo, detalhe: n.detalhe, rotulo: n.anime ? 'Notícia de anime' : 'Notícia', imagem, plat, logo: plat && logo(plat) } }],
   };
@@ -38,6 +42,11 @@ async function pecaIndicados(p, { base, midia, logo }, vetadas) {
   const titulo = `${ok.length} indicados ${p.artigo} ${p.nome} para ver agora`;
   return {
     id: p.id, formato: 'premio-indicados', obras: ok.map(x => x.chave), combo: `premio|${p.id}|indicados`,
+    materia: {
+      slug: slug(titulo), dia: hojeBR(), grupo: 'premiacoes', tipo: 'indicados', titulo, detalhe: null, nome: p.nome, b: midia[ok[0].chave].b, p: null,
+      texto: [`A cerimônia do ${p.nome} está marcada para ${porExtenso(p.cerimonia)}. Separamos indicados que já dá para ver no Brasil e que valem o seu tempo.`],
+      lista: ok.map(x => [x.chave, x.indicacoes]), fontes: [['Wikipédia', `https://en.wikipedia.org/wiki/${encodeURIComponent(p.pagina.replaceAll(' ', '_'))}`]],
+    },
     legenda: [titulo, '', ...ok.map((x, i) => `${i + 1}. ${x.obra.title}`), '', 'Pra quem vai a sua torcida? Comente.', '', SITE, 'Fontes: Wikipédia, TMDB, IMDb e JustWatch.'].join('\n'),
     slides: [{ modelo: 'capaLista', args: { titulo, minimo: null, plat: null, imagem: await outraCena(ok[0].chave, cena(midia[ok[0].chave].b)) || cena(midia[ok[0].chave].b), tipoLabel: 'Premiações' } },
       ...ok.map(x => ({ modelo: 'itemObra', args: { obra: x.obra, tipo: x.chave.split('/')[0], imagem: cena(midia[x.chave].b), logo: logo(x.obra.streaming), rotulo: `${x.indicacoes} ${x.indicacoes > 1 ? 'indicações' : 'indicação'}` } })),
@@ -76,12 +85,13 @@ async function main() {
       const n = await confirmar(f, { tmdb, hoje: relatorio.dia, nomeCerto: titulos });
       const sites = { fontes: f.fontes, manchetes: f.artigos.slice(0, 4).map(a => ({ titulo: a.titulo, url: a.url })) };
       if (n.motivo) relatorio.fora.push({ id: f.id, motivo: n.motivo, ...sites });
-      else pecas.push({ ...await pecaNoticia(n, ctx), ...sites });
+      else pecas.push({ ...await pecaNoticia(n, f.artigos, ctx), ...sites });
     });
     pecas.sort((a, b) => b.fontes - a.fontes);
     console.log(`${lista.length} manchetes, ${fatos.length} fatos, ${pecas.length} confirmados`);
   }
 
+  const materias = [];
   const nav = await abrirChrome();
   try {
     for (let p of pecas) {
@@ -99,12 +109,14 @@ async function main() {
         fs.writeFileSync(path.join(pasta, arquivos.at(-1)), r.jpeg);
       }
       if (!p) continue;
-      const { slides, ...resto } = p;
+      const { slides, materia: m, ...resto } = p;
+      if (m && !problemas.length) materias.push(m);
       relatorio.pecas.push({ ...resto, ok: !problemas.length, arquivos, problemas });
       console.log(`${problemas.length ? 'PULADA' : 'OK    '} ${p.fontes || ''} ${p.legenda?.split('\n')[0] || ''} ${problemas.join('; ')}`);
     }
   } finally { await nav.fechar(); }
   fs.writeFileSync(path.join(pasta, 'relatorio.json'), JSON.stringify(relatorio, null, 1) + '\n');
+  if (process.argv.includes('--salvar')) gravarNoticias(juntarNoticias(lerSeHouver('noticias', []), materias.reverse()));
 }
 
 if (require.main === module) main().catch(e => { console.error(`::error::${e.message}`); process.exitCode = 1; });

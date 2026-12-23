@@ -64,7 +64,7 @@ const fato = (tipo, extra) => ({ id: `${tipo}|x`, tipo, fontes: 5, temporada: 3,
 const hoje = '2026-12-22';
 
 test('trailer só com vídeo oficial recente no TMDB', async () => {
-  const video = published_at => falso({ '/tv/2': PITT, '/tv/2/season/3/videos': { results: [{ official: true, type: 'Trailer', published_at }] } });
+  const video = published_at => falso({ '/tv/2': PITT, '/tv/2/season/3/videos': { results: [{ official: true, type: 'Trailer', site: 'YouTube', key: 'uGHNo4WRhe8', name: 'Trailer', iso_639_1: 'en', published_at }] } });
   const n = await confirmar(fato('trailer'), { tmdb: video('2026-12-21T15:00:00Z'), hoje });
   assert.strictEqual(n.titulo, 'Saiu o trailer da 3ª temporada de “The Pitt”');
   assert.strictEqual(n.detalhe, 'Estreia em 07/01');

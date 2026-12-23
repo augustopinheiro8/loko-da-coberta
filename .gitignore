@@ -9,3 +9,6 @@ __pycache__/
 
 # Cards gerados pelo robô social (nunca commitar)
 social/saida/
+
+# Páginas de notícia: geradas na publicação a partir de data/noticias.json
+/noticias/

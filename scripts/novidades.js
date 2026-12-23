@@ -169,4 +169,4 @@ async function main() {
 
 if (require.main === module) main().catch(e => { console.error(`Novidades não gravadas: ${e.message}`); process.exitCode = 1; });
 
-module.exports = { quinta, semana, sortear, ordenarTrailers, fala, escolherTrailer, dicas, rodada };
+module.exports = { tocaNoYoutube, quinta, semana, sortear, ordenarTrailers, fala, escolherTrailer, dicas, rodada };

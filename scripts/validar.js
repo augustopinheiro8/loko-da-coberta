@@ -106,6 +106,14 @@ for (const tipo of ['movie', 'tv']) {
 }
 for (const [s, p] of Object.entries(vitrine.logos || {})) if (!imagemOk(p)) erros.push(`vitrine.json: logo de ${s} inválido`);
 
+const noticias = fs.existsSync(path.join(raiz, 'data', 'noticias.json')) ? ler('noticias.json') || [] : [];
+const enderecos = new Set();
+for (const n of noticias) {
+  const ok = /^[a-z0-9-]+$/.test(n.slug) && !enderecos.has(n.slug) && /^\d{4}-\d\d-\d\d$/.test(n.dia) && ['filmes', 'series', 'animes', 'premiacoes'].includes(n.grupo) && n.titulo && n.b && midiaOk(n) && n.texto?.length && n.fontes?.every(([, u]) => /^https?:\/\//.test(u)) && (n.tipo !== 'trailer' || n.yt);
+  if (!ok) erros.push(`noticias.json: ${n.slug} inválida`);
+  enderecos.add(n.slug);
+}
+
 const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8') + fs.readFileSync(path.join(raiz, 'js', 'site.js'), 'utf8');
 const imagens = new Set(html.match(/(?<=["'])(?:img|css|js)\/[\w./-]+/g) || []);
 for (const img of imagens) if (!existeExato(img)) erros.push(`arquivo não encontrado: ${img}`);

@@ -1,5 +1,7 @@
 // Confirma no TMDB o que as manchetes dizem e monta o texto do card com frases fixas.
 // Datas, nomes e números de temporada vêm só do TMDB. Sem confirmação, não vira card (devolve { motivo }).
+const { ordenarTrailers } = require('../novidades');
+
 const FONTES_MIN = 3, FONTES_MIN_BASE = 2, POP_MIN = 25;
 const DIA_MS = 864e5;
 // Só mostra o ano quando a data está longe
@@ -31,7 +33,7 @@ async function confirmar(fato, { tmdb, hoje, nomeCerto = {} }) {
   const saiuAte = serie ? d.last_episode_to_air?.season_number || 0 : null;
   const proxima = serie && d.next_episode_to_air?.episode_number === 1 ? d.next_episode_to_air : null;
   const inedito = serie ? null : d.release_date > hoje;
-  const pronto = (titulo, detalhe) => ({ id: fato.id, tipo, chave: obra.chave, nome, titulo, detalhe: detalhe || null, anime: serie && d.original_language === 'ja' && d.genres.some(g => g.id === 16) });
+  const pronto = (titulo, detalhe, extra) => ({ ...extra, dia: hoje, id: fato.id, tipo, chave: obra.chave, nome, titulo, detalhe: detalhe || null, anime: serie && d.original_language === 'ja' && d.genres.some(g => g.id === 16) });
   const estreia = async () => {
     if (serie) return proxima && proxima.air_date > hoje ? `Estreia em ${brasileira(proxima.air_date, hoje)}` : null;
     const dia = await dataBR(obra.chave, tmdb);
@@ -44,16 +46,17 @@ async function confirmar(fato, { tmdb, hoje, nomeCerto = {} }) {
     const caminho = serie && temp > 1 ? `/${obra.chave}/season/${temp}/videos` : `/${obra.chave}/videos`;
     const idiomas = [...new Set(['pt', 'en', d.original_language])].join(',');
     const videos = (await tmdb(caminho, { include_video_language: idiomas })).results;
-    const novo = videos.find(v => v.official && ['Trailer', 'Teaser'].includes(v.type) && Date.parse(hoje) - Date.parse(v.published_at) < 5 * DIA_MS);
+    // Dublado ou legendado na frente do original
+    const novo = ordenarTrailers(videos.filter(v => v.official && Date.parse(hoje) - Date.parse(v.published_at) < 5 * DIA_MS))[0];
     if (!novo) return { motivo: 'o TMDB não tem trailer novo' };
     const o = novo.type === 'Teaser' ? 'teaser' : 'trailer';
-    return pronto(temp > 1 ? `Saiu o ${o} da ${temp}ª temporada de “${nome}”` : `Saiu o ${o} de “${nome}”`, await estreia());
+    return pronto(temp > 1 ? `Saiu o ${o} da ${temp}ª temporada de “${nome}”` : `Saiu o ${o} de “${nome}”`, await estreia(), { video: novo, temp });
   }
   if (tipo === 'renovada') {
     if (!serie || ['Canceled', 'Ended'].includes(d.status)) return { motivo: 'o TMDB não confirma a renovação' };
     const temp = fato.temporada;
     if (!temp || temp !== saiuAte + 1) return { motivo: `temporada ${temp} não é a seguinte (saíram ${saiuAte})` };
-    return pronto(`A série “${nome}” vai ter ${temp}ª temporada`, d.networks?.[0] ? `Renovada: ${d.networks[0].name}` : null);
+    return pronto(`A série “${nome}” vai ter ${temp}ª temporada`, d.networks?.[0] ? `Renovada: ${d.networks[0].name}` : null, { temp });
   }
   if (tipo === 'cancelada') {
     if (!serie || d.status !== 'Canceled') return { motivo: 'o TMDB não confirma o cancelamento' };
@@ -77,4 +80,4 @@ async function confirmar(fato, { tmdb, hoje, nomeCerto = {} }) {
   return { motivo: 'assunto sem regra' };
 }
 
-module.exports = { confirmar };
+module.exports = { confirmar, dataBR };
