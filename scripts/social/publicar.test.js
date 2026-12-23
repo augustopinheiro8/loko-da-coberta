@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { criarBuffer } = require('./buffer');
-const { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia, materiaNoAr } = require('./publicar');
+const { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia, materiaNoAr, vaga, marcarTrailers } = require('./publicar');
 
 const DIA = '2026-12-23'; // quarta
 const CEDO = new Date('2026-12-23T09:10:00Z');
@@ -192,4 +192,28 @@ test('notícia é um post a mais: não ocupa o feed do dia e nunca sai duas veze
 test('sem a matéria no ar, não há post', async () => {
   await assert.rejects(materiaNoAr('x', async () => ({ ok: false }), 0), /não entrou no ar/);
   await materiaNoAr('x', async () => ({ ok: true }), 0);
+});
+
+test('trailer: das 9h às 22h, longe do feed do dia e no máximo 2 por dia', () => {
+  const br = iso => new Date(Date.parse(iso) - 3 * 36e5).toISOString().slice(0, 16);
+  const post = (quando, formato = 'noticia-trailer') => ({ lugar: 'feed', formato, estado: 'publicada', quando });
+  assert.strictEqual(br(vaga([], new Date('2026-12-23T14:00:00Z'))), '2026-12-23T11:10');
+  assert.strictEqual(br(vaga([], new Date('2026-12-23T05:00:00Z'))), '2026-12-23T09:00'); // 2h da manhã
+  assert.strictEqual(br(vaga([], new Date('2026-12-24T01:30:00Z'))), '2026-12-24T09:00'); // 22h30
+  assert.strictEqual(br(vaga([], new Date('2026-12-23T20:00:00Z'))), '2026-12-23T20:00'); // perto do feed das 18h
+  assert.strictEqual(br(vaga([post('2026-12-23T14:00:00Z')], new Date('2026-12-23T14:30:00Z'))), '2026-12-23T13:00');
+  assert.strictEqual(br(vaga([post('2026-12-23T03:11:00Z'), post('2026-12-23T12:00:00Z')], new Date('2026-12-23T15:00:00Z'))), '2026-12-24T09:00');
+});
+
+test('trailers: não repete, ignora outros formatos e deixa de fora o que passaria de 24 h', async () => {
+  const t = (id, extra) => ({ ...peca(id, 'feed', ['tv/' + id], { combo: 'noticia|' + id }), id, formato: 'noticia-trailer', ...extra });
+  const agora = new Date('2026-12-23T14:00:00Z');
+  const pecas = [t('velho'), t('a'), t('b', { ok: false }), t('c', { formato: 'noticia-renovada' }), t('d'), t('e'), t('f'), t('g')];
+  const posts = { ...vazio(), listas: { 'noticia|velho': '2026-12-20' } };
+  const horas = marcarTrailers(pecas, posts, agora);
+  assert.deepStrictEqual([...horas], [['a', '2026-12-23T14:10:00.000Z'], ['d', '2026-12-23T16:10:00.000Z'], ['e', '2026-12-24T12:00:00.000Z'], ['f', '2026-12-24T14:00:00.000Z']]);
+  const b = falso();
+  const r = await rodar(b, posts, { relatorio: { dia: DIA, pecas: pecas.filter(p => horas.has(p.id)) }, horas, agora });
+  assert.deepStrictEqual([b.envios.map(e => e.quando), r.falhas], [[...horas.values()], []]);
+  assert.strictEqual(marcarTrailers(pecas, r.posts, agora).size, 0);
 });

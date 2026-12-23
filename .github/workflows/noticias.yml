@@ -1,7 +1,8 @@
 name: Notícias
 
 # Escolhe as notícias, salva as matérias em data/noticias.json e atualiza o site.
-# Os cards ficam na página da rodada; só a homenagem com "postar" marcado vai para o Instagram.
+# Trailer novo vai para o Instagram (no máximo 2 por dia, com PUBLICAR = sim); os outros cards ficam na página da rodada.
+# Homenagem só vai com "postar" marcado.
 on:
   schedule:
     - cron: '40 11 * * *' # 08:40 em Brasília
@@ -19,13 +20,13 @@ on:
         options: ['', clint-eastwood]
         default: ''
       postar:
-        description: PUBLICA DE VERDADE a homenagem no Instagram
+        description: PUBLICA DE VERDADE no Instagram (a homenagem escolhida ou, sem escolha, os trailers novos)
         type: boolean
         default: false
 
-# Uma por vez, sem cancelar a que está no meio
+# O mesmo grupo da rodada Social: as duas gravam data/posts.json e não podem rodar juntas
 concurrency:
-  group: noticias
+  group: social
   queue: max
 
 permissions:
@@ -84,6 +85,11 @@ jobs:
           node scripts/social/publicar.js --noticia
           sleep 300
           node scripts/social/publicar.js --conferir --teste
+      - name: Agendar os trailers novos no Instagram
+        if: ${{ (github.event_name == 'schedule' || inputs.postar) && inputs.homenagem == '' && inputs.premio == '' && vars.PUBLICAR == 'sim' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node scripts/social/publicar.js --trailers
       - name: Salvar o registro do Instagram
-        if: ${{ always() && inputs.postar }}
+        if: ${{ always() && (inputs.postar || github.event_name == 'schedule') }}
         run: bash scripts/social/salvar.sh

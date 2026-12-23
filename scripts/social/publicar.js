@@ -2,6 +2,7 @@
 // Uso: node scripts/social/publicar.js [--dia AAAA-MM-DD] [--so feed|story]   (--so: só a primeira peça, daqui a 2 minutos)
 //      node scripts/social/publicar.js --conferir                             (o que já devia ter saído, saiu?)
 //      node scripts/social/publicar.js --noticia                              (a peça de social/saida/noticias, daqui a 2 minutos, só com a matéria no ar)
+//      node scripts/social/publicar.js --trailers                             (os trailers novos de social/saida/noticias, no máximo 2 por dia)
 //      ... --conferir --teste                                                 (logo após o --so: não espera e não cobra o dia inteiro)
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +15,9 @@ const FEED = ['20:00', '19:00', '19:00', '18:00', '18:00', '20:00', '20:00']; //
 const STORIES = ['11:00', '12:30', '14:00', '21:30', '17:00'];
 const MINUTO = 6e4;
 const DIA_MS = 864e5;
+const HORA = 36e5;
+const TRAILERS_DIA = 2; // conta qualquer notícia do dia
+const ESPACO = 2 * HORA; // distância mínima entre dois posts do feed
 const SITE = 'https://www.lokodacoberta.com.br/noticias/';
 const eNoticia = p => !!p.formato?.startsWith('noticia'); // é um post a mais: não ocupa o feed do dia
 const FEITAS = ['agendada', 'publicada', 'erro']; // 'erro' pode ter saído: não tenta de novo
@@ -25,12 +29,43 @@ function horarios(pecas, dia) {
   return new Map(pecas.filter(p => p.ok).map(p => [p.id, iso(p.lugar === 'feed' ? FEED[semana] : STORIES[s++])]));
 }
 
-async function publicarDia({ relatorio, posts, buffer, canal, lerImagem, agora, gravar, so }) {
+// Próximo horário bom para uma notícia: das 9h às 22h, longe do feed do dia e dentro do limite diário
+function vaga(registro, agora) {
+  const local = t => new Date(t - 3 * HORA).toISOString(); // Brasília, sem horário de verão
+  const as9 = dia => Date.parse(`${dia}T09:00:00-03:00`);
+  const amanha = dia => as9(new Date(Date.parse(dia) + DIA_MS).toISOString().slice(0, 10));
+  const feed = registro.filter(r => r.lugar === 'feed' && FEITAS.includes(r.estado));
+  let t = agora.getTime() + 10 * MINUTO;
+  for (;;) {
+    const dia = local(t).slice(0, 10), hora = Number(local(t).slice(11, 13));
+    // O feed do dia pode ainda não estar no registro: o horário dele vale como ocupado
+    const doDia = Date.parse(`${dia}T${FEED[new Date(dia + 'T12:00:00Z').getUTCDay()]}:00-03:00`);
+    const perto = [doDia, ...feed.map(r => Date.parse(r.quando))].filter(o => Math.abs(o - t) < ESPACO);
+    if (hora < 9) t = as9(dia);
+    else if (hora >= 22 || feed.filter(r => eNoticia(r) && local(Date.parse(r.quando)).slice(0, 10) === dia).length >= TRAILERS_DIA) t = amanha(dia);
+    else if (perto.length) t = Math.max(...perto) + ESPACO;
+    else return new Date(t).toISOString();
+  }
+}
+
+// Os trailers novos, do mais noticiado ao menos, cada um no seu horário. O que só caberia depois de 24 h fica de fora
+function marcarTrailers(pecas, posts, agora) {
+  const registro = [...posts.registro], horas = new Map();
+  for (const p of pecas.filter(p => p.ok && p.formato === 'noticia-trailer' && !posts.listas[p.combo])) {
+    const quando = vaga(registro, agora);
+    if (Date.parse(quando) - agora.getTime() > DIA_MS) break;
+    horas.set(p.id, quando);
+    registro.push({ lugar: 'feed', formato: p.formato, estado: 'agendada', quando });
+  }
+  return horas;
+}
+
+async function publicarDia({ relatorio, posts, buffer, canal, lerImagem, agora, gravar, so, horas }) {
   const { dia } = relatorio;
   const falhas = [];
   posts.registro = posts.registro.filter(r => agora.getTime() - Date.parse(r.dia) <= 90 * DIA_MS);
   let pecas = relatorio.pecas.filter(p => p.ok);
-  const quando = horarios(relatorio.pecas, dia);
+  const quando = horas || horarios(relatorio.pecas, dia);
   if (so) {
     pecas = pecas.filter(p => p.lugar === so).slice(0, 1);
     if (!pecas.length) throw new Error(`não há ${so} pronto para testar`);
@@ -122,17 +157,30 @@ async function main() {
     r = await conferirEnvios({ ...comum, tolerancia: teste ? 0 : 30 });
     if (!teste) r.falhas.push(...[faltouODia(r.posts.registro, agora), avisoDaChave(process.env.BUFFER_VENCE, hoje)].filter(Boolean));
   } else {
-    const noticia = process.argv.includes('--noticia'), so = noticia ? 'feed' : opcao('--so');
+    const trailers = process.argv.includes('--trailers'), noticia = process.argv.includes('--noticia'), so = noticia ? 'feed' : opcao('--so');
     if (process.argv.includes('--so') && !['feed', 'story'].includes(so)) throw new Error('--so aceita feed ou story');
-    const pasta = path.join(__dirname, '..', '..', 'social', 'saida', noticia ? 'noticias' : opcao('--dia') || hoje);
+    const pasta = path.join(__dirname, '..', '..', 'social', 'saida', noticia || trailers ? 'noticias' : opcao('--dia') || hoje);
     const relatorio = JSON.parse(fs.readFileSync(path.join(pasta, 'relatorio.json'), 'utf8'));
+    let horas;
+    const semMateria = [];
+    if (trailers) {
+      const noAr = [];
+      for (const p of relatorio.pecas.filter(p => marcarTrailers(relatorio.pecas, comum.posts, agora).has(p.id))) {
+        await materiaNoAr(p.slug).then(() => noAr.push(p), e => semMateria.push(e.message));
+      }
+      comum.agora = new Date(); // a espera pode ter levado minutos
+      horas = marcarTrailers(noAr, comum.posts, comum.agora);
+      relatorio.pecas = noAr.filter(p => horas.has(p.id));
+      console.log(`${horas.size} trailer(s) para agendar`);
+    }
     if (noticia) {
       const p = relatorio.pecas.find(x => x.ok);
       if (!p) throw new Error('nenhuma notícia pronta');
       await materiaNoAr(p.slug);
       comum.agora = new Date(); // a espera pode ter levado minutos
     }
-    r = await publicarDia({ ...comum, relatorio, canal, so, lerImagem: a => fs.readFileSync(path.join(pasta, a)) });
+    r = await publicarDia({ ...comum, relatorio, canal, so, horas, lerImagem: a => fs.readFileSync(path.join(pasta, a)) });
+    r.falhas.push(...semMateria);
   }
   for (const x of r.posts.registro.slice(-10)) console.log(`${x.estado} ${x.quando} ${x.id} ${x.link || x.motivo || ''}`);
   for (const f of r.falhas) console.error(`::error::${f}`);
@@ -143,4 +191,4 @@ if (require.main === module) {
   main().catch(e => { console.error(`::error::${e.message}`); process.exitCode = 1; });
 }
 
-module.exports = { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia, materiaNoAr };
+module.exports = { horarios, publicarDia, conferirEnvios, avisoDaChave, faltouODia, materiaNoAr, vaga, marcarTrailers };

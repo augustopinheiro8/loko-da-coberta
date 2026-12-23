@@ -27,7 +27,7 @@ async function pecaNoticia(n, artigos, { base, logo, nav }) {
   const plat = obra?.streaming && await streamingConfirmado(n.chave, obra.streaming) ? obra.streaming : null;
   const trailer = n.tipo === 'trailer';
   return {
-    id: n.id.replace(/\W+/g, '-'), formato: `noticia-${n.tipo}`, obras: [n.chave], combo: `noticia|${n.id}`, materia: m,
+    id: n.id.replace(/\W+/g, '-'), formato: `noticia-${n.tipo}`, obras: [n.chave], combo: `noticia|${m.slug}`, lugar: 'feed', materia: m,
     legenda: [n.titulo, n.detalhe, '', 'O que você achou? Comente.', '', trailer ? 'Matéria no link da bio' : SITE, 'Fontes: TMDB e GDELT (gdeltproject.org).'].filter(x => x !== null).join('\n'),
     slides: [{ modelo: 'noticia', args: { titulo: n.titulo, detalhe: n.detalhe, rotulo: n.anime ? 'Notícia de anime' : 'Notícia', imagem, plat, logo: plat && logo(plat) } }, ...(trailer ? await miolo(n, m.sin, foto, tmdb) : [])],
   };
