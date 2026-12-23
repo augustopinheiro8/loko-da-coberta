@@ -50,6 +50,16 @@ function noticia({ titulo, detalhe, rotulo, imagem, plat, logo, retrato }) {
 ${detalhe ? `<p class="frase">${esc(detalhe)}</p>` : ''}${plat ? onde(plat, logo) : ''}</div></section>`;
 }
 
+// Miolo do carrossel de notícia: foto, assunto e um parágrafo
+function itemNoticia({ rotulo, titulo, texto, imagem }) {
+  return `<section class="ab feed item">${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h2>${esc(titulo)}</h2><p class="sin">${esc(texto)}</p></div></section>`;
+}
+
+// Quem você já conhece: a pessoa e os cartazes de até dois trabalhos famosos
+function itemConhecido({ nome, texto, foto, posteres }) {
+  return `<section class="ab feed item conhecido"><div class="foto"><img src="${esc(foto)}" alt=""><div>${posteres.map(p => `<img src="${esc(p)}" alt="">`).join('')}</div></div><div class="txt"><p class="tipo">De onde você conhece</p><h2>${esc(nome)}</h2><p class="sin">${esc(texto)}</p></div></section>`;
+}
+
 function storyObra({ obra, imagem, logo, tipo, rotulo }) {
   return `<section class="ab story">${foto(imagem)}<div class="txt"><p class="tipo">${esc(rotulo)}</p><h2>${esc(obra.title)}</h2>
 <p class="meta">${meta(obra, tipo)}</p>${selos(obra, logo)}<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
@@ -119,5 +129,5 @@ function pagina(secao, largura, altura) {
 body { width:${largura}px; height:${altura}px; }</style></head><body>${secao}</body></html>`;
 }
 
-const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao, itemVisto, noticia };
+const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao, itemVisto, noticia, itemNoticia, itemConhecido };
 module.exports = { nota, oscarTexto, artigo, pagina, SLIDES, ...SLIDES };

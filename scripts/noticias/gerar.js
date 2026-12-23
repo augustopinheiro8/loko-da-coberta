@@ -10,6 +10,7 @@ const premios = require('./premios');
 const { tmdb, emParalelo } = require('../fontes');
 const { materia, juntarNoticias, slug, porExtenso } = require('./materia');
 const { ler, lerSeHouver, gravarNoticias } = require('../dados');
+const { cenas, miolo } = require('./carrossel');
 const { SLIDES, pagina } = require('../social/modelos');
 const { abrirChrome } = require('../social/render');
 const { streamingConfirmado, outraCena } = require('../social/gerar');
@@ -17,17 +18,18 @@ const { streamingConfirmado, outraCena } = require('../social/gerar');
 const SITE = 'Mais dicas em lokodacoberta.com.br';
 const hojeBR = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 
-async function pecaNoticia(n, artigos, { base, logo }) {
-  const imagem = await outraCena(n.chave, '');
+async function pecaNoticia(n, artigos, { base, logo, nav }) {
+  const [imagem, foto] = await cenas(n.chave, nav, tmdb);
   if (!imagem) return { ...n, motivo: 'sem foto oficial' };
   const m = await materia(n, artigos, { tmdb, base });
   if (m.motivo) return { ...n, motivo: m.motivo };
   const obra = base.find(b => b.chave === n.chave)?.obra;
   const plat = obra?.streaming && await streamingConfirmado(n.chave, obra.streaming) ? obra.streaming : null;
+  const trailer = n.tipo === 'trailer';
   return {
     id: n.id.replace(/\W+/g, '-'), formato: `noticia-${n.tipo}`, obras: [n.chave], combo: `noticia|${n.id}`, materia: m,
-    legenda: [n.titulo, n.detalhe, '', 'O que você achou? Comente.', '', SITE, 'Fontes: TMDB e GDELT (gdeltproject.org).'].filter(x => x !== null).join('\n'),
-    slides: [{ modelo: 'noticia', args: { titulo: n.titulo, detalhe: n.detalhe, rotulo: n.anime ? 'Notícia de anime' : 'Notícia', imagem, plat, logo: plat && logo(plat) } }],
+    legenda: [n.titulo, n.detalhe, '', 'O que você achou? Comente.', '', trailer ? 'Matéria no link da bio' : SITE, 'Fontes: TMDB e GDELT (gdeltproject.org).'].filter(x => x !== null).join('\n'),
+    slides: [{ modelo: 'noticia', args: { titulo: n.titulo, detalhe: n.detalhe, rotulo: n.anime ? 'Notícia de anime' : 'Notícia', imagem, plat, logo: plat && logo(plat) } }, ...(trailer ? await miolo(n, m.sin, foto, tmdb) : [])],
   };
 }
 
@@ -78,6 +80,11 @@ async function pecaHomenagem(h, { base, midia, logo }) {
 }
 
 async function main() {
+  const nav = await abrirChrome();
+  try { await gerar(nav); } finally { await nav.fechar(); }
+}
+
+async function gerar(nav) {
   const opcao = (nome, padrao) => { const i = process.argv.indexOf(nome); return i > 0 ? process.argv[i + 1] : padrao; };
   const titulos = require('../../social/titulos.json');
   const base = ['filmes', 'series'].flatMap(l => ler(l).map(o => {
@@ -85,7 +92,7 @@ async function main() {
     return { chave, obra: { ...o, title: titulos[chave] || o.title } };
   }));
   const { logos } = ler('vitrine');
-  const ctx = { base, midia: ler('midia'), logo: s => logos[s] ? `https://image.tmdb.org/t/p/w92${logos[s]}` : null };
+  const ctx = { nav, base, midia: ler('midia'), logo: s => logos[s] ? `https://image.tmdb.org/t/p/w92${logos[s]}` : null };
   const pasta = path.join(__dirname, '..', '..', 'social', 'saida', 'noticias');
   fs.rmSync(pasta, { recursive: true, force: true });
   fs.mkdirSync(pasta, { recursive: true });
@@ -119,29 +126,26 @@ async function main() {
   }
 
   const materias = [];
-  const nav = await abrirChrome();
-  try {
-    for (let p of pecas) {
-      const arquivos = [], problemas = p.motivo ? [p.motivo] : [];
-      for (const [n, s] of (p.slides || []).entries()) {
-        const r = await nav.capturar(pagina(SLIDES[s.modelo](s.args), 1080, 1350), { largura: 1080, altura: 1350 });
-        if (!r.ok && refazer && n > 0 && n <= p.obras.length) {
-          pecas.push(await refazer(p, n));
-          arquivos.splice(0).forEach(a => fs.rmSync(path.join(pasta, a)));
-          p = null;
-          break;
-        }
-        if (!r.ok) { problemas.push(...r.problemas); break; }
-        arquivos.push(`${p.id}-${n + 1}.jpg`);
-        fs.writeFileSync(path.join(pasta, arquivos.at(-1)), r.jpeg);
+  for (let p of pecas) {
+    const arquivos = [], problemas = p.motivo ? [p.motivo] : [];
+    for (const [n, s] of (p.slides || []).entries()) {
+      const r = await nav.capturar(pagina(SLIDES[s.modelo](s.args), 1080, 1350), { largura: 1080, altura: 1350 });
+      if (!r.ok && refazer && n > 0 && n <= p.obras.length) {
+        pecas.push(await refazer(p, n));
+        arquivos.splice(0).forEach(a => fs.rmSync(path.join(pasta, a)));
+        p = null;
+        break;
       }
-      if (!p) continue;
-      const { slides, materia: m, ...resto } = p;
-      if (m && !problemas.length) materias.push(m);
-      relatorio.pecas.push({ ...resto, ...(m && { slug: m.slug }), ok: !problemas.length, arquivos, problemas });
-      console.log(`${problemas.length ? 'PULADA' : 'OK    '} ${p.fontes || ''} ${p.legenda?.split('\n')[0] || ''} ${problemas.join('; ')}`);
+      if (!r.ok) { problemas.push(...r.problemas); break; }
+      arquivos.push(`${p.id}-${n + 1}.jpg`);
+      fs.writeFileSync(path.join(pasta, arquivos.at(-1)), r.jpeg);
     }
-  } finally { await nav.fechar(); }
+    if (!p) continue;
+    const { slides, materia: m, ...resto } = p;
+    if (m && !problemas.length) materias.push(m);
+    relatorio.pecas.push({ ...resto, ...(m && { slug: m.slug }), ok: !problemas.length, arquivos, problemas });
+    console.log(`${problemas.length ? 'PULADA' : 'OK    '} ${p.fontes || ''} ${p.legenda?.split('\n')[0] || ''} ${problemas.join('; ')}`);
+  }
   fs.writeFileSync(path.join(pasta, 'relatorio.json'), JSON.stringify(relatorio, null, 1) + '\n');
   if (process.argv.includes('--salvar')) gravarNoticias(juntarNoticias(lerSeHouver('noticias', []), materias.reverse()));
 }

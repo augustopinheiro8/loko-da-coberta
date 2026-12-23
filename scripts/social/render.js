@@ -106,6 +106,27 @@ async function abrirChrome() {
     }
   }
 
+  // Cores de cada foto (histograma), para achar a mesma arte com outro corte; null se a foto não abre
+  async function cores(urls) {
+    const { targetId } = await enviar('Target.createTarget', { url: 'about:blank' });
+    try {
+      const { sessionId } = await enviar('Target.attachToTarget', { targetId, flatten: true });
+      const r = await enviar('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `Promise.all(${JSON.stringify(urls)}.map(async u => {
+        try {
+          const b = await createImageBitmap(await (await fetch(u, { signal: AbortSignal.timeout(15000) })).blob()), c = new OffscreenCanvas(96, 54).getContext('2d'), h = Array(512).fill(0);
+          c.drawImage(b, 0, 0, 96, 54);
+          const d = c.getImageData(0, 0, 96, 54).data;
+          for (let i = 0; i < d.length; i += 4) h[(d[i] >> 5) * 64 + (d[i + 1] >> 5) * 8 + (d[i + 2] >> 5)] += 1 / 5184;
+          return h;
+        } catch { return null; }
+      }))` }, sessionId);
+      if (r.exceptionDetails) throw new Error('não deu para comparar as fotos');
+      return r.result.value;
+    } finally {
+      await enviar('Target.closeTarget', { targetId }).catch(() => {});
+    }
+  }
+
   async function fechar() {
     await enviar('Browser.close').catch(() => {});
     ws.close();
@@ -113,7 +134,7 @@ async function abrirChrome() {
     limpar();
   }
 
-  return { capturar, fechar, pid: proc.pid };
+  return { capturar, cores, fechar, pid: proc.pid };
 }
 
 module.exports = { abrirChrome, chromeDisponivel, caminhoChrome };
