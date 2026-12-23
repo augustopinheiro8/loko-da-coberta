@@ -1,6 +1,7 @@
 name: Notícias
 
-# Em observação: escolhe as notícias e desenha os cards, mas NÃO publica. O resultado fica na página da rodada.
+# Escolhe as notícias, salva as matérias em data/noticias.json e atualiza o site.
+# Os cards ainda estão em observação: ficam na página da rodada e NÃO vão para o Instagram.
 on:
   schedule:
     - cron: '40 11 * * *' # 08:40 em Brasília
@@ -13,17 +14,25 @@ on:
         options: ['', critics-2027, globo-2027, oscar-2027]
         default: ''
 
+# Uma por vez, sem cancelar a que está no meio
+concurrency:
+  group: noticias
+  queue: max
+
 permissions:
-  contents: read
+  contents: write # salvar data/noticias.json
+  actions: write # chamar a rodada Site
 
 jobs:
-  observar:
+  noticias:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       PREMIO: ${{ inputs.premio }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -32,7 +41,7 @@ jobs:
         shell: bash # com pipefail
         env:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
-        run: node scripts/noticias/gerar.js ${PREMIO:+--premio "$PREMIO"} | tee -a "$GITHUB_STEP_SUMMARY"
+        run: node scripts/noticias/gerar.js --salvar ${PREMIO:+--premio "$PREMIO"} | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Guardar os cards
         if: always()
         uses: actions/upload-artifact@v6
@@ -41,3 +50,19 @@ jobs:
           path: social/saida/noticias/
           retention-days: 14
           if-no-files-found: ignore
+      - name: Salvar as matérias e atualizar o site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/validar.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/noticias.json
+          git diff --cached --quiet && { echo "Nenhuma notícia nova"; exit 0; }
+          git commit -m "Notícias novas"
+          for i in 1 2 3; do
+            # Commit do robô não dispara a rodada Site sozinho
+            if git pull --rebase && git push; then gh workflow run site.yml --ref main -f so_publicar=true; exit; fi
+            sleep 10
+          done
+          exit 1

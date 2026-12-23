@@ -19,6 +19,10 @@ on:
         description: Só testar o pedido, sem gravar nem publicar
         type: boolean
         default: false
+      so_publicar:
+        description: Só publicar o que já está salvo (usado pelo robô de notícias)
+        type: boolean
+        default: false
 
 # Um por vez, sem cancelar o que está no meio de um commit
 concurrency:
@@ -73,14 +77,14 @@ jobs:
         run: node scripts/incluir.js
 
       - name: Atualizar dados
-        if: github.event_name != 'push' && !inputs.pedido
+        if: github.event_name != 'push' && !inputs.pedido && !inputs.so_publicar
         env:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: node scripts/atualizar.js ${{ inputs.aceitar_perdas && '--aceitar-perdas' || '' }}
 
       # Se falhar, o site segue com as novidades do dia anterior
       - name: Pôsteres, trailers, dicas e estreias
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.so_publicar
         continue-on-error: true
         env:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
