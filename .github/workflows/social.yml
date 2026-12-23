@@ -4,10 +4,16 @@ name: Social
 # A publicação diária só acontece com a variável PUBLICAR = sim (Settings > Secrets and variables > Actions > Variables).
 on:
   schedule:
-    - cron: '10 9 * * *' # 06:10 em Brasília, depois da rodada do site: gera e agenda
+    # O GitHub atrasa de 6 a 10 horas. São duas tentativas: a que chegar depois não repete o que já foi agendado
+    - cron: '20 3 * * *' # 00:20 em Brasília: gera e agenda
+    - cron: '10 9 * * *' # 06:10 em Brasília: gera e agenda
     - cron: '10 1 * * *' # 22:10 em Brasília, depois do último story: confere
   workflow_dispatch:
     inputs:
+      agendar:
+        description: AGENDA DE VERDADE os posts de hoje que ainda não foram (quando a rodada automática atrasa)
+        type: boolean
+        default: false
       dia:
         description: Dia da pauta (AAAA-MM-DD). Vazio = hoje
         type: string
@@ -85,12 +91,12 @@ jobs:
           if-no-files-found: ignore
       # Roda mesmo se o gerador avisou que faltou o feed: os stories bons saem e a rodada termina vermelha
       - name: Agendar no Instagram
-        if: ${{ !cancelled() && steps.gerar.outcome != 'skipped' && github.event_name == 'schedule' && vars.PUBLICAR == 'sim' }}
+        if: ${{ !cancelled() && steps.gerar.outcome != 'skipped' && (github.event_name == 'schedule' || inputs.agendar) && vars.PUBLICAR == 'sim' }}
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: node scripts/social/publicar.js
       - name: Publicar uma peça de teste e conferir
-        if: ${{ !cancelled() && steps.gerar.outcome != 'skipped' && (inputs.testar == 'story' || inputs.testar == 'feed') }}
+        if: ${{ !cancelled() && steps.gerar.outcome != 'skipped' && !inputs.agendar && (inputs.testar == 'story' || inputs.testar == 'feed') }}
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           SO: ${{ inputs.testar }}
