@@ -73,10 +73,15 @@ async function publicarDia({ relatorio, posts, buffer, canal, lerImagem, agora, 
   }
   const feitas = () => posts.registro.filter(r => r.dia === dia && FEITAS.includes(r.estado));
   const ocupados = (await buffer.agendados({ organizacao: canal.organizacao, canal: canal.id, de: `${dia}T03:00:00.000Z`, ate: new Date(Date.parse(dia) + 27 * 36e5).toISOString() })).map(d => Date.parse(d));
+  // Só interessa o que o registro perdeu: um trailer já registrado às 11h não tira o story das 11h
+  for (const r of posts.registro.filter(r => r.buffer)) {
+    const i = ocupados.findIndex(o => Math.abs(o - Date.parse(r.quando)) < MINUTO);
+    if (i >= 0) ocupados.splice(i, 1);
+  }
 
   for (const p of pecas) {
     const hora = quando.get(p.id);
-    if (feitas().some(r => r.id === p.id || r.quando === hora || (p.lugar === 'feed' && r.lugar === 'feed' && !eNoticia(p) && !eNoticia(r))) || (eNoticia(p) && posts.listas[p.combo])) {
+    if (feitas().some(r => r.id === p.id || (r.quando === hora && r.lugar === p.lugar) || (p.lugar === 'feed' && r.lugar === 'feed' && !eNoticia(p) && !eNoticia(r))) || (eNoticia(p) && posts.listas[p.combo])) {
       if (so) falhas.push(`${p.id}: já foi enviada`);
       continue;
     }

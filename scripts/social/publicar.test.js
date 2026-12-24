@@ -55,6 +55,16 @@ test('registro perdido: o horário já ocupado no Buffer evita a duplicata', asy
   assert.strictEqual(posts.obras['movie/1'], DIA); // já saiu: conta como usada
 });
 
+test('trailer já registrado no mesmo horário não tira o story do dia', async () => {
+  for (const dia of ['2026-12-22', DIA]) {
+    const posts = vazio();
+    posts.registro.push({ dia, id: 'trailer-tv-1', lugar: 'feed', formato: 'noticia-trailer', obras: ['tv/1'], quando: '2026-12-23T14:00:00.000Z', buffer: 'x', estado: 'agendada' });
+    const b = falso({ agendados: async () => ['2026-12-23T14:00:00Z'] });
+    await rodar(b, posts);
+    assert.strictEqual(b.envios.filter(e => e.lugar === 'story' && e.quando === '2026-12-23T14:00:00.000Z').length, 1);
+  }
+});
+
 test('horário que já passou: não sai e a obra continua livre', async () => {
   const { posts, falhas } = await rodar(falso(), vazio(), { agora: new Date('2026-12-23T15:27:00Z') });
   assert.deepStrictEqual(posts.registro.map(r => r.estado), ['agendada', 'atrasada', 'atrasada']);

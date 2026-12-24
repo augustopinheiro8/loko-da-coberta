@@ -51,9 +51,10 @@ async function abrirChrome() {
   proc.on('error', e => { erroAoAbrir = e; });
   const limpar = () => { if (proc.exitCode === null) proc.kill(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
   const arquivo = path.join(dir, 'DevToolsActivePort');
+  // Até 60 s: em 24/12/2026 o servidor do GitHub levou mais de 15 s para abrir o Chrome
   // O arquivo pode aparecer antes de estar completo: espera as duas linhas (porta e caminho)
   let porta, caminho;
-  for (let i = 0; i < 150 && !erroAoAbrir && !caminho; i++) {
+  for (let i = 0; i < 600 && !erroAoAbrir && !caminho; i++) {
     await esperar(100);
     if (fs.existsSync(arquivo)) [porta, caminho] = fs.readFileSync(arquivo, 'utf8').trim().split('\n');
   }
