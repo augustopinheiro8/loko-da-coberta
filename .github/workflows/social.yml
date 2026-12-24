@@ -4,8 +4,9 @@ name: Social
 # A publicação diária só acontece com a variável PUBLICAR = sim (Settings > Secrets and variables > Actions > Variables).
 on:
   schedule:
-    # O GitHub atrasa de 6 a 10 horas. São duas tentativas: a que chegar depois não repete o que já foi agendado
+    # O GitHub atrasa de 6 a 10 horas. São três tentativas: a que chegar depois não repete o que já foi agendado
     - cron: '20 3 * * *' # 00:20 em Brasília: gera e agenda
+    - cron: '10 4 * * *' # 01:10 em Brasília: gera e agenda
     - cron: '10 9 * * *' # 06:10 em Brasília: gera e agenda
     - cron: '10 1 * * *' # 22:10 em Brasília, depois do último story: confere
   workflow_dispatch:
