@@ -89,6 +89,13 @@ test('elenco: a pessoa precisa existir no TMDB', async () => {
   assert.ok((await confirmar(f, { tmdb: com([{ name: 'Outra Pessoa' }]), hoje })).motivo);
 });
 
+test('bilheteria: a marca só vale se o TMDB já mostra o valor', async () => {
+  const com = revenue => confirmar(fato('bilheteria', { bilhoes: 2, obra: obra('movie/6', []) }), { hoje, tmdb: falso({ '/movie/6': { title: 'Vingadores', release_date: '2026-12-16', genres: [], revenue } }) });
+  assert.ok((await com(1171440792)).motivo); // "Need To Make $2.5 Billion Just To Break Even" virou "passa de US$ 2 bilhões" em 24/12/2026
+  assert.ok((await com(0)).motivo);
+  assert.strictEqual((await com(2000000001)).titulo, '“Vingadores” passa de US$ 2 bilhões');
+});
+
 test('premiação: lê indicados, vencedores e cruza com a base', () => {
   const w = `===Film===
 | valign="top" | {{Award category|#F9EFAA|[[Golden Globe Award for Best Motion Picture – Drama|Best Motion Picture – Drama]]}}

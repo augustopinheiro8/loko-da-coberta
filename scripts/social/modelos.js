@@ -79,6 +79,12 @@ function itemEstreia({ e, imagem }) {
 <p class="meta">${esc(e.onde)}${extra ? `, ${extra}` : ''}</p><p class="sin">${esc(e.sin)}</p></div></section>`;
 }
 
+// Último slide: as estreias que não ganharam slide próprio
+function restoEstreias({ itens }) {
+  return `<section class="ab feed resto"><div class="txt"><p class="tipo">Também estreiam</p><ul class="lista-estreias">${itens.map(e => `<li>${esc(e.t)}<small>${dataCurta(e.data)}, ${esc(e.onde)}${e.temp > 1 ? `, ${e.temp}ª temporada` : ''}</small></li>`).join('')}</ul>
+<p class="site">Mais dicas em lokodacoberta.com.br</p></div></section>`;
+}
+
 function storyEstreias({ itens, imagem, base }) {
   const li = itens.slice(0, 3).map(e => `<li>${esc(e.t)}<small>${dataCurta(e.data)}, ${esc(e.onde)}</small></li>`).join('');
   return `${abreStory(base)}${foto(imagem)}<div class="txt"><p class="tipo">Estreias da semana</p><ul class="lista-estreias">${li}</ul>
@@ -133,5 +139,5 @@ function pagina(secao, largura, altura) {
 body { width:${largura}px; height:${altura}px; }</style></head><body>${secao}</body></html>`;
 }
 
-const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao, itemVisto, noticia, itemNoticia, itemConhecido };
+const SLIDES = { capaLista, itemObra, storyObra, capaEstreias, itemEstreia, restoEstreias, storyEstreias, storyTroca, storyEmbate, fechamento, capaPersonagens, itemPersonagem, fechoPersonagens, capaColecao, itemVisto, noticia, itemNoticia, itemConhecido };
 module.exports = { nota, oscarTexto, artigo, pagina, SLIDES, ...SLIDES };

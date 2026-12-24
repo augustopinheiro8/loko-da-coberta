@@ -107,6 +107,20 @@ test('estreia com sinopse longa demais fica fora do carrossel', () => {
   const p = pautaDoDia(base({ estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [estreia(1), estreia(2), estreia(4, { sin: 'x'.repeat(201) })], tv: [estreia(3)] } }), QUI, vazio);
   assert.ok(!feed(p).obras.includes('movie/904'));
 });
+test('todas as estreias entram: 8 com slide e o resto no último slide e na legenda', () => {
+  const movie = Array.from({ length: 8 }, (_, i) => estreia(i + 1)), tv = Array.from({ length: 8 }, (_, i) => estreia(i + 11, { onde: 'Netflix' }));
+  const p = feed(pautaDoDia(base({ estreias: { de: '2026-12-21', ate: '2026-12-27', movie, tv } }), QUI, vazio));
+  assert.strictEqual(p.slides.length, 10); // limite do Instagram pelo Buffer
+  assert.strictEqual(p.obras.length, 8);
+  assert.strictEqual(p.slides.at(-1).modelo, 'restoEstreias');
+  assert.strictEqual(p.slides.at(-1).args.itens.length, 8);
+  for (const e of [...movie, ...tv]) assert.ok(p.legenda.includes(`. ${e.t}, `), e.t);
+});
+test('sinopse comprida de estreia fica só com as primeiras frases inteiras', () => {
+  const sin = 'O Dr. Silva some. ' + 'x'.repeat(100) + '. Y' + 'y'.repeat(120) + '.';
+  const p = feed(pautaDoDia(base({ estreias: { de: '2026-12-21', ate: '2026-12-27', movie: [estreia(1, { sin }), estreia(2), estreia(3)], tv: [] } }), QUI, vazio));
+  assert.strictEqual(p.slides[1].args.e.sin, 'O Dr. Silva some. ' + 'x'.repeat(100) + '.');
+});
 test('estreias de outra semana (dado velho) não saem: quinta cai para lista', () => {
   const p = pautaDoDia(base({ estreias: { de: '2026-12-14', ate: '2026-12-20', movie: [estreia(1), estreia(2)], tv: [estreia(3)] } }), QUI, vazio);
   assert.strictEqual(feed(p).formato, 'lista');

@@ -100,6 +100,10 @@ h2 { font: 800 76px/1.05 var(--titulo); margin: 0 0 12px; }
 .lista-estreias li { font: 800 52px/1.1 var(--titulo); margin: 0 0 20px; }
 .lista-estreias small { display: block; font: 600 28px var(--texto); color: var(--cinza); margin-top: 6px; }
 
+.resto { display: grid; align-items: center; }
+.resto li { font-size: 40px; margin-bottom: 24px; }
+.resto small { font-size: 27px; }
+
 .fecho { display: grid; place-items: center; text-align: center; }
 .fecho .txt { margin: 0 84px; }
 .fecho h1 { font-size: 64px; text-wrap: balance; }

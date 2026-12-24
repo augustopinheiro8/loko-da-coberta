@@ -69,6 +69,8 @@ async function confirmar(fato, { tmdb, hoje, nomeCerto = {} }) {
   }
   if (tipo === 'bilheteria') {
     if (serie || inedito || !fato.bilhoes) return { motivo: 'não é marca de bilheteria' };
+    // A manchete pode falar de meta ou de custo ("precisa de US$ 2,5 bilhões para se pagar"): quem confirma é o valor do TMDB
+    if (!(d.revenue >= fato.bilhoes * 1e9)) return { motivo: `o TMDB mostra US$ ${d.revenue || 0}` };
     return pronto(`“${nome}” passa de US$ ${fato.bilhoes} ${fato.bilhoes > 1 ? 'bilhões' : 'bilhão'}`, 'Bilheteria mundial');
   }
   if (tipo === 'elenco') {

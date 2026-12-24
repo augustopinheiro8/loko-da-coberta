@@ -10,7 +10,17 @@ const DIAS_SEM_REPETIR = 30; // obras e listas; com 60, a base acaba em 5 semana
 const DIAS_SEM_REPETIR_TEMA = 60; // coleções, parecidas e mais vistos
 const DIAS_SEM_REPETIR_CATEGORIA = 5;
 const MAX_PECAS = 5; // por dia, contando o feed
+const ESTREIAS_COM_SLIDE = 8; // o Instagram aceita 10 imagens: capa, 8 estreias e o último slide
 const MAX_SINOPSE = 200; // cerca de 30 palavras por card (spec, seção 6)
+// Só as primeiras frases inteiras que cabem; null se nem a primeira cabe
+const resumir = sin => {
+  let r = '';
+  for (const f of (sin || '').split(/(?<!\b(?:Srs?|Sras?|Drs?|Dras?|Jr|St|\p{Lu})\.)(?<=[.!?…]["”]?) +(?=["“]?\p{Lu})/u)) {
+    if ((r + ' ' + f).trim().length > MAX_SINOPSE) break;
+    r = (r + ' ' + f).trim();
+  }
+  return r || null;
+};
 const CREDITO = 'Fontes: TMDB, IMDb e JustWatch.';
 const SITE = 'Mais dicas: lokodacoberta.com.br';
 
@@ -186,18 +196,21 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
 
   // Estreias de outra semana (busca do dia falhou e ficou a antiga) não saem: fail closed
   const est = dados.vitrine.estreias && hoje >= dados.vitrine.estreias.de && hoje <= dados.vitrine.estreias.ate ? dados.vitrine.estreias : null;
-  const estreias = est ? [...(est.movie || []).map(e => ({ ...e, tipo: 'movie' })), ...(est.tv || []).map(e => ({ ...e, tipo: 'tv' }))]
-    .filter(e => e.b && e.sin && e.sin.length <= MAX_SINOPSE).sort((x, y) => x.data.localeCompare(y.data)) : [];
+  const porData = (x, y) => x.data.localeCompare(y.data);
+  // Cada lista já vem da mais popular para a menos: o lugar nela decide quem ganha slide próprio
+  const todasEstreias = est ? ['movie', 'tv'].flatMap(tipo => (est[tipo] || []).map((e, i) => ({ ...e, sin: resumir(e.sin), tipo, i }))).sort((x, y) => x.i - y.i) : [];
+  const estreias = todasEstreias.filter(e => e.b && e.sin).slice(0, ESTREIAS_COM_SLIDE).sort(porData);
+  const outrasEstreias = todasEstreias.filter(e => !estreias.includes(e)).sort(porData);
 
   function feedEstreias() {
     if (estreias.length < 3) return null;
-    const es = estreias.slice(0, 5);
+    const es = estreias;
     const titulo = `Estreias da semana`;
     return {
       formato: 'estreias', obras: es.map(e => `${e.tipo}/${e.id}`),
-      legenda: [titulo, '', ...es.map((e, i) => `${i + 1}. ${e.t}, ${e.data.slice(8, 10)}/${e.data.slice(5, 7)}, ${e.onde}`), '', SITE, CREDITO].join('\n'),
+      legenda: [titulo, '', ...[...es, ...outrasEstreias].map((e, i) => `${i + 1}. ${e.t}, ${e.data.slice(8, 10)}/${e.data.slice(5, 7)}, ${e.onde}`), '', SITE, CREDITO].join('\n'),
       slides: [{ modelo: 'capaEstreias', args: { de: est.de, ate: est.ate, imagem: cena(es[0].b) } },
-        ...es.map(e => ({ modelo: 'itemEstreia', args: { e, imagem: cena(e.b) } })), { modelo: 'fechamento', args: {} }],
+        ...es.map(e => ({ modelo: 'itemEstreia', args: { e, imagem: cena(e.b) } })), outrasEstreias.length ? { modelo: 'restoEstreias', args: { itens: outrasEstreias } } : { modelo: 'fechamento', args: {} }],
     };
   }
 

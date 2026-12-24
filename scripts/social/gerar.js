@@ -143,6 +143,10 @@ async function main() {
   const certo = (tipo, lista) => lista.map(o => ({ ...o, title: titulos[`${tipo}/${o.tmdb_id}`] || o.title }));
   const dados = { filmes: certo('movie', ler('filmes')), series: certo('tv', ler('series')), midia: ler('midia'), vitrine: ler('vitrine'), robo: ler('robo'),
     temas: require('../../social/temas.json'), colecoes: require('../../social/colecoes.json'), gostou: require('../../social/gostou.json'), vistos: require('../../social/vistos.json') };
+  // "Digital" = ontem o TMDB ainda não sabia o serviço; no dia do card já pode saber
+  await Promise.all((dados.vitrine.estreias?.movie || []).filter(e => e.onde === 'Digital').map(async e => {
+    try { e.onde = plataforma(null, (await tmdb(`/movie/${e.id}/watch/providers`)).results?.BR) || 'Digital'; } catch { /* fica Digital */ }
+  }));
   const historico = lerSeHouver('posts', { obras: {}, listas: {} });
   const pasta = path.join(__dirname, '..', '..', 'social', 'saida', dia);
   const nav = await abrirChrome();
