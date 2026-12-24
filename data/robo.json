@@ -1,5 +1,10 @@
 {
- "atualizado_em": "2026-12-23",
- "pendentes": {},
+ "atualizado_em": "2026-12-24",
+ "pendentes": {
+  "tv/62560": {
+   "valor": "Universal+",
+   "desde": "2026-12-24"
+  }
+ },
  "trocas": []
 }

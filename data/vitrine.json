@@ -11,31 +11,39 @@
   "Mercado Play": "/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png"
  },
  "dicas": {
-  "desde": "2026-12-17",
+  "desde": "2026-12-24",
   "movie": [
-   96721,
-   439079,
-   245891,
-   380
+   1949,
+   411088,
+   13008,
+   332562
   ],
   "tv": [
-   87108,
-   71712,
-   8592,
-   64513
+   65494,
+   154385,
+   97546,
+   85526
   ],
   "usadas": {
    "movie": [
     96721,
     439079,
     245891,
-    380
+    380,
+    1949,
+    411088,
+    13008,
+    332562
    ],
    "tv": [
     87108,
     71712,
     8592,
-    64513
+    64513,
+    65494,
+    154385,
+    97546,
+    85526
    ]
   }
  },
@@ -50,14 +58,107 @@
      "Thriller",
      "Comédia"
     ],
-    "p": "/a4iq22ikbcICABQEvPbbABvI5Rf.jpg",
-    "b": "/kfbJCBrhrC7eoFVyx0npbvMD9So.jpg",
+    "p": "/yVqtzYkxx8EDEZql4JfBUzCcejq.jpg",
+    "b": "/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
     "sin": "Oito anos após os eventos de “Era uma vez em… Hollywood”, Cliff Booth navega pelo sistema de estúdio em seu novo papel como um arrumador.",
     "yt": "uCDRRKs3Ji0",
     "fala": "pt",
     "data": "2026-12-23",
-    "onde": "Digital",
+    "onde": "Netflix",
     "dur": 141
+   },
+   {
+    "id": 1620334,
+    "t": "Dando o Troco",
+    "gen": [
+     "Comédia",
+     "Thriller"
+    ],
+    "p": "/7RnXB04o8NfDJZ2ShyWuncGIpvQ.jpg",
+    "b": "/9yYJleNiTZYsdFkHh9pV1EK3DhO.jpg",
+    "sin": "Uma esposa forma uma aliança com a ex-amante do marido, transformando a vingança de ambas em uma jornada caótica e comovente rumo à amizade e à autoaceitação.",
+    "data": "2026-12-23",
+    "onde": "Netflix",
+    "dur": 97
+   },
+   {
+    "id": 791523,
+    "t": "O Bosque Selvagem",
+    "gen": [
+     "Animação",
+     "Fantasia"
+    ],
+    "p": "/mcuUYNWGJHPEaRumOlgSZCzMRPc.jpg",
+    "b": "/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
+    "sin": "A determinada adolescente Prue McKeel embarca em uma missão desesperada de resgate depois que seu irmão caçula é sequestrado por um bando de corvos. Acompanhada por seu colega de classe desajeitado, mas leal, Curtis Mehlberg, Prue navega por um mundo habitado por animais falantes, bandidos e figuras poderosas movidas pela dor e pela ambição. À medida que a dupla é arrastada para um conflito que ameaça o equilíbrio da própria floresta, Prue precisa descobrir uma força e uma crença que jamais soube que possuía.",
+    "yt": "xD3LODkbIT4",
+    "fala": "dub",
+    "data": "2026-12-23",
+    "onde": "Claro tv+",
+    "dur": 130
+   },
+   {
+    "id": 1381273,
+    "t": "Tigre de Papel",
+    "gen": [
+     "Crime",
+     "Drama"
+    ],
+    "p": "/f6S1rwC1oGl2vlw15wiEC0V2Z6V.jpg",
+    "b": "/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+    "sin": "Tigre de Papel acompanha a história de dois irmãos em busca do sonho americano. Enquanto o engenheiro Irwin Pearl construiu uma família com Hester, Gary seguiu carreira na polícia. Quando Gary apresenta ao irmão uma oportunidade de negócio boa demais para ser verdade, os dois se envolvem com o perigoso mundo da máfia russa, e os laços familiares começam a se romper, com consequências que mudam suas vidas para sempre.",
+    "yt": "ALyvcGi7lnE",
+    "fala": "leg",
+    "data": "2026-12-25",
+    "onde": "Cinema",
+    "dur": 115
+   },
+   {
+    "id": 858035,
+    "t": "Klara e o Sol",
+    "gen": [
+     "Ficção científica",
+     "Drama"
+    ],
+    "p": "/8wRXqNTdKx2pkbijp35liBQ50Ml.jpg",
+    "b": "/hvOwnZAskObHN3jAffyXV1X1rg2.jpg",
+    "sin": "Klara é uma Amiga Artificial que deseja apenas encontrar o lar perfeito. Quando conhece Josie, ambas imediatamente percebem uma espécie de alma gêmea uma na outra. Josie tem uma relação conturbada com a mãe e ambas sofreram grandes perdas, mas a inocência e a lealdade inabalável de Klara começam a curar a família e a trazer luz ao mundo complicado de Josie.",
+    "yt": "KeeH5hwNLe8",
+    "fala": "pt",
+    "data": "2026-12-22",
+    "onde": "Claro tv+",
+    "dur": 95
+   },
+   {
+    "id": 1487852,
+    "t": "Marcha das Onças",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/xm2uT07hbJ0O0Gux2la3Ghj6tZs.jpg",
+    "b": "/hP2fwUHdm7AP64GU5lkn5BYsBsz.jpg",
+    "sin": "No Pantanal, a onça-pintada Patrícia precisa proteger sua família de ameaças naturais e humanas que colocam seu lar em risco neste documentário sobre a vida selvagem.",
+    "yt": "NH5wjVBFMqs",
+    "fala": "pt",
+    "data": "2026-12-22",
+    "onde": "Netflix",
+    "dur": 75
+   },
+   {
+    "id": 1742458,
+    "t": "Enclausurada",
+    "gen": [
+     "Thriller",
+     "Terror"
+    ],
+    "p": "/l6V0b3V7o6qmAGJiUnEeqbbcvPU.jpg",
+    "b": "/xQbHmeJdT95pSDMzP92CrvjceBh.jpg",
+    "sin": "Grávida e recém-viúva, Stella vai à casa da família do falecido marido. Mas, por trás da generosidade deles, há algo perturbador, e Stella precisa lutar pela vida enquanto enfrenta a perigosa obsessão dos familiares pelo bebê nascituro.",
+    "yt": "pKD5M0JAH3w",
+    "fala": "orig",
+    "data": "2026-12-23",
+    "onde": "Paramount+",
+    "dur": 93
    },
    {
     "id": 1827575,
@@ -73,97 +174,6 @@
     "data": "2026-12-21",
     "onde": "Netflix",
     "dur": 92
-   },
-   {
-    "id": 1487852,
-    "t": "Marcha das Onças",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/xm2uT07hbJ0O0Gux2la3Ghj6tZs.jpg",
-    "b": "/hP2fwUHdm7AP64GU5lkn5BYsBsz.jpg",
-    "sin": "No Pantanal, a onça-pintada Patrícia precisa proteger sua família de ameaças naturais e humanas que colocam seu lar em risco neste documentário sobre a vida selvagem.",
-    "yt": "NH5wjVBFMqs",
-    "fala": "pt",
-    "data": "2026-12-22",
-    "onde": "Digital",
-    "dur": 75
-   },
-   {
-    "id": 1341138,
-    "t": "Amigas Sem Filtro",
-    "gen": [
-     "Comédia"
-    ],
-    "p": "/kjYD7jrrkyrPo3ITTQFMjLH2OOI.jpg",
-    "b": "/ftFf9sfJq69xJ0AuiaIuDKBtfzg.jpg",
-    "sin": "Três amigas planejam um fim de semana de descanso em um spa de luxo, mas tudo sai do controle quando a integrante mais imprevisível do grupo aparece sem avisar. Entre massagens, bebidas e decisões duvidosas, o que era para ser uma escapada relaxante se transforma no fim de semana mais caótico e divertido de suas vidas.",
-    "yt": "5J0TsqQIV9k",
-    "fala": "dub",
-    "data": "2026-12-23",
-    "onde": "Digital",
-    "dur": 97
-   },
-   {
-    "id": 1742458,
-    "t": "Enclausurada",
-    "gen": [
-     "Thriller",
-     "Terror"
-    ],
-    "p": "/l6V0b3V7o6qmAGJiUnEeqbbcvPU.jpg",
-    "b": "/xQbHmeJdT95pSDMzP92CrvjceBh.jpg",
-    "sin": "Grávida e recém-viúva, Stella vai à casa da família do falecido marido. Mas, por trás da generosidade deles, há algo perturbador, e Stella precisa lutar pela vida enquanto enfrenta a perigosa obsessão dos familiares pelo bebê nascituro.",
-    "yt": "pKD5M0JAH3w",
-    "fala": "orig",
-    "data": "2026-12-23",
-    "onde": "Digital",
-    "dur": 93
-   },
-   {
-    "id": 1454680,
-    "t": "Victor, como Hugo",
-    "gen": [
-     "Drama",
-     "Comédia"
-    ],
-    "p": "/n9cEIvxhT5KVIUP8wIRqze08WEc.jpg",
-    "b": "/vmgg3BZ7xSTawLcm2ATg7telLpF.jpg",
-    "sin": "Inspirado por Victor Hugo, o ator Robert Zucchini carrega consigo uma doce melancolia quando não está no palco. Todas as noites, ele lota as salas de espetáculos, transmitindo seu amor pelas palavras. Até o dia em que reaparece sua filha, que ele não viu crescer… E se, pela primeira vez, amar fosse melhor do que admirar?",
-    "yt": "h651263waC0",
-    "fala": "leg",
-    "data": "2026-12-24",
-    "onde": "Cinema",
-    "dur": 88
-   },
-   {
-    "id": 1216052,
-    "t": "Oceânico",
-    "gen": [
-     "Drama",
-     "Thriller"
-    ],
-    "p": "/ApJjwvubKHDxWNh2PcCv2EO5yxQ.jpg",
-    "b": "/aO8aoLwov7WcZJfxaByeBZD0SHi.jpg",
-    "sin": "Adyr, uma brilhante cientista que trabalha em uma universidade pública no Rio de Janeiro, desenvolve pesquisas de ponta com psicodélicos para tratar o alcoolismo, a doença que matou seu marido. Quando ela se torna alvo de um grupo interessado em se apropriar de seu trabalho, Adyr precisa lutar para concluir sua pesquisa e para proteger sua vida e a de seu filho, Tom.",
-    "data": "2026-12-24",
-    "onde": "Cinema",
-    "dur": 95
-   },
-   {
-    "id": 1523898,
-    "t": "Se Eu Fosse Você 3",
-    "gen": [
-     "Comédia"
-    ],
-    "p": "/sudM1v7QIBplgYGexydNv7ZMLxr.jpg",
-    "b": "/1NtHLLXZHNilJ1d8st16ly0CTyW.jpg",
-    "sin": "Duas décadas depois da última troca de corpos, Cláudio e Helena vivem uma nova fase da vida ao lado da filha Bia, agora adulta e casada com Aquiles. Tudo parece em equilíbrio até que uma situação inesperada abala a dinâmica da família e coloca as relações à prova. Quando o raio parece cair mais uma vez no mesmo lugar, a família toda é levada a aprender a se colocar no lugar do outro, de um jeito bem literal.",
-    "yt": "Cmq9gsha7dU",
-    "fala": "pt",
-    "data": "2026-12-23",
-    "onde": "Digital",
-    "dur": 92
    }
   ],
   "tv": [
@@ -174,7 +184,7 @@
      "Ficção e fantasia",
      "Ação e aventura"
     ],
-    "p": "/t43BlBqDZFQD4Gs5PYLPG0azTXB.jpg",
+    "p": "/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
     "b": "/8wWi0uWbHlsp2L304PnRI4CgeHY.jpg",
     "sin": "Esta série explora todos os cantos do mundo mágico, levando as incríveis aventuras de Harry Potter para públicos novos e antigos.",
     "yt": "wYWggSuxwIo",
@@ -209,7 +219,7 @@
     "p": "/daxNuL1MW3rNYhq8OO10AjwEvT9.jpg",
     "b": "/oXzfnl28Bv4ynwRUIO1mCaJVfc9.jpg",
     "sin": "A empolgação toma conta do Colégio Night Raven com o próximo Torneio Intercasas de Disco-Mágico, e Leona Kingscholar, monitor da Casa Savanaclaw, está determinado a vencer a qualquer custo. Enquanto isso, uma série de acidentes misteriosos começa a atingir os estudantes. A pedido do grão-mago, Yu e Grim investigam o caso e acabam descobrindo uma verdade chocante.",
-    "data": "2026-12-22",
+    "data": "2026-12-23",
     "onde": "Disney+",
     "temp": 1
    },
