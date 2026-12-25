@@ -79,6 +79,19 @@ async function pecaHomenagem(h, { base, midia, logo }) {
   };
 }
 
+// Estreia grande, escrita e conferida por gente em social/homenagens.json (a entrada com `chave`)
+function pecaEstreia(h, logo) {
+  const cena = b => `https://image.tmdb.org/t/p/w1280${b}`;
+  return {
+    id: `estreia-${h.id}`, lugar: 'feed', formato: 'noticia-estreia', obras: [h.chave], combo: `noticia|${h.id}`,
+    legenda: [h.titulo, h.detalhe, '', '👉 MATÉRIA NO LINK DA BIO', '', `${h.final} Comente.`, '', `Fontes: TMDB, ${h.fontes.map(f => f[0]).join(', ')}.`].join('\n'),
+    materia: { slug: slug(h.titulo), dia: h.dia, grupo: 'series', tipo: 'estreia', titulo: h.titulo, detalhe: h.detalhe, texto: h.texto, chave: h.chave, nome: h.nome, sin: h.sin, b: h.capa, p: h.foto, yt: h.yt, fala: 'pt', fontes: h.fontes },
+    slides: [{ modelo: 'noticia', args: { titulo: h.titulo, detalhe: h.detalhe, rotulo: 'Estreia', imagem: cena(h.capa), plat: h.streaming, logo: logo(h.streaming) } },
+      ...h.slides.map(s => ({ modelo: 'itemNoticia', args: { ...s, imagem: cena(s.imagem) } })),
+      { modelo: 'fechoPersonagens', args: { final: h.final, pedido: 'Matéria no link da bio' } }],
+  };
+}
+
 async function main() {
   const nav = await abrirChrome();
   try { await gerar(nav); } finally { await nav.fechar(); }
@@ -103,7 +116,7 @@ async function gerar(nav) {
   if (homenagem) {
     const h = require('../../social/homenagens.json').find(x => x.id === homenagem);
     if (!h) throw new Error(`homenagem desconhecida: ${homenagem}`);
-    pecas = [await pecaHomenagem(h, ctx)];
+    pecas = [h.chave ? pecaEstreia(h, ctx.logo) : await pecaHomenagem(h, ctx)];
   } else if (premio) {
     const p = require('../../social/premiacoes.json').find(x => x.id === premio);
     if (!p) throw new Error(`premiação desconhecida: ${premio}`);
@@ -150,4 +163,5 @@ async function gerar(nav) {
   if (process.argv.includes('--salvar')) gravarNoticias(juntarNoticias(lerSeHouver('noticias', []), materias.reverse()));
 }
 
+module.exports = { pecaEstreia };
 if (require.main === module) main().catch(e => { console.error(`::error::${e.message}`); process.exitCode = 1; });

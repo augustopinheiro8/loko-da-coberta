@@ -15,9 +15,9 @@ on:
         options: ['', critics-2027, globo-2027, oscar-2027]
         default: ''
       homenagem:
-        description: Matéria e carrossel de homenagem (social/homenagens.json)
+        description: Matéria e carrossel escritos à mão, homenagem ou estreia (social/homenagens.json)
         type: choice
-        options: ['', clint-eastwood]
+        options: ['', clint-eastwood, harry-potter-estreia]
         default: ''
       postar:
         description: PUBLICA DE VERDADE no Instagram (a homenagem escolhida ou, sem escolha, os trailers novos)

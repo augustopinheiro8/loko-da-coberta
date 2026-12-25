@@ -38,3 +38,13 @@ test('páginas saem do index.html de verdade, com textos escapados', async () =>
   assert.ok(h.includes('content="https://image.tmdb.org/t/p/w1280/b.jpg"') && h.includes('href="/css/site.css"') && !h.includes('site.js'));
   assert.ok(criarPaginas({ molde, noticias: [], obras: new Map(), atualizado: null })['index.html'].includes('Ainda não há notícias'));
 });
+
+test('estreia escrita à mão: carrossel com o streaming informado e matéria com as mesmas fontes', () => {
+  const { pecaEstreia } = require('./gerar');
+  const h = require('../../social/homenagens.json').find(x => x.id === 'harry-potter-estreia');
+  const p = pecaEstreia(h, s => `logo-${s}`);
+  assert.equal(p.slides[0].args.logo, 'logo-HBO Max');
+  assert.ok(p.slides.length <= 10 && p.legenda.includes('MATÉRIA NO LINK DA BIO'));
+  const html = criarPaginas({ molde: fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8').replace(/\r\n/g, '\n'), noticias: [p.materia], obras: new Map(), atualizado: '2026-12-25' })[`${p.materia.slug}/index.html`];
+  assert.ok(html.includes(h.fontes[0][1]) && html.includes('Dados conferidos no TMDB') && !html.includes('gdeltproject'));
+});
