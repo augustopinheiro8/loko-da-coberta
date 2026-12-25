@@ -1,10 +1,13 @@
 {
- "atualizado_em": "2026-12-24",
- "pendentes": {
-  "tv/62560": {
-   "valor": "Universal+",
-   "desde": "2026-12-24"
+ "atualizado_em": "2026-12-25",
+ "pendentes": {},
+ "trocas": [
+  {
+   "chave": "tv/62560",
+   "title": "Mr. Robot",
+   "de": "Claro tv+",
+   "para": "Universal+",
+   "dia": "2026-12-25"
   }
- },
- "trocas": []
+ ]
 }

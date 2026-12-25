@@ -55,8 +55,8 @@
     "id": 1457866,
     "t": "As Novas Desventuras de Cliff Booth",
     "gen": [
-     "Thriller",
-     "Comédia"
+     "Comédia",
+     "Drama"
     ],
     "p": "/yVqtzYkxx8EDEZql4JfBUzCcejq.jpg",
     "b": "/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
@@ -65,7 +65,7 @@
     "fala": "pt",
     "data": "2026-12-23",
     "onde": "Netflix",
-    "dur": 141
+    "dur": 143
    },
    {
     "id": 1620334,
@@ -130,6 +130,22 @@
     "dur": 95
    },
    {
+    "id": 1395907,
+    "t": "Incompletos",
+    "gen": [
+     "Comédia",
+     "Romance"
+    ],
+    "p": "/fTFlwWm5ERq02NEc3QP4KeD4lFC.jpg",
+    "b": "/rfe521QoAHqZteElMuI0PSOQEIb.jpg",
+    "sin": "Imran Khan vive um jogador de críquete decadente que precisa treinar o novo namorado da futura ex-esposa, transformando cada partida em uma luta para reconquistar a família.",
+    "yt": "M2wxzsMf7Fw",
+    "fala": "orig",
+    "data": "2026-12-24",
+    "onde": "Netflix",
+    "dur": 119
+   },
+   {
     "id": 1487852,
     "t": "Marcha das Onças",
     "gen": [
@@ -159,40 +175,9 @@
     "data": "2026-12-23",
     "onde": "Paramount+",
     "dur": 93
-   },
-   {
-    "id": 1827575,
-    "t": "Untold: A Virada dos Giants",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/qqbOCSHJFP1nkW3wIrtZ9qjZKBn.jpg",
-    "b": "/xKfmRlZxkoXzgCIZKMMnGj5zPiO.jpg",
-    "sin": "Jogadores e técnicos do New York Giants relembram a turbulenta temporada de 2007 e a campanha que os levou a um dos Super Bowls mais inesquecíveis de todos.",
-    "yt": "z2GG7kWp5P8",
-    "fala": "orig",
-    "data": "2026-12-21",
-    "onde": "Netflix",
-    "dur": 92
    }
   ],
   "tv": [
-   {
-    "id": 224377,
-    "t": "Harry Potter",
-    "gen": [
-     "Ficção e fantasia",
-     "Ação e aventura"
-    ],
-    "p": "/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
-    "b": "/8wWi0uWbHlsp2L304PnRI4CgeHY.jpg",
-    "sin": "Esta série explora todos os cantos do mundo mágico, levando as incríveis aventuras de Harry Potter para públicos novos e antigos.",
-    "yt": "wYWggSuxwIo",
-    "fala": "leg",
-    "data": "2026-12-25",
-    "onde": "HBO Max",
-    "temp": 1
-   },
    {
     "id": 82596,
     "t": "Emily em Paris",
@@ -201,13 +186,29 @@
      "Comédia"
     ],
     "p": "/m1IoMBaQaYQPCRIpsH60XXxx7Vl.jpg",
-    "b": "/jXTZaHarR9TZiMoQwiQWsGYXqnS.jpg",
+    "b": "/xkKIruOg4NoADdPjJJrvfiJHRdZ.jpg",
     "sin": "Novas paixões, novas roupas... Nova Emily? Uma impetuosa especialista em marketing conquista o emprego dos sonhos em Paris, ganhando independência na vida e no amor.",
     "yt": "d1sP0QTYWUo",
     "fala": "pt",
     "data": "2026-12-24",
     "onde": "Netflix",
     "temp": 6
+   },
+   {
+    "id": 224377,
+    "t": "Harry Potter",
+    "gen": [
+     "Ficção e fantasia",
+     "Ação e aventura"
+    ],
+    "p": "/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
+    "b": "/zxem83ZjhpssvmTTD81bl3bvTRW.jpg",
+    "sin": "Esta série explora todos os cantos do mundo mágico, levando as incríveis aventuras de Harry Potter para públicos novos e antigos.",
+    "yt": "wYWggSuxwIo",
+    "fala": "leg",
+    "data": "2026-12-25",
+    "onde": "HBO Max",
+    "temp": 1
    },
    {
     "id": 342075,
