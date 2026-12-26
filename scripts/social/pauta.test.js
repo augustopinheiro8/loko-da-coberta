@@ -153,6 +153,15 @@ test('embate: um dia da mesma categoria, no outro de categorias diferentes', () 
   });
   assert.deepStrictEqual(iguais.sort(), [false, true]);
 });
+test('embate só cruza filme com filme e série com série', () => {
+  const cats = [{ cat: 'guerra', catLabel: 'Guerra' }, { cat: 'drama', catLabel: 'Drama' }];
+  const d = base({ filmes: Array.from({ length: 16 }, (_, i) => f(cats[i % 2])), series: Array.from({ length: 16 }, (_, i) => s(cats[i % 2])) });
+  for (let i = 0; i < 28; i++) {
+    const dia = new Date(Date.parse('2026-12-21') + i * 864e5).toISOString().slice(0, 10);
+    const [a, b] = pautaDoDia(d, dia, vazio).find(x => x.formato === 'embate').slides[0].args.lados;
+    assert.strictEqual(a.tipo, b.tipo, dia);
+  }
+});
 test('documentário não entra em embate', () => {
   const d = base({ filmes: [f(), ...Array.from({ length: 12 }, () => f({ cat: 'documentarios', catLabel: 'Documentários' }))], series: [] });
   for (const dia of ['2026-12-21', '2026-12-22']) assert.ok(!pautaDoDia(d, dia, vazio).some(x => x.formato === 'embate'));

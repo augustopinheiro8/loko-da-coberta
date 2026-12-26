@@ -215,13 +215,13 @@ function pautaDoDia(dados, hoje, historico = { obras: {}, listas: {} }, opcoes =
   }
 
   // Sem documentários: muitos são de crimes reais, e "qual você assiste primeiro?" não cabe.
-  // Dia par: mesma categoria. Dia ímpar: duas obras de categorias diferentes. Filme e série podem se enfrentar.
+  // Dia par: mesma categoria. Dia ímpar: duas obras de categorias diferentes. Sempre filme com filme ou série com série.
   function embate() {
     const sorte = c => createHash('sha256').update(hoje + c.chave).digest('hex');
     const pool = livres(MINIMO_DICA).filter(c => c.obra.cat !== 'documentarios').map(c => ({ ...c, sorte: sorte(c) })).sort((x, y) => x.sorte.localeCompare(y.sorte));
     const mesma = giro % 2 === 0;
     for (const a of pool) {
-      const b = pool.find(c => c !== a && c.obra.title !== a.obra.title && (categoria(c.obra.cat) === categoria(a.obra.cat)) === mesma);
+      const b = pool.find(c => c !== a && c.tipo === a.tipo && c.obra.title !== a.obra.title && (categoria(c.obra.cat) === categoria(a.obra.cat)) === mesma);
       if (b) return [a, b];
     }
     return null;
