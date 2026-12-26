@@ -8,7 +8,7 @@
 {"key":"comedia","label":"Comédia","accent":"#fbbf24","count":25,"avg":8.16},
 {"key":"miniseries","label":"Minisséries","accent":"#c4b5fd","count":19,"avg":8.28},
 {"key":"misterio","label":"Mistério","accent":"#a5b4fc","count":9,"avg":8.29},
-{"key":"ficcao","label":"Ficção","accent":"#67e8f9","count":14,"avg":7.94},
+{"key":"ficcao","label":"Ficção","accent":"#67e8f9","count":15,"avg":7.94},
 {"key":"politica","label":"Política","accent":"#93c5fd","count":6,"avg":8.43},
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":8.33},
 {"key":"assassinos","label":"Assassinos","accent":"#f87171","count":7,"avg":8.4},
