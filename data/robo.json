@@ -1,6 +1,11 @@
 {
- "atualizado_em": "2026-12-25",
- "pendentes": {},
+ "atualizado_em": "2026-12-26",
+ "pendentes": {
+  "movie/16995": {
+   "valor": "Claro tv+",
+   "desde": "2026-12-26"
+  }
+ },
  "trocas": [
   {
    "chave": "tv/62560",
