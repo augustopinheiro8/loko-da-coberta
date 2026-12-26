@@ -21,7 +21,7 @@
 ],
 "filmes": [
 {"key":"crimes","label":"Crimes","accent":"#7dd3fc","count":19,"avg":7.78},
-{"key":"drama","label":"Drama","accent":"#c084fc","count":67,"avg":7.85},
+{"key":"drama","label":"Drama","accent":"#c084fc","count":68,"avg":7.84},
 {"key":"advogados","label":"Advogados","accent":"#eab676","count":10,"avg":7.4},
 {"key":"espionagem","label":"Espionagem","accent":"#fb7185","count":8,"avg":7.45},
 {"key":"apocalíptica","label":"Apocalíptica","accent":"#fb923c","count":4,"avg":7.27},
