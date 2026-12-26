@@ -11,7 +11,7 @@
 {"key":"ficcao","label":"Ficção","accent":"#67e8f9","count":14,"avg":7.94},
 {"key":"politica","label":"Política","accent":"#93c5fd","count":6,"avg":8.43},
 {"key":"medieval","label":"Medieval","accent":"#e3a008","count":10,"avg":8.33},
-{"key":"assassinos","label":"Assassinos","accent":"#f87171","count":6,"avg":8.3},
+{"key":"assassinos","label":"Assassinos","accent":"#f87171","count":7,"avg":8.4},
 {"key":"policial","label":"Policial","accent":"#7dd3fc","count":12,"avg":8.3},
 {"key":"mafia","label":"Máfia/Gângsteres","accent":"#fca5a5","count":10,"avg":8.45},
 {"key":"animes","label":"Animes","accent":"#f47521","count":30,"avg":8.36},
