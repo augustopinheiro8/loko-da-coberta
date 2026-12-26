@@ -52,6 +52,20 @@
   "ate": "2026-12-27",
   "movie": [
    {
+    "id": 1620334,
+    "t": "Dando o Troco",
+    "gen": [
+     "Comédia",
+     "Thriller"
+    ],
+    "p": "/7RnXB04o8NfDJZ2ShyWuncGIpvQ.jpg",
+    "b": "/9yYJleNiTZYsdFkHh9pV1EK3DhO.jpg",
+    "sin": "Uma esposa forma uma aliança com a ex-amante do marido, transformando a vingança de ambas em uma jornada caótica e comovente rumo à amizade e à autoaceitação.",
+    "data": "2026-12-23",
+    "onde": "Netflix",
+    "dur": 97
+   },
+   {
     "id": 1457866,
     "t": "As Novas Desventuras de Cliff Booth",
     "gen": [
@@ -66,20 +80,6 @@
     "data": "2026-12-23",
     "onde": "Netflix",
     "dur": 143
-   },
-   {
-    "id": 1620334,
-    "t": "Dando o Troco",
-    "gen": [
-     "Comédia",
-     "Thriller"
-    ],
-    "p": "/7RnXB04o8NfDJZ2ShyWuncGIpvQ.jpg",
-    "b": "/9yYJleNiTZYsdFkHh9pV1EK3DhO.jpg",
-    "sin": "Uma esposa forma uma aliança com a ex-amante do marido, transformando a vingança de ambas em uma jornada caótica e comovente rumo à amizade e à autoaceitação.",
-    "data": "2026-12-23",
-    "onde": "Netflix",
-    "dur": 97
    },
    {
     "id": 791523,
@@ -112,6 +112,22 @@
     "data": "2026-12-25",
     "onde": "Cinema",
     "dur": 115
+   },
+   {
+    "id": 1579433,
+    "t": "Missão Cruzada 2",
+    "gen": [
+     "Ação",
+     "Comédia"
+    ],
+    "p": "/kT3ntrq5aQib0T8MxSLAgvEHimA.jpg",
+    "b": "/hzEDpvrYkhSzNhT6Y51JoHMUUjV.jpg",
+    "sin": "Bem quando a vida volta ao normal, um ex-agente que virou dono de casa e sua esposa detetive recebem uma missão secreta: recuperar um tesouro perdido da dinastia Joseon.",
+    "yt": "ASYnTTkv2Qc",
+    "fala": "pt",
+    "data": "2026-12-25",
+    "onde": "Netflix",
+    "dur": 113
    },
    {
     "id": 858035,
@@ -159,25 +175,25 @@
     "data": "2026-12-22",
     "onde": "Netflix",
     "dur": 75
-   },
-   {
-    "id": 1742458,
-    "t": "Enclausurada",
-    "gen": [
-     "Thriller",
-     "Terror"
-    ],
-    "p": "/l6V0b3V7o6qmAGJiUnEeqbbcvPU.jpg",
-    "b": "/xQbHmeJdT95pSDMzP92CrvjceBh.jpg",
-    "sin": "Grávida e recém-viúva, Stella vai à casa da família do falecido marido. Mas, por trás da generosidade deles, há algo perturbador, e Stella precisa lutar pela vida enquanto enfrenta a perigosa obsessão dos familiares pelo bebê nascituro.",
-    "yt": "pKD5M0JAH3w",
-    "fala": "orig",
-    "data": "2026-12-23",
-    "onde": "Paramount+",
-    "dur": 93
    }
   ],
   "tv": [
+   {
+    "id": 224377,
+    "t": "Harry Potter",
+    "gen": [
+     "Ficção e fantasia",
+     "Ação e aventura"
+    ],
+    "p": "/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
+    "b": "/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
+    "sin": "Harry Potter não tem nada de especial. Ou pelo menos é o que sua tia Petúnia lhe diz. Mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura. Contudo, por trás dos muros encantados de Hogwarts, escondem-se segredos sombrios. Harry precisa encontrar a coragem para provar seu valor contra o maior bruxo das trevas de todos os tempos.",
+    "yt": "wYWggSuxwIo",
+    "fala": "leg",
+    "data": "2026-12-25",
+    "onde": "HBO Max",
+    "temp": 1
+   },
    {
     "id": 82596,
     "t": "Emily em Paris",
@@ -193,22 +209,6 @@
     "data": "2026-12-24",
     "onde": "Netflix",
     "temp": 6
-   },
-   {
-    "id": 224377,
-    "t": "Harry Potter",
-    "gen": [
-     "Ficção e fantasia",
-     "Ação e aventura"
-    ],
-    "p": "/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
-    "b": "/4WrLddWsFsP0S7PjCb6HKVjuZTu.jpg",
-    "sin": "Harry Potter não tem nada de especial. Ou pelo menos é o que sua tia Petúnia lhe diz. Mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura. Contudo, por trás dos muros encantados de Hogwarts, escondem-se segredos sombrios. Harry precisa encontrar a coragem para provar seu valor contra o maior bruxo das trevas de todos os tempos.",
-    "yt": "wYWggSuxwIo",
-    "fala": "leg",
-    "data": "2026-12-25",
-    "onde": "HBO Max",
-    "temp": 1
    },
    {
     "id": 342075,
@@ -239,6 +239,20 @@
     "data": "2026-12-27",
     "onde": "Netflix",
     "temp": 2
+   },
+   {
+    "id": 346893,
+    "t": "GROTESQQQUE",
+    "gen": [
+     "Ficção e fantasia",
+     "Animação"
+    ],
+    "p": "/spCJeW1IVXWZZrTGi7k3a2Of1Jj.jpg",
+    "b": "/lJbRlE2E0L0f3dzN6fJjy1YSSi8.jpg",
+    "sin": "Uma garota que mata aula se envolve em uma batalha mortal só de garotas e se alia a uma aliada misteriosa e poderosa para desvendar segredos sombrios.",
+    "data": "2026-12-25",
+    "onde": "Netflix",
+    "temp": 1
    }
   ]
  }
