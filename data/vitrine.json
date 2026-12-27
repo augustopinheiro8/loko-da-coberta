@@ -1,14 +1,14 @@
 {
  "logos": {
-  "Netflix": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
-  "Prime Video": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-  "Apple TV+": "/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
-  "Disney+": "/5eZ872CghnHFLB1j8grszbrx0dx.png",
-  "Paramount+": "/pkx3klJlwW5JdtaulvDx6hDNtch.png",
-  "HBO Max": "/skypuy7SXuugIQeYg0IglmzoKaS.png",
-  "Globoplay": "/9A6Oxd3F7iXm7mds7CxYOBicojs.png",
-  "Crunchyroll": "/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png",
-  "Mercado Play": "/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png"
+  "Netflix": "/gkBLKY6aHLKHmlyUlZW21l6hW4X.png",
+  "Prime Video": "/hZcSuXWwGHuXFqlxbDa4Vg4ry3S.png",
+  "Apple TV+": "/aeDW7YrusPzEnc2KJIptzfdxR4F.png",
+  "Disney+": "/iLCmLLMD70OxdD9URgc9pHUpwV.png",
+  "Paramount+": "/vwr41qF1boRccLUnglH9c5tO12R.png",
+  "HBO Max": "/726xnvmkuvv7jkz1byAdffROEX4.png",
+  "Globoplay": "/4CX06LjvgfYkdc78J2uCTK9MT9g.png",
+  "Crunchyroll": "/9TI3yfZq3DrTtLFKD7nNULgOLCf.png",
+  "Mercado Play": "/qZ2joOLvpigsdDmqJArS1pt7YxU.png"
  },
  "dicas": {
   "desde": "2026-12-24",
@@ -70,7 +70,7 @@
     "t": "As Novas Desventuras de Cliff Booth",
     "gen": [
      "Comédia",
-     "Drama"
+     "Crime"
     ],
     "p": "/yVqtzYkxx8EDEZql4JfBUzCcejq.jpg",
     "b": "/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
@@ -98,22 +98,6 @@
     "dur": 130
    },
    {
-    "id": 1381273,
-    "t": "Tigre de Papel",
-    "gen": [
-     "Crime",
-     "Drama"
-    ],
-    "p": "/f6S1rwC1oGl2vlw15wiEC0V2Z6V.jpg",
-    "b": "/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-    "sin": "Tigre de Papel acompanha a história de dois irmãos em busca do sonho americano. Enquanto o engenheiro Irwin Pearl construiu uma família com Hester, Gary seguiu carreira na polícia. Quando Gary apresenta ao irmão uma oportunidade de negócio boa demais para ser verdade, os dois se envolvem com o perigoso mundo da máfia russa, e os laços familiares começam a se romper, com consequências que mudam suas vidas para sempre.",
-    "yt": "ALyvcGi7lnE",
-    "fala": "leg",
-    "data": "2026-12-25",
-    "onde": "Cinema",
-    "dur": 115
-   },
-   {
     "id": 1579433,
     "t": "Missão Cruzada 2",
     "gen": [
@@ -130,20 +114,20 @@
     "dur": 113
    },
    {
-    "id": 858035,
-    "t": "Klara e o Sol",
+    "id": 1381273,
+    "t": "Tigre de Papel",
     "gen": [
-     "Ficção científica",
+     "Crime",
      "Drama"
     ],
-    "p": "/8wRXqNTdKx2pkbijp35liBQ50Ml.jpg",
-    "b": "/hvOwnZAskObHN3jAffyXV1X1rg2.jpg",
-    "sin": "Klara é uma Amiga Artificial que deseja apenas encontrar o lar perfeito. Quando conhece Josie, ambas imediatamente percebem uma espécie de alma gêmea uma na outra. Josie tem uma relação conturbada com a mãe e ambas sofreram grandes perdas, mas a inocência e a lealdade inabalável de Klara começam a curar a família e a trazer luz ao mundo complicado de Josie.",
-    "yt": "KeeH5hwNLe8",
-    "fala": "pt",
-    "data": "2026-12-22",
-    "onde": "Claro tv+",
-    "dur": 95
+    "p": "/f6S1rwC1oGl2vlw15wiEC0V2Z6V.jpg",
+    "b": "/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+    "sin": "Tigre de Papel acompanha a história de dois irmãos em busca do sonho americano. Enquanto o engenheiro Irwin Pearl construiu uma família com Hester, Gary seguiu carreira na polícia. Quando Gary apresenta ao irmão uma oportunidade de negócio boa demais para ser verdade, os dois se envolvem com o perigoso mundo da máfia russa, e os laços familiares começam a se romper, com consequências que mudam suas vidas para sempre.",
+    "yt": "ALyvcGi7lnE",
+    "fala": "leg",
+    "data": "2026-12-25",
+    "onde": "Cinema",
+    "dur": 115
    },
    {
     "id": 1395907,
@@ -162,19 +146,36 @@
     "dur": 119
    },
    {
-    "id": 1487852,
-    "t": "Marcha das Onças",
+    "id": 858035,
+    "t": "Klara e o Sol",
     "gen": [
-     "Documentário"
+     "Ficção científica",
+     "Drama"
     ],
-    "p": "/xm2uT07hbJ0O0Gux2la3Ghj6tZs.jpg",
-    "b": "/hP2fwUHdm7AP64GU5lkn5BYsBsz.jpg",
-    "sin": "No Pantanal, a onça-pintada Patrícia precisa proteger sua família de ameaças naturais e humanas que colocam seu lar em risco neste documentário sobre a vida selvagem.",
-    "yt": "NH5wjVBFMqs",
+    "p": "/8wRXqNTdKx2pkbijp35liBQ50Ml.jpg",
+    "b": "/hvOwnZAskObHN3jAffyXV1X1rg2.jpg",
+    "sin": "Klara é uma Amiga Artificial que deseja apenas encontrar o lar perfeito. Quando conhece Josie, ambas imediatamente percebem uma espécie de alma gêmea uma na outra. Josie tem uma relação conturbada com a mãe e ambas sofreram grandes perdas, mas a inocência e a lealdade inabalável de Klara começam a curar a família e a trazer luz ao mundo complicado de Josie.",
+    "yt": "KeeH5hwNLe8",
     "fala": "pt",
     "data": "2026-12-22",
-    "onde": "Netflix",
-    "dur": 75
+    "onde": "Claro tv+",
+    "dur": 95
+   },
+   {
+    "id": 1742458,
+    "t": "Enclausurada",
+    "gen": [
+     "Thriller",
+     "Terror"
+    ],
+    "p": "/l6V0b3V7o6qmAGJiUnEeqbbcvPU.jpg",
+    "b": "/xQbHmeJdT95pSDMzP92CrvjceBh.jpg",
+    "sin": "Grávida e recém-viúva, Stella vai à casa da família do falecido marido. Mas, por trás da generosidade deles, há algo perturbador, e Stella precisa lutar pela vida enquanto enfrenta a perigosa obsessão dos familiares pelo bebê nascituro.",
+    "yt": "pKD5M0JAH3w",
+    "fala": "orig",
+    "data": "2026-12-23",
+    "onde": "Paramount+",
+    "dur": 93
    }
   ],
   "tv": [
@@ -187,7 +188,7 @@
     ],
     "p": "/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
     "b": "/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
-    "sin": "Harry Potter não tem nada de especial. Ou pelo menos é o que sua tia Petúnia lhe diz. Mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura. Contudo, por trás dos muros encantados de Hogwarts, escondem-se segredos sombrios. Harry precisa encontrar a coragem para provar seu valor contra o maior bruxo das trevas de todos os tempos.",
+    "sin": "Harry Potter acha que não tem nada de especial, mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura.",
     "yt": "wYWggSuxwIo",
     "fala": "leg",
     "data": "2026-12-25",
@@ -239,20 +240,6 @@
     "data": "2026-12-27",
     "onde": "Netflix",
     "temp": 2
-   },
-   {
-    "id": 346893,
-    "t": "GROTESQQQUE",
-    "gen": [
-     "Ficção e fantasia",
-     "Animação"
-    ],
-    "p": "/spCJeW1IVXWZZrTGi7k3a2Of1Jj.jpg",
-    "b": "/lJbRlE2E0L0f3dzN6fJjy1YSSi8.jpg",
-    "sin": "Uma garota que mata aula se envolve em uma batalha mortal só de garotas e se alia a uma aliada misteriosa e poderosa para desvendar segredos sombrios.",
-    "data": "2026-12-25",
-    "onde": "Netflix",
-    "temp": 1
    }
   ]
  }
