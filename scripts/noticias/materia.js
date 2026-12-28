@@ -22,6 +22,7 @@ function frases(n, d, br) {
   const quando = serie ? prox && `${prox.season_number > 1 ? `A ${prox.season_number}ª temporada` : 'A série'} estreia em ${porExtenso(prox.air_date)}.`
     : br && (br > n.dia ? `O filme chega aos cinemas do Brasil em ${porExtenso(br)}.` : `O filme estreou nos cinemas do Brasil em ${porExtenso(br)}.`);
   const abre = {
+    materia: () => '',
     trailer: () => `O ${n.video?.type === 'Teaser' ? 'teaser' : 'trailer'} oficial ${n.temp > 1 ? `da ${n.temp}ª temporada ` : ''}de ${x} foi publicado em ${porExtenso(n.video.published_at.slice(0, 10))}.`,
     renovada: () => `${x} foi renovada e vai ter ${n.temp}ª temporada.${prox ? '' : ' A data de estreia ainda não foi confirmada.'}`,
     cancelada: () => `${x} foi cancelada e não vai ter nova temporada. Ao todo, foram ${d.number_of_seasons} ${d.number_of_seasons > 1 ? 'temporadas' : 'temporada'} e ${d.number_of_episodes} episódios.`,

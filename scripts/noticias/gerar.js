@@ -160,7 +160,10 @@ async function gerar(nav) {
     console.log(`${problemas.length ? 'PULADA' : 'OK    '} ${p.fontes || ''} ${p.legenda?.split('\n')[0] || ''} ${problemas.join('; ')}`);
   }
   fs.writeFileSync(path.join(pasta, 'relatorio.json'), JSON.stringify(relatorio, null, 1) + '\n');
-  if (process.argv.includes('--salvar')) gravarNoticias(juntarNoticias(lerSeHouver('noticias', []), materias.reverse()));
+  if (process.argv.includes('--salvar')) {
+    const antigas = lerSeHouver('noticias', []), temMateria = m => m.tipo !== 'trailer' && antigas.some(a => a.tipo === 'materia' && a.chave && a.chave === m.chave && Date.parse(m.dia) - Date.parse(a.dia) < 5 * 864e5);
+    gravarNoticias(juntarNoticias(antigas, materias.reverse().filter(m => !temMateria(m))));
+  }
 }
 
 module.exports = { pecaEstreia };

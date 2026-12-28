@@ -33,7 +33,7 @@ function criarPaginas({ molde, noticias, obras, atualizado }) {
     titulo: 'Notícias', descricao: 'Trailers, estreias, renovações e premiações de filmes, séries e animes.', endereco: '/noticias/', extra: 'Filmes, séries, animes e premiações',
     main: !capa ? '<div class="container vazio"><p>Ainda não há notícias por aqui.</p><a class="bt" href="/">Voltar ao início</a></div>'
       : `<div class="container noticias">${grupos.length < 2 ? '<div class="filtros"></div>' : `<div class="filtros"><div class="seg" role="group" aria-label="Assunto"><button data-t="" aria-pressed="true">Tudo</button>${grupos.map(g => `<button data-t="${g}" aria-pressed="false">${GRUPOS[g]}</button>`).join('')}</div></div>`}
-<article class="lead" data-g="${capa.grupo}"><img src="${img(capa.b, 1280)}" alt="" fetchpriority="high" width="1280" height="720"><div><h2><a href="/noticias/${capa.slug}/">${esc(capa.titulo)}</a></h2><p>${esc(capa.texto[0])}</p><p class="fatos"><b>${GRUPOS[capa.grupo]}</b><span>${porExtenso(capa.dia)}</span></p></div></article>
+<article class="lead" data-g="${capa.grupo}"><img src="${img(capa.b, 1280)}" alt="" fetchpriority="high" width="1280" height="720"><div><h2><a href="/noticias/${capa.slug}/">${esc(capa.titulo)}</a></h2><p>${esc(capa.linha || capa.texto[0])}</p><p class="fatos"><b>${GRUPOS[capa.grupo]}</b><span>${porExtenso(capa.dia)}</span></p></div></article>
 <div class="oito">${resto.map(cartaoNoticia).join('')}</div></div>`,
   });
 
@@ -43,7 +43,7 @@ function criarPaginas({ molde, noticias, obras, atualizado }) {
       : `<div class="video"><img src="${img(n.b, 1280)}" alt="" fetchpriority="high" width="1280" height="720"></div>`;
     const lista = (n.lista || []).map(([c, q]) => [c, q, obras.get(c)]).filter(([, , x]) => x);
     pecas[`${n.slug}/index.html`] = pagina({
-      titulo: n.titulo, descricao: n.texto.join(' '), endereco: `/noticias/${n.slug}/`, imagem: img(n.b, 1280), extra: `${GRUPOS[n.grupo]}, ${porExtenso(n.dia)}`,
+      titulo: n.titulo, descricao: n.linha || n.texto.join(' '), endereco: `/noticias/${n.slug}/`, imagem: img(n.b, 1280), extra: `${GRUPOS[n.grupo]}, ${porExtenso(n.dia)}`,
       main: `<article class="container materia${n.p ? '' : ' larga'}"><div>${quadro}<div class="corpo">${n.texto.map(t => `<p>${esc(t)}</p>`).join('')}${n.sin ? `<h2>Do que se trata</h2><p>${esc(n.sin)}</p>` : ''}
 ${zap(n.titulo, `${SITE}/noticias/${n.slug}/`)}
 <p class="origem">Fontes: ${n.fontes.map(([s, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s)}</a>`).join(', ')}${n.lista ? '' : n.tipo === 'estreia' ? '. Dados conferidos no TMDB' : '. Manchetes reunidas pelo <a href="https://www.gdeltproject.org" target="_blank" rel="noopener">GDELT</a>, dados conferidos no TMDB'}.</p></div></div>

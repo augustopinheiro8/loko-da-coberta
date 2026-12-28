@@ -2,6 +2,7 @@ name: Notícias
 
 # Escolhe as notícias, salva as matérias em data/noticias.json e atualiza o site.
 # Trailer novo vai para o Instagram (no máximo 2 por dia, com PUBLICAR = sim); os outros cards ficam na página da rodada.
+# Matérias escritas pelos agentes (scripts/noticias/agentes): no máximo 2 por dia, com MATERIAS = sim. Falhou, o resto da rodada segue.
 # Homenagem só vai com "postar" marcado.
 on:
   schedule:
@@ -23,6 +24,10 @@ on:
         description: PUBLICA DE VERDADE no Instagram (a homenagem escolhida ou, sem escolha, os trailers novos)
         type: boolean
         default: false
+      testar_materias:
+        description: Testa os agentes das matérias e mostra o texto aqui, sem publicar
+        type: boolean
+        default: false
 
 # O mesmo grupo da rodada Social: as duas gravam data/posts.json e não podem rodar juntas
 concurrency:
@@ -36,7 +41,7 @@ permissions:
 jobs:
   noticias:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     env:
       PREMIO: ${{ inputs.premio }}
       HOMENAGEM: ${{ inputs.homenagem }}
@@ -47,7 +52,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: node --test scripts/noticias/*.test.js
+      - run: node --test scripts/noticias/*.test.js scripts/noticias/agentes/*.test.js
       - name: Escolher as notícias e gerar os cards
         shell: bash # com pipefail
         env:
@@ -61,6 +66,19 @@ jobs:
           path: social/saida/noticias/
           retention-days: 14
           if-no-files-found: ignore
+      - name: Escrever as matérias do dia
+        if: ${{ inputs.testar_materias || (github.event_name == 'schedule' && vars.MATERIAS == 'sim') }}
+        continue-on-error: true
+        timeout-minutes: 22
+        shell: bash # com pipefail
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SALVAR: ${{ !inputs.testar_materias && '--salvar' || '' }}
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::warning::Falta o segredo CLAUDE_CODE_OAUTH_TOKEN"; exit 0; }
+          curl -fsSL https://claude.ai/install.sh | bash -s 2.1.337
+          node scripts/noticias/agentes/diario.js $SALVAR | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Salvar as matérias e atualizar o site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,11 +87,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/noticias.json
+          git diff --cached --quiet && NOVAS= || NOVAS="Notícias novas"
+          [ ! -f data/pautas.json ] || git add data/pautas.json
           git diff --cached --quiet && { echo "Nenhuma notícia nova"; exit 0; }
-          git commit -m "Notícias novas"
+          git commit -m "${NOVAS:-Fila das notícias}"
           for i in 1 2 3; do
             # Commit do robô não dispara a rodada Site sozinho
-            if git pull --rebase && git push; then gh workflow run site.yml --ref main -f so_publicar=true; exit; fi
+            if git pull --rebase && git push; then [ -z "$NOVAS" ] || gh workflow run site.yml --ref main -f so_publicar=true; exit; fi
             sleep 10
           done
           exit 1
