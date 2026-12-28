@@ -1,6 +1,59 @@
 {
- "atualizado_em": "2026-12-27",
- "pendentes": {},
+ "atualizado_em": "2026-12-28",
+ "pendentes": {
+  "tv/60622": {
+   "valor": "Prime Video",
+   "desde": "2026-12-28"
+  },
+  "movie/6977": {
+   "valor": "Mercado Play",
+   "desde": "2026-12-28"
+  },
+  "movie/72190": {
+   "valor": "Paramount+",
+   "desde": "2026-12-28"
+  },
+  "movie/38365": {
+   "valor": "Prime Video",
+   "desde": "2026-12-28"
+  },
+  "movie/9522": {
+   "valor": "Saiu do catálogo dos streamings",
+   "desde": "2026-12-28"
+  },
+  "movie/455980": {
+   "valor": "Universal+",
+   "desde": "2026-12-28"
+  },
+  "movie/337170": {
+   "valor": "Prime Video",
+   "desde": "2026-12-28"
+  },
+  "movie/228150": {
+   "valor": "HBO Max",
+   "desde": "2026-12-28"
+  },
+  "movie/1593": {
+   "valor": "Apple TV+",
+   "desde": "2026-12-28"
+  },
+  "movie/6957": {
+   "valor": "Saiu do catálogo dos streamings",
+   "desde": "2026-12-28"
+  },
+  "movie/9654": {
+   "valor": "Mercado Play",
+   "desde": "2026-12-28"
+  },
+  "movie/11001": {
+   "valor": "Saiu do catálogo dos streamings",
+   "desde": "2026-12-28"
+  },
+  "movie/429617": {
+   "valor": "Apple TV+",
+   "desde": "2026-12-28"
+  }
+ },
  "trocas": [
   {
    "chave": "tv/62560",

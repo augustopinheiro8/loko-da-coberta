@@ -48,198 +48,219 @@
   }
  },
  "estreias": {
-  "de": "2026-12-21",
-  "ate": "2026-12-27",
+  "de": "2026-12-28",
+  "ate": "2027-01-03",
   "movie": [
    {
-    "id": 1620334,
-    "t": "Dando o Troco",
+    "id": 1300926,
+    "t": "Angry Birds 3: O Filme",
     "gen": [
-     "Comédia",
-     "Thriller"
+     "Aventura",
+     "Animação"
     ],
-    "p": "/7RnXB04o8NfDJZ2ShyWuncGIpvQ.jpg",
-    "b": "/9yYJleNiTZYsdFkHh9pV1EK3DhO.jpg",
-    "sin": "Uma esposa forma uma aliança com a ex-amante do marido, transformando a vingança de ambas em uma jornada caótica e comovente rumo à amizade e à autoaceitação.",
-    "data": "2026-12-23",
-    "onde": "Netflix",
-    "dur": 97
-   },
-   {
-    "id": 1457866,
-    "t": "As Novas Desventuras de Cliff Booth",
-    "gen": [
-     "Comédia",
-     "Crime"
-    ],
-    "p": "/yVqtzYkxx8EDEZql4JfBUzCcejq.jpg",
-    "b": "/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
-    "sin": "Oito anos após os eventos de “Era uma vez em… Hollywood”, Cliff Booth navega pelo sistema de estúdio em seu novo papel como um arrumador.",
-    "yt": "uCDRRKs3Ji0",
+    "p": "/xiDH4CAZoyQTEjiCXdb5XYtLAGx.jpg",
+    "b": "/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
+    "sin": "Acompanhe Red em uma aventura inédita que se tornará a mais importante de sua vida. O pássaro mais irritado do mundo terá que lidar com a paternidade ao mesmo tempo em que faz de tudo para salvar o mundo.",
+    "yt": "WG1ltE2rryM",
     "fala": "pt",
-    "data": "2026-12-23",
-    "onde": "Netflix",
-    "dur": 143
-   },
-   {
-    "id": 791523,
-    "t": "O Bosque Selvagem",
-    "gen": [
-     "Animação",
-     "Fantasia"
-    ],
-    "p": "/mcuUYNWGJHPEaRumOlgSZCzMRPc.jpg",
-    "b": "/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
-    "sin": "A determinada adolescente Prue McKeel embarca em uma missão desesperada de resgate depois que seu irmão caçula é sequestrado por um bando de corvos. Acompanhada por seu colega de classe desajeitado, mas leal, Curtis Mehlberg, Prue navega por um mundo habitado por animais falantes, bandidos e figuras poderosas movidas pela dor e pela ambição. À medida que a dupla é arrastada para um conflito que ameaça o equilíbrio da própria floresta, Prue precisa descobrir uma força e uma crença que jamais soube que possuía.",
-    "yt": "xD3LODkbIT4",
-    "fala": "dub",
-    "data": "2026-12-23",
-    "onde": "Claro tv+",
-    "dur": 130
-   },
-   {
-    "id": 1579433,
-    "t": "Missão Cruzada 2",
-    "gen": [
-     "Ação",
-     "Comédia"
-    ],
-    "p": "/kT3ntrq5aQib0T8MxSLAgvEHimA.jpg",
-    "b": "/hzEDpvrYkhSzNhT6Y51JoHMUUjV.jpg",
-    "sin": "Bem quando a vida volta ao normal, um ex-agente que virou dono de casa e sua esposa detetive recebem uma missão secreta: recuperar um tesouro perdido da dinastia Joseon.",
-    "yt": "ASYnTTkv2Qc",
-    "fala": "pt",
-    "data": "2026-12-25",
-    "onde": "Netflix",
-    "dur": 113
-   },
-   {
-    "id": 1381273,
-    "t": "Tigre de Papel",
-    "gen": [
-     "Crime",
-     "Drama"
-    ],
-    "p": "/f6S1rwC1oGl2vlw15wiEC0V2Z6V.jpg",
-    "b": "/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-    "sin": "Tigre de Papel acompanha a história de dois irmãos em busca do sonho americano. Enquanto o engenheiro Irwin Pearl construiu uma família com Hester, Gary seguiu carreira na polícia. Quando Gary apresenta ao irmão uma oportunidade de negócio boa demais para ser verdade, os dois se envolvem com o perigoso mundo da máfia russa, e os laços familiares começam a se romper, com consequências que mudam suas vidas para sempre.",
-    "yt": "ALyvcGi7lnE",
-    "fala": "leg",
-    "data": "2026-12-25",
+    "data": "2027-01-01",
     "onde": "Cinema",
-    "dur": 115
+    "dur": 98
    },
    {
-    "id": 1395907,
-    "t": "Incompletos",
+    "id": 1437981,
+    "t": "Covarde",
     "gen": [
-     "Comédia",
+     "Drama",
      "Romance"
     ],
-    "p": "/fTFlwWm5ERq02NEc3QP4KeD4lFC.jpg",
-    "b": "/rfe521QoAHqZteElMuI0PSOQEIb.jpg",
-    "sin": "Imran Khan vive um jogador de críquete decadente que precisa treinar o novo namorado da futura ex-esposa, transformando cada partida em uma luta para reconquistar a família.",
-    "yt": "M2wxzsMf7Fw",
-    "fala": "orig",
-    "data": "2026-12-24",
-    "onde": "Netflix",
-    "dur": 119
-   },
-   {
-    "id": 858035,
-    "t": "Klara e o Sol",
-    "gen": [
-     "Ficção científica",
-     "Drama"
-    ],
-    "p": "/8wRXqNTdKx2pkbijp35liBQ50Ml.jpg",
-    "b": "/hvOwnZAskObHN3jAffyXV1X1rg2.jpg",
-    "sin": "Klara é uma Amiga Artificial que deseja apenas encontrar o lar perfeito. Quando conhece Josie, ambas imediatamente percebem uma espécie de alma gêmea uma na outra. Josie tem uma relação conturbada com a mãe e ambas sofreram grandes perdas, mas a inocência e a lealdade inabalável de Klara começam a curar a família e a trazer luz ao mundo complicado de Josie.",
-    "yt": "KeeH5hwNLe8",
+    "p": "/pePsTAhnEc7w7jUU3lI7l1SNnN9.jpg",
+    "b": "/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
+    "sin": "Em 1916, em plena Primeira Guerra Mundial, o jovem soldado belga Pierre é enviado para o brutal fronte de batalha das trincheiras. Para tentar manter a sanidade, ele decide juntar-se a uma trupe de teatro improvisada nos bastidores da linha inimiga. Lá, Pierre conhece Francis, o líder criativo do grupo, e os dois acabam desenvolvendo uma intensa e secreta história de amor.",
+    "yt": "MNGutD4l6cU",
     "fala": "pt",
-    "data": "2026-12-22",
-    "onde": "Claro tv+",
-    "dur": 95
+    "data": "2026-12-31",
+    "onde": "Cinema",
+    "dur": 128
    },
    {
-    "id": 1742458,
-    "t": "Enclausurada",
+    "id": 1284186,
+    "t": "Sacrifício",
+    "gen": [
+     "Aventura",
+     "Comédia"
+    ],
+    "p": "/3t3NNw4h7Y8QATqzBSo6tdZrxfy.jpg",
+    "b": "/12kgv64tdeBHGCtTsZAb7nNaJX5.jpg",
+    "sin": "Uma noite de gala repleta de celebridades e bilionários se transforma em caos quando um grupo radical liderado por Joan invade o evento e faz Mike Tyler, Bracken e Katie de reféns. Quando o pânico toma conta, a linha entre salvação e sacrifício é colocada à prova.",
+    "yt": "FVqggQ_Vh_M",
+    "fala": "leg",
+    "data": "2026-12-30",
+    "onde": "Prime Video",
+    "dur": 103
+   },
+   {
+    "id": 1816371,
+    "t": "Vai piorar muito antes de melhorar",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/sHrmHcaGGcherzZYs3bJDFPm4r6.jpg",
+    "b": "/wYovTkLOOVMa4cv9d3hGZ3vnzto.jpg",
+    "sin": "Gravado durante uma noite chuvosa, pós primeiro turno das eleições brasileiras.",
+    "data": "2026-12-30",
+    "onde": "Digital",
+    "dur": 6
+   },
+   {
+    "id": 1839262,
+    "t": "Vinho Seco",
     "gen": [
      "Thriller",
+     "Drama"
+    ],
+    "p": "/mlFZbvf8oLjHzbfQ2z4F7ZbMXlO.jpg",
+    "b": "/rwymptX730BtkQA55Hjp2x4zCnG.jpg",
+    "sin": "Um homem, uma estrela do cinema e um vinho seco para um último brinde.",
+    "yt": "Y5XM-PmpPRg",
+    "fala": "pt",
+    "data": "2027-01-01",
+    "onde": "Cinema",
+    "dur": 12
+   },
+   {
+    "id": 1470173,
+    "t": "Homens mortos não contam histórias",
+    "gen": [
      "Terror"
     ],
-    "p": "/l6V0b3V7o6qmAGJiUnEeqbbcvPU.jpg",
-    "b": "/xQbHmeJdT95pSDMzP92CrvjceBh.jpg",
-    "sin": "Grávida e recém-viúva, Stella vai à casa da família do falecido marido. Mas, por trás da generosidade deles, há algo perturbador, e Stella precisa lutar pela vida enquanto enfrenta a perigosa obsessão dos familiares pelo bebê nascituro.",
-    "yt": "pKD5M0JAH3w",
-    "fala": "orig",
-    "data": "2026-12-23",
-    "onde": "Paramount+",
-    "dur": 93
+    "p": "/e2IsRDY2w692MkkP65dCprEE26Q.jpg",
+    "b": "/wrMbfX0dktPUpVUOOmNJnnB9TRR.jpg",
+    "sin": "Dois assassinos em série que não se conhecem atacam nos mesmos locais e com o mesmo padrão de vítimas. O Diabo faz um pacto com um deles: ajudá-lo a levar o outro para o inferno em troca de uns anos a mais de matança.",
+    "data": "2027-01-01",
+    "onde": "Cinema",
+    "dur": 70
    }
   ],
   "tv": [
    {
-    "id": 224377,
-    "t": "Harry Potter",
+    "id": 4656,
+    "t": "Raw",
     "gen": [
-     "Ficção e fantasia",
-     "Ação e aventura"
+     "Reality"
     ],
-    "p": "/zctxkkQA74UoISFUlgdiwIHh6ap.jpg",
-    "b": "/wqN3ZqCQfVYuLFowJ0vBFijcpQH.jpg",
-    "sin": "Harry Potter acha que não tem nada de especial, mas quando uma misteriosa carta de admissão para a Escola de Magia e Bruxaria de Hogwarts chega, ela abre as portas para um mundo secreto de magia, amizade e aventura.",
-    "yt": "wYWggSuxwIo",
-    "fala": "leg",
-    "data": "2026-12-25",
-    "onde": "HBO Max",
-    "temp": 1
+    "p": "/fstEe6RsyNyPUnMwNcL20iNl0nE.jpg",
+    "b": "/ykWWT8FAChBffNxcDzoJMCK9LBb.jpg",
+    "sin": "Esta série pioneira da WWE destaca mais de trinta anos de lutas inesquecíveis, momentos marcantes e episódios cheios de grandes estrelas.",
+    "yt": "FVO6mUQMon8",
+    "fala": "orig",
+    "data": "2027-01-03",
+    "onde": "Netflix",
+    "temp": 35
    },
    {
-    "id": 82596,
-    "t": "Emily em Paris",
+    "id": 243200,
+    "t": "Animal",
     "gen": [
-     "Drama",
      "Comédia"
     ],
-    "p": "/m1IoMBaQaYQPCRIpsH60XXxx7Vl.jpg",
-    "b": "/xkKIruOg4NoADdPjJJrvfiJHRdZ.jpg",
-    "sin": "Novas paixões, novas roupas... Nova Emily? Uma impetuosa especialista em marketing conquista o emprego dos sonhos em Paris, ganhando independência na vida e no amor.",
-    "yt": "d1sP0QTYWUo",
-    "fala": "pt",
-    "data": "2026-12-24",
+    "p": "/5MGDcHyLLtrnv1v3vMaoJ8sMj7p.jpg",
+    "b": "/jeua3sqZS9JQkOIBToLm6rvNUn9.jpg",
+    "sin": "O veterinário pobretão Antón arruma emprego em uma pet shop chique e deixa de tratar animais de fazenda para dar petiscos premium a bichinhos mimados.",
+    "yt": "UQI8Ac7OJEA",
+    "fala": "orig",
+    "data": "2027-01-01",
     "onde": "Netflix",
-    "temp": 6
+    "temp": 2
    },
    {
-    "id": 342075,
-    "t": "Disney Twisted-Wonderland: A Série - O Episódio de Savanaclaw",
+    "id": 249037,
+    "t": "O Gêmeo",
     "gen": [
-     "Animação",
-     "Ação e aventura"
+     "Crime",
+     "Drama"
     ],
-    "p": "/daxNuL1MW3rNYhq8OO10AjwEvT9.jpg",
-    "b": "/oXzfnl28Bv4ynwRUIO1mCaJVfc9.jpg",
-    "sin": "A empolgação toma conta do Colégio Night Raven com o próximo Torneio Intercasas de Disco-Mágico, e Leona Kingscholar, monitor da Casa Savanaclaw, está determinado a vencer a qualquer custo. Enquanto isso, uma série de acidentes misteriosos começa a atingir os estudantes. A pedido do grão-mago, Yu e Grim investigam o caso e acabam descobrindo uma verdade chocante.",
-    "data": "2026-12-23",
-    "onde": "Disney+",
+    "p": "/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
+    "b": "/mmooHr5bUF3zzWnNzj7W0SYccFJ.jpg",
+    "sin": "Após um trágico acidente, um homem desesperado recorre ao irmão gêmeo distante e à cunhada, desencadeando uma série de acontecimentos devastadores.",
+    "yt": "OCdw-QVXUbU",
+    "fala": "orig",
+    "data": "2027-01-01",
+    "onde": "Netflix",
     "temp": 1
    },
    {
-    "id": 224021,
-    "t": "Os Assassinatos de Åre",
+    "id": 219053,
+    "t": "Brincando com Fogo: Alemanha",
     "gen": [
-     "Drama",
-     "Crime"
+     "Reality"
     ],
-    "p": "/gCdbDRYwSeKoLbaDSvcum6fl3zv.jpg",
-    "b": "/mQqJNXIBDCWXgTmwvJV7kEgnDpW.jpg",
-    "sin": "Alvo de uma investigação interna, uma policial de Estocolmo decide descansar numa região conhecida pelo esqui. Até que o desaparecimento de uma garota acaba com essa paz.",
-    "yt": "BY7ChjDm0GY",
+    "p": "/5R1TUuMrf8AConXBbWac9SuYghO.jpg",
+    "b": "/4m1guHlI0yVzMghmkc3qwn4vFen.jpg",
+    "sin": "Dez solteiros atraentes curtem um retiro em um paraíso tropical. Mas para ganhar uma bolada em dinheiro, eles vão precisar resistir às tentações carnais.",
+    "yt": "mXUcnZkw_kM",
     "fala": "orig",
-    "data": "2026-12-27",
+    "data": "2026-12-30",
+    "onde": "Netflix",
+    "temp": 3
+   },
+   {
+    "id": 217745,
+    "t": "LOL : Qui rira le dernier ?",
+    "gen": [
+     "Reality",
+     "Comédia"
+    ],
+    "p": "/fEjDxv11H3miUB2Q9nJJiuYbV8G.jpg",
+    "b": "/wUg6BaGZRGmbXoU50fk4jCFlWpc.jpg",
+    "sin": "Patrick Huard convida 10 comediantes para esta experiência única que beira a tortura. Eles passarão seis horas juntos em um espaço fechado onde é proibido rir. O último a rir ganhará o concurso, bem como $ 100.000 para a fundação de sua escolha.",
+    "data": "2027-01-01",
+    "onde": "Prime Video",
+    "temp": 5
+   },
+   {
+    "id": 286867,
+    "t": "Brincando com Fogo: Itália",
+    "gen": [
+     "Reality"
+    ],
+    "p": "/1nBoQLJBOj5IMPqdfyQPAw7h1pn.jpg",
+    "b": "/5M3WnHcPHYN3BrLO9ay9VMeKWT2.jpg",
+    "sin": "Um grupo de italianos e italianas atraentes chega ao paraíso, já prontos para festa. Só que, para ganhar o grande prêmio, terão que abrir mão do que mais gostam: o sexo.",
+    "data": "2027-01-01",
     "onde": "Netflix",
     "temp": 2
+   },
+   {
+    "id": 293691,
+    "t": "Uma Noite em Idaho",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/azMkS2sdQCCAs42ZslqFjc57ZuH.jpg",
+    "b": "/eFK1v31SCDgctunzLxFdXtPqpik.jpg",
+    "sin": "Na noite de 13 de novembro de 2022, quatro estudantes universitários foram brutalmente assassinados em uma casa fora do campus, na tranquila cidade universitária de Moscow, Idaho. Com acesso exclusivo e íntimo às pessoas mais próximas das vítimas, Uma Noite em Idaho: Os Assassinatos na Faculdade explora os desdobramentos emocionais dessa tragédia estadunidense e suas consequências contínuas.",
+    "yt": "Ro_qTgaXCPk",
+    "fala": "orig",
+    "data": "2026-12-28",
+    "onde": "Prime Video",
+    "temp": 2
+   },
+   {
+    "id": 344317,
+    "t": "Sob Influência: A Coreia das Drogas",
+    "gen": [
+     "Documentário",
+     "Crime"
+    ],
+    "p": "/tfPRtC8ttsQ1QyRYPko9Vgmroe6.jpg",
+    "b": "/4d524wEgiA1uSOJCEinwf5XlVHi.jpg",
+    "sin": "Drogas entregues na porta de casa em apenas 30 minutos. Descubra a dura realidade da alarmante crise de drogas na Coreia do Sul nesta série documental perturbadora.",
+    "yt": "YB9htITt684",
+    "fala": "orig",
+    "data": "2026-12-29",
+    "onde": "Netflix",
+    "temp": 1
    }
   ]
  }
