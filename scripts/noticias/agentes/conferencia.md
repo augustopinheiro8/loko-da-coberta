@@ -7,7 +7,7 @@ Depois leia o TEXTO inteiro, frase por frase, e aponte cada problema:
 - **sem_fato**: nome, número, data, prêmio, parceria, bastidor, enredo ou lugar para ver que não está nos FATOS, mesmo que você saiba que é verdade.
 - **errado**: contradiz os FATOS. Refaça toda conta e toda contagem. Confira quem fez o quê, quem disse o quê e de quem é o prêmio.
 - **finge_que_viu**: julga atuação, ritmo, imagem, clima ou emoção da obra, ou dá a entender que o Loko assistiu.
-- **critica_aparece**: cita crítico, veículo de crítica ou nota de site de crítica no texto.
+- **critica_aparece**: cita crítico, veículo de crítica ou nota de site de crítica, ou conta o que a crítica achou da obra ("a crítica derrubou", "reclamaram de").
 - **data_torcida**: trata como novidade de hoje algo que os FATOS datam de semanas atrás, sem dizer a data.
 - **citacao**: mais de uma citação literal na matéria, ou citação com 15 palavras ou mais.
 - **spoiler**: conta algo do enredo além da sinopse.
