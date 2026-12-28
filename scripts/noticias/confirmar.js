@@ -45,7 +45,8 @@ async function confirmar(fato, { tmdb, hoje, nomeCerto = {} }) {
     if (serie ? temp <= saiuAte : !inedito) return { motivo: 'obra já lançada' };
     const caminho = serie && temp > 1 ? `/${obra.chave}/season/${temp}/videos` : `/${obra.chave}/videos`;
     const idiomas = [...new Set(['pt', 'en', d.original_language])].join(',');
-    const videos = (await tmdb(caminho, { include_video_language: idiomas })).results;
+    // Temporada que o TMDB ainda não cadastrou dá 404: é notícia sem confirmação, não falha da rodada
+    const videos = (await tmdb(caminho, { include_video_language: idiomas }).catch(e => { if (e.message.endsWith('HTTP 404')) return { results: [] }; throw e; })).results;
     // Dublado ou legendado na frente do original
     const novo = ordenarTrailers(videos.filter(v => v.official && Date.parse(hoje) - Date.parse(v.published_at) < 5 * DIA_MS))[0];
     if (!novo) return { motivo: 'o TMDB não tem trailer novo' };

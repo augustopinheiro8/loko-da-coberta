@@ -70,6 +70,10 @@ test('trailer só com vídeo oficial recente no TMDB', async () => {
   assert.strictEqual(n.detalhe, 'Estreia em 07/01');
   assert.ok((await confirmar(fato('trailer'), { tmdb: video('2026-11-01T15:00:00Z'), hoje })).motivo);
   assert.ok((await confirmar(fato('trailer', { temporada: 2 }), { tmdb: video('2026-12-21T15:00:00Z'), hoje })).motivo); // já lançada
+  // Temporada que o TMDB ainda não cadastrou dá 404: cai só essa notícia. Outro erro continua parando a rodada
+  const erro = codigo => async c => { if (c.endsWith('/videos')) throw new Error(`TMDB ${c}: HTTP ${codigo}`); return PITT; };
+  assert.ok((await confirmar(fato('trailer'), { tmdb: erro(404), hoje })).motivo);
+  await assert.rejects(confirmar(fato('trailer'), { tmdb: erro(500), hoje }));
 });
 
 test('sem fontes, sem confirmação ou temporada errada: não vira card', async () => {
