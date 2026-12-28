@@ -1,7 +1,7 @@
 // Gera noticias/index.html e uma página por notícia, com endereço próprio. Uso: node scripts/noticias/paginas.js [pasta do site]
 const fs = require('fs');
 const path = require('path');
-const { img, esc, menu, FALA, creditos, GRUPOS, cartaoNoticia } = require('../../js/comum.js');
+const { img, esc, menu, FALA, creditos, GRUPOS, cartaoNoticia, zap } = require('../../js/comum.js');
 const { ler, lerSeHouver } = require('../dados');
 const { porExtenso } = require('./materia');
 
@@ -45,6 +45,7 @@ function criarPaginas({ molde, noticias, obras, atualizado }) {
     pecas[`${n.slug}/index.html`] = pagina({
       titulo: n.titulo, descricao: n.texto.join(' '), endereco: `/noticias/${n.slug}/`, imagem: img(n.b, 1280), extra: `${GRUPOS[n.grupo]}, ${porExtenso(n.dia)}`,
       main: `<article class="container materia${n.p ? '' : ' larga'}"><div>${quadro}<div class="corpo">${n.texto.map(t => `<p>${esc(t)}</p>`).join('')}${n.sin ? `<h2>Do que se trata</h2><p>${esc(n.sin)}</p>` : ''}
+${zap(n.titulo, `${SITE}/noticias/${n.slug}/`)}
 <p class="origem">Fontes: ${n.fontes.map(([s, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s)}</a>`).join(', ')}${n.lista ? '' : n.tipo === 'estreia' ? '. Dados conferidos no TMDB' : '. Manchetes reunidas pelo <a href="https://www.gdeltproject.org" target="_blank" rel="noopener">GDELT</a>, dados conferidos no TMDB'}.</p></div></div>
 ${n.p ? `<aside><img src="${img(n.p, 342)}" alt="${n.chave ? 'Pôster' : 'Foto'} de ${esc(n.nome)}" width="342" height="513"><p class="nome">${esc(n.nome)}</p>${n.detalhe ? `<p>${esc(n.detalhe)}</p>` : ''}${o ? `<p>${o.streaming ? `Onde assistir: ${esc(o.streaming)}` : 'Streaming não confirmado'}</p><a class="bt" href="/#/titulo/${n.chave}">Ver a ficha no Loko</a>` : ''}</aside>` : ''}</article>
 ${lista.length ? `<section class="container">${cab(n.tipo === 'homenagem' ? 'Os filmes no Loko' : 'Os indicados')}<div class="parede">${lista.map(([c, q, x]) => `<article><a href="/#/titulo/${c}"><img src="${img(x.p, 342)}" alt="Pôster de ${esc(x.title)}" loading="lazy" width="342" height="513"><h3>${esc(x.title)}</h3></a><p class="li"><b>${typeof q === 'string' ? q : `${q} ${q > 1 ? 'indicações' : 'indicação'}`}</b><span>${esc(x.streaming || 'Não confirmado')}</span></p></article>`).join('')}</div></section>` : ''}

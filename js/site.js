@@ -1,5 +1,5 @@
 // Site do Loko da Coberta. Módulo único, sem dependências.
-import { img, esc, menu, FALA, player, creditos, cartaoNoticia } from './comum.js';
+import { img, esc, menu, FALA, player, creditos, cartaoNoticia, zap } from './comum.js';
 const $ = s => document.querySelector(s);
 
 // Dados do repositório. series, filmes e categorias são obrigatórios; sem o resto o site abre, só que mais simples.
@@ -173,7 +173,7 @@ function titulo(o) {
   const par = est ? [] : D.obras.filter(x => x !== o && x.tipo === o.tipo && x.cat === o.cat).sort((a, b) => perto(a) - perto(b)).slice(0, 6);
   main.innerHTML = `<div class="preto ficha">${o.b ? `<img class="fundo" src="${img(o.b, 1280)}" alt="" width="1280" height="720" fetchpriority="high">` : ''}<div class="container"><a class="volta" href="${origem?.h || rota(catalogo(o.tipo))}">${seta('M8 1 3 6l5 5')}Voltar para ${esc(origem?.t || (o.tipo === 'tv' ? 'Séries' : 'Filmes'))}</a>${capa(o, 500, '')}<div><h1 tabindex="-1">${esc(o.t)}</h1><p class="ficts">${meta.filter(Boolean).map(x => `<span>${x}</span>`).join('')}</p>
 <div class="placar">${est ? '' : o.nota == null ? '<p class="sem">Ainda sem nota no IMDb</p>' : `<p class="n">${nota(o.nota)}<small>no IMDb</small></p>`}<p class="ver">${D.logos[st] ? logo(st) : ''}<span>${esc(est ? lancou(o) : onde(o))}<small>${est ? 'Estreia: ' + dia(o.data) : st === SAIU ? 'Nenhum streaming do Brasil tem agora' : st ? 'Confirme no aplicativo antes' : 'Ainda não achamos no Brasil'}</small></span></p></div>
-<p class="sin">${esc(o.sin || 'Ainda sem sinopse em português.')}</p><div class="acoes">${trailer(o, true)}${est ? '' : fav(o, true)}</div></div></div></div>
+<p class="sin">${esc(o.sin || 'Ainda sem sinopse em português.')}</p><div class="acoes">${trailer(o, true)}${est ? '' : fav(o, true)}${zap(`Olha essa dica do Loko da Coberta: ${o.t}`, location.href)}</div></div></div></div>
 ${par.length ? `<section class="container">${cab('Na mesma linha')}<div class="parede">${par.map(x => cartao(x)).join('')}</div></section>` : ''}`;
 }
 
