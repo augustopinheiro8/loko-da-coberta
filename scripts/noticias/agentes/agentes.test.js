@@ -42,3 +42,11 @@ test('falha técnica para a rodada e devolve a pauta para a fila', async () => {
   const c = cena({ pesquisar: async () => { throw new Error('limite do plano'); } }), r = await rodar(c);
   assert.ok(r.falhou); assert.strictEqual(r.estado.fila[0].chave, 'a'); assert.strictEqual(r.estado.fila.length, 5); assert.strictEqual(r.estado.recusadas.length, 0);
 });
+
+test('já viu: o catálogo até 2025 e o que ele confirmou de 2026', () => {
+  const { vistas } = require('./escritor'), c = [['Duna', 1, 2021], ['A Bola Preta', 2, 2026], ['Homem-Aranha: Um Novo Dia', 969681, 2026], ['Succession', 76331, 2018], ['Sem Ano', 3]].map(([title, tmdb_id, ano]) => ({ title, tmdb_id, ano, chave: 'x/' + tmdb_id }));
+  const midia = Object.fromEntries(c.map(o => [o.chave, { ano: o.ano }]));
+  assert.deepStrictEqual(vistas('“Duna”, A Bola Preta, Homem-Aranha: Um Novo Dia, Succession e Sem Ano', c, midia), ['Duna', 'Homem-Aranha: Um Novo Dia']);
+  assert.deepStrictEqual(vistas('Dunas de areia', c, midia), []);
+  assert.deepStrictEqual(vistas('[F1] Título: X', [{ title: 'F1', tmdb_id: 9, chave: 'y' }], { y: { ano: 2025 } }), []);
+});

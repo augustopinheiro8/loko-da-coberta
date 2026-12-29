@@ -15,7 +15,7 @@ Depois leia o TEXTO inteiro, frase por frase, e aponte cada problema:
 
 - **acusa_pessoa**: dá a entender que gente real (elenco, criação, público de um gênero musical ou de uma região) tem ligação com crime, vício ou defeito mostrado na obra.
 
-Os gostos, as opiniões e a lista "O que ele já viu" em "Quem é o Loko", no fim, contam como FATO sobre o Loko. Se o TEXTO diz que ele viu, amou, odiou ou fez algo que não está ali, é **finge_que_viu**.
+Os gostos, as opiniões e a lista "O que ele já viu" em "Quem é o Loko", no fim, e a linha JÁ VIU do pedido contam como FATO sobre o Loko. Se o TEXTO diz que ele viu, amou, odiou ou fez algo que não está ali, é **finge_que_viu**.
 
 O campo `ideia` não é publicado: ignore. Opinião assumida pelo Loko, em primeira pessoa, sobre a ideia, a equipe, a escolha, a espera ou o momento é permitida: não aponte. Conselho de para quem a obra serve também. Exagero claramente cômico é permitido: não aponte. Tradução fiel de um fato é permitida.
 

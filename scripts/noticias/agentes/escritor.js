@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path'), { ia, t, obj, lista } = require('./ia');
 const ler = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const [redacao, conferir, leitura] = ['escrever.md', 'conferencia.md', 'leitura.md'].map(f => `${ler(f)}\n\n${ler('loko.md')}`); // os três sabem quem é o Loko
+const dados = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../../../data', `${f}.json`), 'utf8'));
 const M = obj({ ideia: t, titulo: t, linha_fina: t, paragrafos: lista(t), roteiro: obj({ gancho: t, cenas: lista(obj({ fala: t, tela: t })), veredito: t, pergunta: t }) });
 const problemas = lista(obj({ trecho: t, tipo: t, motivo: t }));
 const palavras = s => s.split(/\s+/).filter(Boolean).length;
@@ -14,7 +15,16 @@ function medidas(m) {
   if (m.paragrafos.length < 3 || m.paragrafos.length > 6) x('paragrafos', 'o certo é de 4 a 6');
   return p;
 }
-async function escrever(nome, texto, hoje) {
+// Ele viu quase todo o catálogo. De 2026, só o que confirmou; sem ano, fica fora
+const VISTAS_2026 = [1003596, 969681, 687163, 1457866], LARGOU = [76331];
+function vistas(texto, catalogo, midia) {
+  const limpo = texto.replace(/\[F\d+\]/g, ''); // a etiqueta [F1] não é o filme “F1”
+  const fim = '(?![\\p{L}\\p{N}])', achou = x => new RegExp(`(?<![\\p{L}\\p{N}])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${fim}`, 'u').test(limpo);
+  return catalogo.filter(o => !LARGOU.includes(o.tmdb_id) && (midia[o.chave]?.ano < 2026 || VISTAS_2026.includes(o.tmdb_id)) && achou(o.title)).map(o => o.title);
+}
+async function escrever(nome, fatos, hoje) {
+  const base = ['filmes', 'series'].flatMap(l => dados(l).map(o => ({ ...o, chave: `${l === 'filmes' ? 'movie' : 'tv'}/${o.tmdb_id}` })));
+  const viu = vistas(fatos, base, dados('midia')), texto = viu.length ? `${fatos}\n\nJÁ VIU: ${viu.join('; ')}` : fatos;
   const t0 = Date.now(), voltas = [], partes = [], pedido = `Hoje é ${hoje}. Escreva a matéria e o roteiro sobre ${nome}.\n\nFATOS\n${texto}`; let custo = 0, m;
   for (let v = 1; v <= 4; v++) {
     if (v === 4 && voltas[2].fatos.length > 2) break;
@@ -30,4 +40,4 @@ async function escrever(nome, texto, hoje) {
   }
   return { aprovada: !voltas.at(-1).fatos.length && voltas.at(-1).nota >= 4, m, voltas, partes, custo, seg: Math.round((Date.now() - t0) / 1000), palavras: palavras(m.paragrafos.join(' ')) };
 }
-module.exports = { escrever };
+module.exports = { escrever, vistas };
