@@ -5,6 +5,7 @@ const t = { type: 'string' }, obj = p => ({ type: 'object', additionalProperties
 const ia = (sistema, pedido, esquema, { modelo = 'opus', ferramentas = '', esforco } = {}) => new Promise((ok, erro) => {
   const arq = path.join(vazia, `s${Math.random().toString(36).slice(2)}.md`); fs.writeFileSync(arq, sistema);
   const env = { ...process.env }; for (const k of Object.keys(env)) if (/^CLAUDE|^ANTHROPIC|TOKEN|API_KEY/.test(k) && k !== 'CLAUDE_CODE_OAUTH_TOKEN') delete env[k]; // só a chave dele
+  if (env.CLAUDE_CODE_OAUTH_TOKEN) env.CLAUDE_CODE_OAUTH_TOKEN = env.CLAUDE_CODE_OAUTH_TOKEN.replace(/\s+/g, ''); // colado do terminal, vem com quebra de linha
   const args = ['-p', '--safe-mode', '--no-session-persistence', '--model', modelo, '--tools', ferramentas, '--system-prompt-file', arq, '--verbose', '--output-format', 'stream-json', '--json-schema', JSON.stringify(esquema)];
   if (esforco) args.push('--effort', esforco);
   if (ferramentas) args.push('--allowedTools', ferramentas);

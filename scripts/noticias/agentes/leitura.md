@@ -6,6 +6,7 @@ Leia a matéria inteira de uma vez, depois parágrafo por parágrafo. Aponte só
 - **lista**: fatos, nomes, números ou datas empilhados, sem história entre eles.
 - **picotado**: três ou mais frases curtas seguidas no mesmo ritmo, ou frase tão comprida que pede fôlego.
 - **sem_voz**: podia estar em qualquer site; falta opinião com motivo, ou a opinião fica em cima do muro.
+- **fora_do_loko**: lembrança pessoal que não tem ligação com a notícia, ou mais de uma na matéria. Quem ele é está no fim.
 - **graca_fraca**: piada forçada, explicada, repetida, ou que não sai da história.
 - **cara_de_ia**: "não é só X, é Y", pergunta retórica para encher, três adjetivos em fila, "e isso diz muito", frase bonita que não diz nada, conclusão que repete o começo.
 - **confuso**: quem não conhece a obra se perde, ou há frase em outro idioma (título de obra pode).

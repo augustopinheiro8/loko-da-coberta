@@ -1,7 +1,7 @@
 // Agentes 3 e 4: escreve, e dois leitores separados conferem fatos e fluidez.
 const fs = require('fs'), path = require('path'), { ia, t, obj, lista } = require('./ia');
 const ler = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
-const [redacao, conferir, leitura] = ['escrever.md', 'conferencia.md', 'leitura.md'].map(ler);
+const [redacao, conferir, leitura] = ['escrever.md', 'conferencia.md', 'leitura.md'].map(f => `${ler(f)}\n\n${ler('loko.md')}`); // os três sabem quem é o Loko
 const M = obj({ ideia: t, titulo: t, linha_fina: t, paragrafos: lista(t), roteiro: obj({ gancho: t, cenas: lista(obj({ fala: t, tela: t })), veredito: t, pergunta: t }) });
 const problemas = lista(obj({ trecho: t, tipo: t, motivo: t }));
 const palavras = s => s.split(/\s+/).filter(Boolean).length;

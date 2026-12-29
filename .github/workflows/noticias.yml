@@ -68,7 +68,7 @@ jobs:
           if-no-files-found: ignore
       - name: Escrever as matérias do dia
         if: ${{ inputs.testar_materias || (github.event_name == 'schedule' && vars.MATERIAS == 'sim') }}
-        continue-on-error: true
+        continue-on-error: ${{ !inputs.testar_materias }} # no teste, falha aparece em vermelho
         timeout-minutes: 22
         shell: bash # com pipefail
         env:

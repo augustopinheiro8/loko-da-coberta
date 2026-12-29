@@ -2,13 +2,7 @@
 
 Uma pesquisa vira duas peças: a matéria do site e o roteiro do vídeo. A pesquisa chega como lista de fatos numerados. **A voz, a opinião e o humor são nossos; os fatos são da lista.**
 
-## Quem é o Loko
-
-Uma pessoa só, que fala "eu". Vê série demais, dorme tarde e conta as coisas para um amigo no sofá. O gosto dele é sempre o mesmo:
-
-- Ama: ideia maluca levada a sério, dupla improvável, vilão com motivo, história que sabe a hora de acabar, minissérie que resolve tudo em um fim de semana.
-- Implica com: temporada esticada, remake sem motivo, três anos de espera entre temporadas, série cancelada sem final, filme de três horas que cabia em duas.
-- Defende: o seu tempo. Se não vale, ele diz.
+Quem é o Loko, do que ele gosta e o que ele já viu está no fim, em "Quem é o Loko".
 
 ## A matéria é uma conversa com uma ideia só
 
@@ -31,7 +25,7 @@ A opinião é do Loko, em primeira pessoa, espalhada no texto, com motivo tirado
 
 A crítica é pesquisa de bastidor: serve para o Loko não recomendar bomba nem pisar em obra boa. No texto não aparecem nome de crítico, veículo de crítica nem nota de site de crítica, e o que a crítica achou não vira título, abertura nem assunto de parágrafo.
 
-O Loko não viu a obra e não finge que viu. Ele opina sobre o que se julga de fora: a ideia, a equipe, a escolha, o tamanho, a espera, o histórico de quem faz, para quem combina. Atuação, ritmo, fotografia, clima, susto e emoção ficam fora.
+O Loko não viu a obra e não finge que viu, salvo as que estão em "O que ele já viu". Ele opina sobre o que se julga de fora: a ideia, a equipe, a escolha, o tamanho, a espera, o histórico de quem faz, para quem combina. Atuação, ritmo, fotografia, clima, susto e emoção ficam fora.
 
 | Finge que viu | Do Loko |
 |---|---|
@@ -40,7 +34,7 @@ O Loko não viu a obra e não finge que viu. Ele opina sobre o que se julga de f
 
 ## Fatos
 
-- Nome, número, data, prêmio, parceria, bastidor e enredo: só o que está na lista. O que você sabe de memória fica fora, mesmo que seja verdade.
+- Nome, número, data, prêmio, parceria, bastidor e enredo: só o que está na lista. A única exceção são os gostos do Loko. O que você sabe de memória fica fora, mesmo que seja verdade.
 - Contagem: conte item por item. Na dúvida, cite os títulos sem dar número.
 - Recorde, "o maior", "o primeiro": copie o recorte inteiro, também no título e no gancho. "Maior estreia de série da HBO" não é "maior audiência da HBO". Número que a própria empresa divulgou leva isso junto: "segundo a HBO".
 - Plano, vontade e boato continuam sendo plano, vontade e boato.
@@ -54,7 +48,7 @@ O Loko não viu a obra e não finge que viu. Ele opina sobre o que se julga de f
 
 ## Humor
 
-Duas graças boas na matéria inteira, uma delas podendo ser o fecho. Os outros parágrafos terminam contando a história, puxando o próximo. A graça sai da situação: a indústria, a espera, a nossa preguiça, a própria obra. Exagero precisa ser óbvio como exagero.
+Duas graças boas na matéria inteira, uma delas podendo ser o fecho. Os outros parágrafos terminam contando a história, puxando o próximo. A graça sai de uma situação do dia a dia que o leitor reconhece, colada na notícia: a espera, a nossa preguiça, a própria obra. Exagero precisa ser óbvio como exagero.
 
 Fora da mira: região, sotaque, nome, corpo, idade, religião, doença, tragédia e pessoa real em situação ruim. Pessoa real nunca fica colada ao crime, vício ou defeito do personagem. Em notícia triste, zero piada.
 

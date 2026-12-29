@@ -47,7 +47,7 @@ async function rodar({ hoje, hora, estado, noticias, pautar, pesquisar, escrever
     } catch (e) {
       // Falha técnica (limite do plano, rede) não é recusa: a pauta volta para a fila e a rodada para
       log(`::warning::${pauta.nome}: ${e.message.replace(/\s+/g, ' ').slice(0, 300)}`);
-      ordem.unshift(pauta); break;
+      ordem.unshift(pauta); saida.falhou = true; break;
     }
   }
   saida.estado.fila = ordem.map(({ chave, nome, fato, assunto, peso, desde, manchetes }) => ({ chave, nome, fato, assunto, peso, desde, manchetes: manchetes.slice(0, 5) }));
@@ -74,6 +74,7 @@ async function main() {
       } };
     },
   });
+  if (r.falhou) process.exitCode = 1; // salva o que deu certo, mas o passo aparece com erro
   if (process.argv.includes('--salvar')) {
     if (r.novas.length) gravarNoticias(juntarNoticias(noticias, r.novas));
     fs.writeFileSync(path.join(__dirname, '../../../data/pautas.json'), JSON.stringify(r.estado, null, 1) + '\n');

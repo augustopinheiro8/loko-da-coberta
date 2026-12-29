@@ -40,5 +40,5 @@ test('recusas não passam de uma tentativa extra e ficam anotadas', async () => 
 });
 test('falha técnica para a rodada e devolve a pauta para a fila', async () => {
   const c = cena({ pesquisar: async () => { throw new Error('limite do plano'); } }), r = await rodar(c);
-  assert.strictEqual(r.estado.fila[0].chave, 'a'); assert.strictEqual(r.estado.fila.length, 5); assert.strictEqual(r.estado.recusadas.length, 0);
+  assert.ok(r.falhou); assert.strictEqual(r.estado.fila[0].chave, 'a'); assert.strictEqual(r.estado.fila.length, 5); assert.strictEqual(r.estado.recusadas.length, 0);
 });
