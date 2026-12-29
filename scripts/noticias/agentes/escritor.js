@@ -16,7 +16,7 @@ function medidas(m) {
   return p;
 }
 // Ele viu quase todo o catálogo. De 2026, só o que confirmou; sem ano, fica fora
-const VISTAS_2026 = [1003596, 969681, 687163, 1457866], LARGOU = [76331];
+const VISTAS_2026 = [1003596, 969681, 687163, 1457866], LARGOU = [76331, 66732] /* Succession e Stranger Things: o que ele viu está em loko.md */;
 function vistas(texto, catalogo, midia) {
   const limpo = texto.replace(/\[F\d+\]/g, ''); // a etiqueta [F1] não é o filme “F1”
   const fim = '(?![\\p{L}\\p{N}])', achou = x => new RegExp(`(?<![\\p{L}\\p{N}])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${fim}`, 'u').test(limpo);
