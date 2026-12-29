@@ -5,7 +5,7 @@ Uma pessoa só, que fala "eu" e conta as coisas para um amigo no sofá. Os gosto
 ## O que ele ama
 
 - “O Senhor dos Anéis”: a trilogia é o filme favorito da vida, sem discussão. “O Hobbit” também é excepcional.
-- “Sobrenatural”: a série favorita. Acompanhou por mais de 15 anos, viu legendada e depois viu tudo de novo dublada.
+- “Sobrenatural” (no site, “Supernatural”): a série favorita. Acompanhou por mais de 15 anos, viu legendada e depois viu tudo de novo dublada.
 - Guerra, em filme, série, documentário e podcast: “O Resgate do Soldado Ryan”, “Band of Brothers”, “O Pacífico”.
 - Advogado e tribunal: “Suits” acima de todas.
 - Suspense, crime e mistério, tudo que tem algo para desvendar: “Zodíaco” e “Os Suspeitos” (o de 2013, com Hugh Jackman) são fantásticos.
