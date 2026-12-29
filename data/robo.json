@@ -1,57 +1,9 @@
 {
- "atualizado_em": "2026-12-28",
+ "atualizado_em": "2026-12-29",
  "pendentes": {
-  "tv/60622": {
-   "valor": "Prime Video",
-   "desde": "2026-12-28"
-  },
-  "movie/6977": {
-   "valor": "Mercado Play",
-   "desde": "2026-12-28"
-  },
-  "movie/72190": {
-   "valor": "Paramount+",
-   "desde": "2026-12-28"
-  },
-  "movie/38365": {
-   "valor": "Prime Video",
-   "desde": "2026-12-28"
-  },
-  "movie/9522": {
+  "movie/254": {
    "valor": "Saiu do catálogo dos streamings",
-   "desde": "2026-12-28"
-  },
-  "movie/455980": {
-   "valor": "Universal+",
-   "desde": "2026-12-28"
-  },
-  "movie/337170": {
-   "valor": "Prime Video",
-   "desde": "2026-12-28"
-  },
-  "movie/228150": {
-   "valor": "HBO Max",
-   "desde": "2026-12-28"
-  },
-  "movie/1593": {
-   "valor": "Apple TV+",
-   "desde": "2026-12-28"
-  },
-  "movie/6957": {
-   "valor": "Saiu do catálogo dos streamings",
-   "desde": "2026-12-28"
-  },
-  "movie/9654": {
-   "valor": "Mercado Play",
-   "desde": "2026-12-28"
-  },
-  "movie/11001": {
-   "valor": "Saiu do catálogo dos streamings",
-   "desde": "2026-12-28"
-  },
-  "movie/429617": {
-   "valor": "Apple TV+",
-   "desde": "2026-12-28"
+   "desde": "2026-12-29"
   }
  },
  "trocas": [
@@ -61,6 +13,76 @@
    "de": "Claro tv+",
    "para": "Universal+",
    "dia": "2026-12-25"
+  },
+  {
+   "chave": "tv/60622",
+   "title": "Fargo",
+   "de": "Netflix",
+   "para": "Prime Video",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/6977",
+   "title": "Onde os Fracos Não Têm Vez",
+   "de": "Netflix",
+   "para": "Mercado Play",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/72190",
+   "title": "Guerra Mundial Z",
+   "de": "Netflix",
+   "para": "Paramount+",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/38365",
+   "title": "Gente Grande",
+   "de": "Netflix",
+   "para": "Prime Video",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/455980",
+   "title": "Te Peguei!",
+   "de": "Netflix",
+   "para": "Universal+",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/337170",
+   "title": "Feito na América",
+   "de": "Netflix",
+   "para": "Prime Video",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/228150",
+   "title": "Corações de Ferro",
+   "de": "Netflix",
+   "para": "HBO Max",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/1593",
+   "title": "Uma Noite no Museu",
+   "de": "Netflix",
+   "para": "Apple TV+",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/9654",
+   "title": "Uma Saída de Mestre",
+   "de": "Netflix",
+   "para": "Mercado Play",
+   "dia": "2026-12-29"
+  },
+  {
+   "chave": "movie/429617",
+   "title": "Homem-Aranha: Longe de Casa",
+   "de": "Netflix",
+   "para": "Apple TV+",
+   "dia": "2026-12-29"
   }
  ]
 }

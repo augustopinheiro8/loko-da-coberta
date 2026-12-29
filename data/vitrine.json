@@ -52,6 +52,22 @@
   "ate": "2027-01-03",
   "movie": [
    {
+    "id": 1567605,
+    "t": "Ebenezer e os Fantasmas do Natal",
+    "gen": [
+     "Fantasia",
+     "Comédia"
+    ],
+    "p": "/7MBeM27NNcCYUszjTNYJUycPDhV.jpg",
+    "b": "/274ahmbkJSzdmcWrWSTu9DFv5rp.jpg",
+    "sin": "Ebenezer Scrooge é um velho avarento que recebe a visita do fantasma de seu antigo sócio, Jacob Marley, e dos Espíritos do Natal Passado, Presente e Futuro. Os encontros o força a confrontar o próprio passado e a lutar por uma segunda chance de ser feliz.",
+    "yt": "jouBFFKteGY",
+    "fala": "pt",
+    "data": "2026-12-30",
+    "onde": "Digital",
+    "dur": 115
+   },
+   {
     "id": 1300926,
     "t": "Angry Birds 3: O Filme",
     "gen": [
@@ -84,6 +100,21 @@
     "dur": 128
    },
    {
+    "id": 1766439,
+    "t": "Meu Encontro com Golfinhos",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/nX9rBOG4DcxNh3UBBd23Jvjiozb.jpg",
+    "b": "/mabNZHT3jq897UDiqMTQLMuXPYS.jpg",
+    "sin": "A bióloga marinha suíça Angela Ziltener mergulha com golfinhos selvagens no Mar Vermelho há mais de 15 anos. O que começou como um estudo científico transformou-se numa jornada profundamente pessoal. À medida que se via cada vez mais imersa no mundo dos golfinhos, Angela deparou-se com uma pergunta mais profunda: quem estava, na verdade, observando quem?",
+    "yt": "xBtNEDsRp_U",
+    "fala": "orig",
+    "data": "2026-12-28",
+    "onde": "Netflix",
+    "dur": 80
+   },
+   {
     "id": 1284186,
     "t": "Sacrifício",
     "gen": [
@@ -98,6 +129,19 @@
     "data": "2026-12-30",
     "onde": "Prime Video",
     "dur": 103
+   },
+   {
+    "id": 1470173,
+    "t": "Homens mortos não contam histórias",
+    "gen": [
+     "Terror"
+    ],
+    "p": "/e2IsRDY2w692MkkP65dCprEE26Q.jpg",
+    "b": "/wrMbfX0dktPUpVUOOmNJnnB9TRR.jpg",
+    "sin": "Dois assassinos em série que não se conhecem atacam nos mesmos locais e com o mesmo padrão de vítimas. O Diabo faz um pacto com um deles: ajudá-lo a levar o outro para o inferno em troca de uns anos a mais de matança.",
+    "data": "2027-01-01",
+    "onde": "Cinema",
+    "dur": 70
    },
    {
     "id": 1816371,
@@ -127,19 +171,6 @@
     "data": "2027-01-01",
     "onde": "Cinema",
     "dur": 12
-   },
-   {
-    "id": 1470173,
-    "t": "Homens mortos não contam histórias",
-    "gen": [
-     "Terror"
-    ],
-    "p": "/e2IsRDY2w692MkkP65dCprEE26Q.jpg",
-    "b": "/wrMbfX0dktPUpVUOOmNJnnB9TRR.jpg",
-    "sin": "Dois assassinos em série que não se conhecem atacam nos mesmos locais e com o mesmo padrão de vítimas. O Diabo faz um pacto com um deles: ajudá-lo a levar o outro para o inferno em troca de uns anos a mais de matança.",
-    "data": "2027-01-01",
-    "onde": "Cinema",
-    "dur": 70
    }
   ],
   "tv": [
@@ -159,6 +190,22 @@
     "temp": 35
    },
    {
+    "id": 249037,
+    "t": "O Gêmeo",
+    "gen": [
+     "Crime",
+     "Drama"
+    ],
+    "p": "/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
+    "b": "/mmooHr5bUF3zzWnNzj7W0SYccFJ.jpg",
+    "sin": "Após um trágico acidente, um homem desesperado recorre ao irmão gêmeo distante e à cunhada, desencadeando uma série de acontecimentos devastadores.",
+    "yt": "OCdw-QVXUbU",
+    "fala": "orig",
+    "data": "2027-01-01",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
     "id": 243200,
     "t": "Animal",
     "gen": [
@@ -174,20 +221,19 @@
     "temp": 2
    },
    {
-    "id": 249037,
-    "t": "O Gêmeo",
+    "id": 293691,
+    "t": "Uma Noite em Idaho",
     "gen": [
-     "Crime",
-     "Drama"
+     "Documentário"
     ],
-    "p": "/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
-    "b": "/mmooHr5bUF3zzWnNzj7W0SYccFJ.jpg",
-    "sin": "Após um trágico acidente, um homem desesperado recorre ao irmão gêmeo distante e à cunhada, desencadeando uma série de acontecimentos devastadores.",
-    "yt": "OCdw-QVXUbU",
+    "p": "/azMkS2sdQCCAs42ZslqFjc57ZuH.jpg",
+    "b": "/eFK1v31SCDgctunzLxFdXtPqpik.jpg",
+    "sin": "Na noite de 13 de novembro de 2022, quatro estudantes universitários foram brutalmente assassinados em uma casa fora do campus, na tranquila cidade universitária de Moscow, Idaho. Com acesso exclusivo e íntimo às pessoas mais próximas das vítimas, Uma Noite em Idaho: Os Assassinatos na Faculdade explora os desdobramentos emocionais dessa tragédia estadunidense e suas consequências contínuas.",
+    "yt": "Ro_qTgaXCPk",
     "fala": "orig",
-    "data": "2027-01-01",
-    "onde": "Netflix",
-    "temp": 1
+    "data": "2026-12-28",
+    "onde": "Prime Video",
+    "temp": 2
    },
    {
     "id": 219053,
@@ -219,6 +265,19 @@
     "temp": 5
    },
    {
+    "id": 346891,
+    "t": "Como a Magia é Feita",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/duumuW0R7dmlZNqQenneAWL2pAI.jpg",
+    "b": "/5OGoOp2jyGU5Hjorysqk4NFENam.jpg",
+    "sin": "Série documental de 8 episódios que oferece aos fãs uma visão exclusiva dos bastidores da produção da série original da HBO, Harry Potter e a Pedra Filosofal.",
+    "data": "2026-12-28",
+    "onde": "HBO Max",
+    "temp": 1
+   },
+   {
     "id": 286867,
     "t": "Brincando com Fogo: Itália",
     "gen": [
@@ -230,37 +289,6 @@
     "data": "2027-01-01",
     "onde": "Netflix",
     "temp": 2
-   },
-   {
-    "id": 293691,
-    "t": "Uma Noite em Idaho",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/azMkS2sdQCCAs42ZslqFjc57ZuH.jpg",
-    "b": "/eFK1v31SCDgctunzLxFdXtPqpik.jpg",
-    "sin": "Na noite de 13 de novembro de 2022, quatro estudantes universitários foram brutalmente assassinados em uma casa fora do campus, na tranquila cidade universitária de Moscow, Idaho. Com acesso exclusivo e íntimo às pessoas mais próximas das vítimas, Uma Noite em Idaho: Os Assassinatos na Faculdade explora os desdobramentos emocionais dessa tragédia estadunidense e suas consequências contínuas.",
-    "yt": "Ro_qTgaXCPk",
-    "fala": "orig",
-    "data": "2026-12-28",
-    "onde": "Prime Video",
-    "temp": 2
-   },
-   {
-    "id": 344317,
-    "t": "Sob Influência: A Coreia das Drogas",
-    "gen": [
-     "Documentário",
-     "Crime"
-    ],
-    "p": "/tfPRtC8ttsQ1QyRYPko9Vgmroe6.jpg",
-    "b": "/4d524wEgiA1uSOJCEinwf5XlVHi.jpg",
-    "sin": "Drogas entregues na porta de casa em apenas 30 minutos. Descubra a dura realidade da alarmante crise de drogas na Coreia do Sul nesta série documental perturbadora.",
-    "yt": "YB9htITt684",
-    "fala": "orig",
-    "data": "2026-12-29",
-    "onde": "Netflix",
-    "temp": 1
    }
   ]
  }
