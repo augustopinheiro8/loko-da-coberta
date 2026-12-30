@@ -65,7 +65,7 @@
     "fala": "pt",
     "data": "2026-12-30",
     "onde": "Digital",
-    "dur": 115
+    "dur": 116
    },
    {
     "id": 1300926,
@@ -144,19 +144,6 @@
     "dur": 70
    },
    {
-    "id": 1816371,
-    "t": "Vai piorar muito antes de melhorar",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/sHrmHcaGGcherzZYs3bJDFPm4r6.jpg",
-    "b": "/wYovTkLOOVMa4cv9d3hGZ3vnzto.jpg",
-    "sin": "Gravado durante uma noite chuvosa, pós primeiro turno das eleições brasileiras.",
-    "data": "2026-12-30",
-    "onde": "Digital",
-    "dur": 6
-   },
-   {
     "id": 1839262,
     "t": "Vinho Seco",
     "gen": [
@@ -171,6 +158,19 @@
     "data": "2027-01-01",
     "onde": "Cinema",
     "dur": 12
+   },
+   {
+    "id": 1816371,
+    "t": "Vai piorar muito antes de melhorar",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/sHrmHcaGGcherzZYs3bJDFPm4r6.jpg",
+    "b": "/wYovTkLOOVMa4cv9d3hGZ3vnzto.jpg",
+    "sin": "Gravado durante uma noite chuvosa, pós primeiro turno das eleições brasileiras.",
+    "data": "2026-12-30",
+    "onde": "Digital",
+    "dur": 6
    }
   ],
   "tv": [
@@ -190,13 +190,42 @@
     "temp": 35
    },
    {
+    "id": 344317,
+    "t": "Sob Influência: A Coreia das Drogas",
+    "gen": [
+     "Documentário",
+     "Crime"
+    ],
+    "p": "/2CRS8avK4a29JwjqmSfPp0Djn40.jpg",
+    "b": "/4d524wEgiA1uSOJCEinwf5XlVHi.jpg",
+    "sin": "Drogas entregues na porta de casa em apenas 30 minutos. Descubra a dura realidade da alarmante crise de drogas na Coreia do Sul nesta série documental perturbadora.",
+    "yt": "YB9htITt684",
+    "fala": "orig",
+    "data": "2026-12-29",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
+    "id": 346891,
+    "t": "Como a Magia é Feita",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/duumuW0R7dmlZNqQenneAWL2pAI.jpg",
+    "b": "/5OGoOp2jyGU5Hjorysqk4NFENam.jpg",
+    "sin": "Série documental de 8 episódios que oferece aos fãs uma visão exclusiva dos bastidores da produção da série original da HBO, Harry Potter e a Pedra Filosofal.",
+    "data": "2026-12-28",
+    "onde": "HBO Max",
+    "temp": 1
+   },
+   {
     "id": 249037,
     "t": "O Gêmeo",
     "gen": [
      "Crime",
      "Drama"
     ],
-    "p": "/3CLcxocShDRiUk2X2HXzjLd7XYF.jpg",
+    "p": "/hi3ElruL8XVwe6cBmKFpBsnFNd5.jpg",
     "b": "/mmooHr5bUF3zzWnNzj7W0SYccFJ.jpg",
     "sin": "Após um trágico acidente, um homem desesperado recorre ao irmão gêmeo distante e à cunhada, desencadeando uma série de acontecimentos devastadores.",
     "yt": "OCdw-QVXUbU",
@@ -263,32 +292,6 @@
     "data": "2027-01-01",
     "onde": "Prime Video",
     "temp": 5
-   },
-   {
-    "id": 346891,
-    "t": "Como a Magia é Feita",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/duumuW0R7dmlZNqQenneAWL2pAI.jpg",
-    "b": "/5OGoOp2jyGU5Hjorysqk4NFENam.jpg",
-    "sin": "Série documental de 8 episódios que oferece aos fãs uma visão exclusiva dos bastidores da produção da série original da HBO, Harry Potter e a Pedra Filosofal.",
-    "data": "2026-12-28",
-    "onde": "HBO Max",
-    "temp": 1
-   },
-   {
-    "id": 286867,
-    "t": "Brincando com Fogo: Itália",
-    "gen": [
-     "Reality"
-    ],
-    "p": "/1nBoQLJBOj5IMPqdfyQPAw7h1pn.jpg",
-    "b": "/5M3WnHcPHYN3BrLO9ay9VMeKWT2.jpg",
-    "sin": "Um grupo de italianos e italianas atraentes chega ao paraíso, já prontos para festa. Só que, para ganhar o grande prêmio, terão que abrir mão do que mais gostam: o sexo.",
-    "data": "2027-01-01",
-    "onde": "Netflix",
-    "temp": 2
    }
   ]
  }
