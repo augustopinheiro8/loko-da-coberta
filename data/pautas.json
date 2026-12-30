@@ -1,10 +1,28 @@
 {
  "fila": [
   {
+   "chave": "tv/66732",
+   "nome": "Stranger Things",
+   "fato": "Stranger Things vai voltar à Netflix em 2028 com a série derivada 'Other Worlds'.",
+   "assunto": "Stranger Things",
+   "peso": 3,
+   "desde": "2026-12-29",
+   "manchetes": [
+    {
+     "titulo": "Title: ‘Stranger Things’ Is Returning to Netflix in 2028 With New Spin-Off Series ‘Other Worlds’",
+     "site": "hollywood.com",
+     "url": "https://www.hollywood.com/tv/title-stranger-things-is-returning-to-netflix-in-2028-with-new-spin-off-series-other-worlds-61031911",
+     "data": "2026-12-28T15:59:58.000Z",
+     "vezes": 1,
+     "chave": "tv/66732"
+    }
+   ]
+  },
+  {
    "chave": "movie/1170608",
    "nome": "Dune: Part Three",
-   "fato": "Dune: Parte Três virou o filme da franquia mais rápido a chegar a US$ 100 milhões no IMAX.",
-   "assunto": "Dune: Part Three",
+   "fato": "Duna: Parte Três quebra recorde da franquia e é o mais rápido a chegar a US$ 100 milhões no IMAX.",
+   "assunto": "Duna: Parte Três",
    "peso": 2,
    "desde": "2026-12-29",
    "manchetes": [
@@ -21,14 +39,6 @@
      "site": "movies.mxdwn.com",
      "url": "https://movies.mxdwn.com/news/dune-part-three-becomes-the-fastest-in-the-franchise-to-make-100-million-in-imax/",
      "data": "2026-12-29T04:00:04.000Z",
-     "vezes": 1,
-     "chave": "movie/1170608"
-    },
-    {
-     "titulo": "Dune: Part Three Breaks Franchise Record as Box Office Momentum Surges - Comic Book Movies and Superhero Movie News - SuperHeroHype",
-     "site": "superherohype.com",
-     "url": "https://www.superherohype.com/movies/721024-dune-part-three-breaks-franchise-box-office-record",
-     "data": "2026-12-28T20:53:05.000Z",
      "vezes": 1,
      "chave": "movie/1170608"
     }
@@ -87,52 +97,151 @@
    ]
   },
   {
-   "chave": "movie/969681",
-   "nome": "Spider-Man: Brand New Day",
-   "fato": "A versão estendida de Homem-Aranha: Brand New Day já está na Netflix.",
-   "assunto": "Spider-Man: Brand New Day",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "What’s new in Spider-Man: Brand New Day extended cut? Every scene you need to look out for while streaming on Netflix",
-     "site": "indiatimes.com",
-     "url": "https://www.indiatimes.com/trending/whats-new-in-spider-man-brand-new-day-extended-cut-every-scene-you-need-to-look-out-for-while-streaming-on-netflix/articleshow/137146760.html",
-     "data": "2026-12-29T18:02:00.000Z",
-     "vezes": 1,
-     "chave": "movie/969681"
-    },
-    {
-     "titulo": "What’s New In The Spider-Man: Brand New Day Extended Cut That’s Now Streaming?",
-     "site": "cinemablend.com",
-     "url": "https://www.cinemablend.com/movies/whats-new-spider-man-brand-new-day-extended-cut-streaming-netflix-timestamps",
-     "data": "2026-12-29T14:01:59.000Z",
-     "vezes": 1,
-     "chave": "movie/969681"
-    }
-   ]
-  },
-  {
    "chave": "tv/82596",
    "nome": "Emily in Paris",
-   "fato": "A última temporada de Emily em Paris estreou em primeiro lugar no top da Netflix.",
+   "fato": "Emily em Paris, em sua temporada final, teve a maior estreia de 2026 para uma série de comédia da Netflix.",
    "assunto": "Emily em Paris",
    "peso": 2,
    "desde": "2026-12-29",
    "manchetes": [
     {
-     "titulo": "\"Emily in Paris\": última temporada conquista primeiro lugar do top da Netflix",
-     "site": "sapo.pt",
-     "url": "https://sapo.pt/artigo/emily-in-paris-ultima-temporada-conquista-primeiro-lugar-do-top-da-netflix-6b338514425707e5ab18b4cc",
-     "data": "2026-12-29T10:01:56.000Z",
+     "titulo": "Emily em Paris tem maior estreia de 2026 para uma série de comédia da Netflix",
+     "site": "omelete.com.br",
+     "url": "https://www.omelete.com.br/series-tv/emily-em-paris-maior-estreia-de-2026-comedia-da-netflix",
+     "data": "2026-12-29T22:35:17.000Z",
+     "vezes": 1,
+     "chave": "tv/82596"
+    },
+    {
+     "titulo": "Netflix top 10 shows — the 3 to watch this week, including the globe-trotting final season 'Emily in Paris' (Dec. 29-Jan. 4)",
+     "site": "tomsguide.com",
+     "url": "https://www.tomsguide.com/entertainment/netflix/netflix-top-10-shows-the-3-to-watch-this-week-including-the-globe-trotting-final-season-emily-in-paris-dec-29-jan-4",
+     "data": "2026-12-29T19:24:38.000Z",
      "vezes": 1,
      "chave": "tv/82596"
     }
    ]
+  },
+  {
+   "chave": "tv/63926",
+   "nome": "ワンパンマン",
+   "fato": "A 3ª temporada de One-Punch Man tem data e plataformas de streaming confirmadas para a volta em 2027.",
+   "assunto": "One-Punch Man",
+   "peso": 2,
+   "desde": "2026-12-29",
+   "manchetes": [
+    {
+     "titulo": "One-Punch Man Season 3 Confirms Streaming Date & Platforms for 2027 Return - Watch Trailer",
+     "site": "comicbook.com",
+     "url": "https://comicbook.com/anime/news/one-punch-man-season-3-confirms-streaming-date-platforms-for-2027-return-watch-trailer/",
+     "data": "2026-12-29T16:19:06.000Z",
+     "vezes": 1,
+     "chave": "tv/63926"
+    }
+   ]
+  },
+  {
+   "chave": "tv/37854",
+   "nome": "ワンピース",
+   "fato": "A 3ª temporada do live-action de One Piece da Netflix tem estreia marcada para 4 de fevereiro de 2027, com 7 episódios.",
+   "assunto": "One Piece",
+   "peso": 2,
+   "desde": "2026-12-29",
+   "manchetes": [
+    {
+     "titulo": "One Piece season 3 release date: Battle of Alabasta set for 2027",
+     "site": "el-balad.com",
+     "url": "https://www.el-balad.com/17080893",
+     "data": "2026-12-29T12:58:15.000Z",
+     "vezes": 1,
+     "chave": "tv/37854"
+    },
+    {
+     "titulo": "The One Piece Netflix release date Feb. 4, 2027: 7 episodes",
+     "site": "el-balad.com",
+     "url": "https://www.el-balad.com/17080791",
+     "data": "2026-12-29T07:19:11.000Z",
+     "vezes": 1,
+     "chave": "tv/37854"
+    }
+   ]
+  },
+  {
+   "chave": "tv/114461",
+   "nome": "Ahsoka",
+   "fato": "Ahsoka 2ª temporada estreia em janeiro e a Lucasfilm responde às críticas dos fãs.",
+   "assunto": "Ahsoka",
+   "peso": 2,
+   "desde": "2026-12-29",
+   "manchetes": [
+    {
+     "titulo": "Ahsoka Season 2's Repeated Star Wars Story Complaint Addressed By Dave Filoni",
+     "site": "screenrant.com",
+     "url": "https://screenrant.com/ahsoka-season-2-star-wars-repeated-characters-dave-filoni/",
+     "data": "2026-12-29T17:19:04.000Z",
+     "vezes": 1,
+     "chave": "tv/114461"
+    }
+   ]
+  },
+  {
+   "chave": "movie/1314481",
+   "nome": "The Devil Wears Prada 2",
+   "fato": "Saiu o trailer final de O Diabo Veste Prada 2.",
+   "assunto": "O Diabo Veste Prada 2",
+   "peso": 2,
+   "desde": "2026-12-29",
+   "manchetes": [
+    {
+     "titulo": "Grand Finale Trailer for 'The Devil Wears Prada 2' Fashion Comedy | FirstShowing.net",
+     "site": "firstshowing.net",
+     "url": "https://www.firstshowing.net/2026/grand-finale-trailer-for-the-devil-wears-prada-2-fashion-comedy/",
+     "data": "2026-04-06T16:28:36.000Z",
+     "vezes": 1,
+     "chave": "movie/1314481"
+    }
+   ]
   }
  ],
- "recusadas": [],
+ "recusadas": [
+  {
+   "chave": "movie/969681",
+   "dia": "2026-12-29",
+   "fato": "Homem-Aranha: Um Novo Dia chega à Netflix em versão estendida, diferente da exibida nos cinemas.",
+   "motivo": "a revisão barrou: Nenhum fato diz que a versão estendida foi relançada por causa da bilheteria; F15 e F24 só registram o anúncio e a data do relançamento. | A piada inventa um detalhe de cena (esperar"
+  }
+ ],
  "roteiros": [
+  {
+   "dia": "2026-12-29",
+   "chave": "movie/1003596",
+   "titulo": "Doutor Destino caiu 68% e mesmo assim ninguém tirou ele do topo",
+   "gancho": "O novo Vingadores caiu sessenta e oito por cento e continuou em primeiro lugar.",
+   "cenas": [
+    {
+     "fala": "No fim de semana de Natal, Vingadores: Doutor Destino fez cerca de cento e dezoito milhões de dólares nos Estados Unidos e no Canadá. E liderou de novo.",
+     "tela": "Fim de semana de Natal no topo"
+    },
+    {
+     "fala": "Só cai tanto quem sai lá de cima: foi o maior fim de semana de estreia já registrado por lá, e o total chega a cerca de um bilhão e meio de dólares no mundo, pelas estimativas.",
+     "tela": "Um bilhão e meio no mundo"
+    },
+    {
+     "fala": "E essa largada tem dono. Robert Downey Júnior, o Tony Stark de antes, só topou virar o Doutor Destino se os irmãos Russo, de Guerra Infinita e Ultimato, voltassem também.",
+     "tela": "Downey só voltou com Russo"
+    },
+    {
+     "fala": "O teste vem em janeiro, quando chega um grande filme de terror que pode brigar pelo topo.",
+     "tela": "Terror chega em janeiro"
+    },
+    {
+     "fala": "E a continuação já tem data: dezessete de dezembro de dois mil e vinte e sete.",
+     "tela": "Continuação: dezembro do ano que vem"
+    }
+   ],
+   "veredito": "A Marvel vendeu a volta da equipe de Ultimato, e um ano até a continuação é a espera certa.",
+   "pergunta": "Queda de sessenta e oito por cento: sinal de cansaço ou só efeito de uma estreia gigante?"
+  },
   {
    "dia": "2026-12-29",
    "chave": "tv/224377",
