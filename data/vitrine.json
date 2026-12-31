@@ -11,18 +11,18 @@
   "Mercado Play": "/qZ2joOLvpigsdDmqJArS1pt7YxU.png"
  },
  "dicas": {
-  "desde": "2026-12-24",
+  "desde": "2026-12-31",
   "movie": [
-   1949,
-   411088,
-   13008,
-   332562
+   10673,
+   398978,
+   19899,
+   57214
   ],
   "tv": [
-   65494,
-   154385,
-   97546,
-   85526
+   87739,
+   1438,
+   93740,
+   4588
   ],
   "usadas": {
    "movie": [
@@ -33,7 +33,11 @@
     1949,
     411088,
     13008,
-    332562
+    332562,
+    10673,
+    398978,
+    19899,
+    57214
    ],
    "tv": [
     87108,
@@ -43,7 +47,11 @@
     65494,
     154385,
     97546,
-    85526
+    85526,
+    87739,
+    1438,
+    93740,
+    4588
    ]
   }
  },
@@ -65,7 +73,7 @@
     "fala": "pt",
     "data": "2026-12-30",
     "onde": "Digital",
-    "dur": 116
+    "dur": 120
    },
    {
     "id": 1300926,
@@ -98,6 +106,20 @@
     "data": "2026-12-31",
     "onde": "Cinema",
     "dur": 128
+   },
+   {
+    "id": 1433568,
+    "t": "Enforcados 4",
+    "gen": [
+     "Thriller",
+     "Mistério"
+    ],
+    "p": "/jjQSVH7p1cvJqbbKEsYzdmcakJG.jpg",
+    "b": "/2VDV1ZBHV1PKKBcWjRRCydZO1YR.jpg",
+    "sin": "Uma mulher está morta, outra está possuída. Agora, uma sobrinha desesperada e seus aliados têm sete dias para quebrar a maldição antes que o mal também os devore.",
+    "data": "2026-12-30",
+    "onde": "Netflix",
+    "dur": 115
    },
    {
     "id": 1766439,
@@ -144,33 +166,20 @@
     "dur": 70
    },
    {
-    "id": 1839262,
-    "t": "Vinho Seco",
+    "id": 1465591,
+    "t": "Billy Idol Deveria Estar Morto",
     "gen": [
-     "Thriller",
-     "Drama"
+     "Documentário",
+     "Música"
     ],
-    "p": "/mlFZbvf8oLjHzbfQ2z4F7ZbMXlO.jpg",
-    "b": "/rwymptX730BtkQA55Hjp2x4zCnG.jpg",
-    "sin": "Um homem, uma estrela do cinema e um vinho seco para um último brinde.",
-    "yt": "Y5XM-PmpPRg",
-    "fala": "pt",
-    "data": "2027-01-01",
-    "onde": "Cinema",
-    "dur": 12
-   },
-   {
-    "id": 1816371,
-    "t": "Vai piorar muito antes de melhorar",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/sHrmHcaGGcherzZYs3bJDFPm4r6.jpg",
-    "b": "/wYovTkLOOVMa4cv9d3hGZ3vnzto.jpg",
-    "sin": "Gravado durante uma noite chuvosa, pós primeiro turno das eleições brasileiras.",
+    "p": "/eQ6Pn6uhggqViSvjdHyHpycE8VA.jpg",
+    "b": "/yDwaf1LUyJnZf48XMfm0gJWhqb.jpg",
+    "sin": "A jornada do roqueiro punk Billy Idol, que saiu do cenário underground para se tornar um ícone do pop: sua fama, suas lutas contra as drogas e seu poderoso retorno à música.",
+    "yt": "eByNViJ8388",
+    "fala": "orig",
     "data": "2026-12-30",
-    "onde": "Digital",
-    "dur": 6
+    "onde": "Universal+",
+    "dur": 121
    }
   ],
   "tv": [
@@ -190,6 +199,19 @@
     "temp": 35
    },
    {
+    "id": 346891,
+    "t": "Como a Magia é Feita",
+    "gen": [
+     "Documentário"
+    ],
+    "p": "/duumuW0R7dmlZNqQenneAWL2pAI.jpg",
+    "b": "/5OGoOp2jyGU5Hjorysqk4NFENam.jpg",
+    "sin": "Série documental de 8 episódios que oferece aos fãs uma visão exclusiva dos bastidores da produção da série original da HBO, Harry Potter e a Pedra Filosofal.",
+    "data": "2026-12-28",
+    "onde": "HBO Max",
+    "temp": 1
+   },
+   {
     "id": 344317,
     "t": "Sob Influência: A Coreia das Drogas",
     "gen": [
@@ -206,17 +228,19 @@
     "temp": 1
    },
    {
-    "id": 346891,
-    "t": "Como a Magia é Feita",
+    "id": 219053,
+    "t": "Brincando com Fogo: Alemanha",
     "gen": [
-     "Documentário"
+     "Reality"
     ],
-    "p": "/duumuW0R7dmlZNqQenneAWL2pAI.jpg",
-    "b": "/5OGoOp2jyGU5Hjorysqk4NFENam.jpg",
-    "sin": "Série documental de 8 episódios que oferece aos fãs uma visão exclusiva dos bastidores da produção da série original da HBO, Harry Potter e a Pedra Filosofal.",
-    "data": "2026-12-28",
-    "onde": "HBO Max",
-    "temp": 1
+    "p": "/5R1TUuMrf8AConXBbWac9SuYghO.jpg",
+    "b": "/4m1guHlI0yVzMghmkc3qwn4vFen.jpg",
+    "sin": "Dez solteiros atraentes curtem um retiro em um paraíso tropical. Mas para ganhar uma bolada em dinheiro, eles vão precisar resistir às tentações carnais.",
+    "yt": "mXUcnZkw_kM",
+    "fala": "orig",
+    "data": "2026-12-30",
+    "onde": "Netflix",
+    "temp": 3
    },
    {
     "id": 249037,
@@ -235,6 +259,37 @@
     "temp": 1
    },
    {
+    "id": 277010,
+    "t": "Amor sem Idade",
+    "gen": [
+     "Reality"
+    ],
+    "p": "/t2OeGc9iMsTdX1dnnb1tC3sdVLL.jpg",
+    "b": "/nLQoCEOjGtKDzFmoS25auHUACSl.jpg",
+    "sin": "Seis solteiros e solteiras maduros descobrem as dinâmicas dos relacionamentos modernos enquanto buscam o amor e redescobrem a si mesmos neste reality.",
+    "yt": "PutwAZwHIk8",
+    "fala": "orig",
+    "data": "2026-12-30",
+    "onde": "Netflix",
+    "temp": 2
+   },
+   {
+    "id": 339650,
+    "t": "O Dia",
+    "gen": [
+     "Drama",
+     "Crime"
+    ],
+    "p": "/hufdi1NnrWe64GZTx9CdKNuTjax.jpg",
+    "b": "/eZwajFwwsEK8PyntRm6x1VMjZw4.jpg",
+    "sin": "Durante um roubo com reféns que dura um dia, a inspetora Voxley forma uma aliança improvável com Luke, um dos criminosos. Contada sob dois pontos de vista, a história acompanha os esforços da Vox, enquanto Luke lida com motivações pessoais.",
+    "yt": "HejGqY39nds",
+    "fala": "orig",
+    "data": "2026-12-31",
+    "onde": "Paramount+",
+    "temp": 1
+   },
+   {
     "id": 243200,
     "t": "Animal",
     "gen": [
@@ -248,50 +303,6 @@
     "data": "2027-01-01",
     "onde": "Netflix",
     "temp": 2
-   },
-   {
-    "id": 293691,
-    "t": "Uma Noite em Idaho",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/azMkS2sdQCCAs42ZslqFjc57ZuH.jpg",
-    "b": "/eFK1v31SCDgctunzLxFdXtPqpik.jpg",
-    "sin": "Na noite de 13 de novembro de 2022, quatro estudantes universitários foram brutalmente assassinados em uma casa fora do campus, na tranquila cidade universitária de Moscow, Idaho. Com acesso exclusivo e íntimo às pessoas mais próximas das vítimas, Uma Noite em Idaho: Os Assassinatos na Faculdade explora os desdobramentos emocionais dessa tragédia estadunidense e suas consequências contínuas.",
-    "yt": "Ro_qTgaXCPk",
-    "fala": "orig",
-    "data": "2026-12-28",
-    "onde": "Prime Video",
-    "temp": 2
-   },
-   {
-    "id": 219053,
-    "t": "Brincando com Fogo: Alemanha",
-    "gen": [
-     "Reality"
-    ],
-    "p": "/5R1TUuMrf8AConXBbWac9SuYghO.jpg",
-    "b": "/4m1guHlI0yVzMghmkc3qwn4vFen.jpg",
-    "sin": "Dez solteiros atraentes curtem um retiro em um paraíso tropical. Mas para ganhar uma bolada em dinheiro, eles vão precisar resistir às tentações carnais.",
-    "yt": "mXUcnZkw_kM",
-    "fala": "orig",
-    "data": "2026-12-30",
-    "onde": "Netflix",
-    "temp": 3
-   },
-   {
-    "id": 217745,
-    "t": "LOL : Qui rira le dernier ?",
-    "gen": [
-     "Reality",
-     "Comédia"
-    ],
-    "p": "/fEjDxv11H3miUB2Q9nJJiuYbV8G.jpg",
-    "b": "/wUg6BaGZRGmbXoU50fk4jCFlWpc.jpg",
-    "sin": "Patrick Huard convida 10 comediantes para esta experiência única que beira a tortura. Eles passarão seis horas juntos em um espaço fechado onde é proibido rir. O último a rir ganhará o concurso, bem como $ 100.000 para a fundação de sua escolha.",
-    "data": "2027-01-01",
-    "onde": "Prime Video",
-    "temp": 5
    }
   ]
  }
