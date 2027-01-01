@@ -72,15 +72,15 @@
     "yt": "jouBFFKteGY",
     "fala": "pt",
     "data": "2026-12-30",
-    "onde": "Digital",
+    "onde": "Claro tv+",
     "dur": 120
    },
    {
     "id": 1300926,
     "t": "Angry Birds 3: O Filme",
     "gen": [
-     "Aventura",
-     "Animação"
+     "Animação",
+     "Aventura"
     ],
     "p": "/xiDH4CAZoyQTEjiCXdb5XYtLAGx.jpg",
     "b": "/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
@@ -90,6 +90,20 @@
     "data": "2027-01-01",
     "onde": "Cinema",
     "dur": 98
+   },
+   {
+    "id": 1433568,
+    "t": "Enforcados 4",
+    "gen": [
+     "Thriller",
+     "Mistério"
+    ],
+    "p": "/jjQSVH7p1cvJqbbKEsYzdmcakJG.jpg",
+    "b": "/2VDV1ZBHV1PKKBcWjRRCydZO1YR.jpg",
+    "sin": "Uma mulher está morta, outra está possuída. Agora, uma sobrinha desesperada e seus aliados têm sete dias para quebrar a maldição antes que o mal também os devore.",
+    "data": "2026-12-30",
+    "onde": "Netflix",
+    "dur": 115
    },
    {
     "id": 1437981,
@@ -106,20 +120,6 @@
     "data": "2026-12-31",
     "onde": "Cinema",
     "dur": 128
-   },
-   {
-    "id": 1433568,
-    "t": "Enforcados 4",
-    "gen": [
-     "Thriller",
-     "Mistério"
-    ],
-    "p": "/jjQSVH7p1cvJqbbKEsYzdmcakJG.jpg",
-    "b": "/2VDV1ZBHV1PKKBcWjRRCydZO1YR.jpg",
-    "sin": "Uma mulher está morta, outra está possuída. Agora, uma sobrinha desesperada e seus aliados têm sete dias para quebrar a maldição antes que o mal também os devore.",
-    "data": "2026-12-30",
-    "onde": "Netflix",
-    "dur": 115
    },
    {
     "id": 1766439,
@@ -153,19 +153,6 @@
     "dur": 103
    },
    {
-    "id": 1470173,
-    "t": "Homens mortos não contam histórias",
-    "gen": [
-     "Terror"
-    ],
-    "p": "/e2IsRDY2w692MkkP65dCprEE26Q.jpg",
-    "b": "/wrMbfX0dktPUpVUOOmNJnnB9TRR.jpg",
-    "sin": "Dois assassinos em série que não se conhecem atacam nos mesmos locais e com o mesmo padrão de vítimas. O Diabo faz um pacto com um deles: ajudá-lo a levar o outro para o inferno em troca de uns anos a mais de matança.",
-    "data": "2027-01-01",
-    "onde": "Cinema",
-    "dur": 70
-   },
-   {
     "id": 1465591,
     "t": "Billy Idol Deveria Estar Morto",
     "gen": [
@@ -180,6 +167,19 @@
     "data": "2026-12-30",
     "onde": "Universal+",
     "dur": 121
+   },
+   {
+    "id": 1470173,
+    "t": "Homens mortos não contam histórias",
+    "gen": [
+     "Terror"
+    ],
+    "p": "/e2IsRDY2w692MkkP65dCprEE26Q.jpg",
+    "b": "/wrMbfX0dktPUpVUOOmNJnnB9TRR.jpg",
+    "sin": "Dois assassinos em série que não se conhecem atacam nos mesmos locais e com o mesmo padrão de vítimas. O Diabo faz um pacto com um deles: ajudá-lo a levar o outro para o inferno em troca de uns anos a mais de matança.",
+    "data": "2027-01-01",
+    "onde": "Cinema",
+    "dur": 70
    }
   ],
   "tv": [
@@ -197,6 +197,21 @@
     "data": "2027-01-03",
     "onde": "Netflix",
     "temp": 35
+   },
+   {
+    "id": 339650,
+    "t": "O Dia",
+    "gen": [
+     "Drama"
+    ],
+    "p": "/oz3AGkXDfQEzVYgmwBLvFPFCGFO.jpg",
+    "b": "/eZwajFwwsEK8PyntRm6x1VMjZw4.jpg",
+    "sin": "Durante um roubo com reféns que dura um dia, a inspetora Voxley forma uma aliança improvável com Luke, um dos criminosos. Contada sob dois pontos de vista, a história acompanha os esforços da Vox, enquanto Luke lida com motivações pessoais.",
+    "yt": "HejGqY39nds",
+    "fala": "orig",
+    "data": "2026-12-31",
+    "onde": "Paramount+",
+    "temp": 1
    },
    {
     "id": 346891,
@@ -228,21 +243,6 @@
     "temp": 1
    },
    {
-    "id": 219053,
-    "t": "Brincando com Fogo: Alemanha",
-    "gen": [
-     "Reality"
-    ],
-    "p": "/5R1TUuMrf8AConXBbWac9SuYghO.jpg",
-    "b": "/4m1guHlI0yVzMghmkc3qwn4vFen.jpg",
-    "sin": "Dez solteiros atraentes curtem um retiro em um paraíso tropical. Mas para ganhar uma bolada em dinheiro, eles vão precisar resistir às tentações carnais.",
-    "yt": "mXUcnZkw_kM",
-    "fala": "orig",
-    "data": "2026-12-30",
-    "onde": "Netflix",
-    "temp": 3
-   },
-   {
     "id": 249037,
     "t": "O Gêmeo",
     "gen": [
@@ -257,6 +257,21 @@
     "data": "2027-01-01",
     "onde": "Netflix",
     "temp": 1
+   },
+   {
+    "id": 219053,
+    "t": "Brincando com Fogo: Alemanha",
+    "gen": [
+     "Reality"
+    ],
+    "p": "/5R1TUuMrf8AConXBbWac9SuYghO.jpg",
+    "b": "/4m1guHlI0yVzMghmkc3qwn4vFen.jpg",
+    "sin": "Dez solteiros atraentes curtem um retiro em um paraíso tropical. Mas para ganhar uma bolada em dinheiro, eles vão precisar resistir às tentações carnais.",
+    "yt": "mXUcnZkw_kM",
+    "fala": "orig",
+    "data": "2026-12-30",
+    "onde": "Netflix",
+    "temp": 3
    },
    {
     "id": 277010,
@@ -274,34 +289,18 @@
     "temp": 2
    },
    {
-    "id": 339650,
-    "t": "O Dia",
+    "id": 293691,
+    "t": "Uma Noite em Idaho",
     "gen": [
-     "Drama",
-     "Crime"
+     "Documentário"
     ],
-    "p": "/hufdi1NnrWe64GZTx9CdKNuTjax.jpg",
-    "b": "/eZwajFwwsEK8PyntRm6x1VMjZw4.jpg",
-    "sin": "Durante um roubo com reféns que dura um dia, a inspetora Voxley forma uma aliança improvável com Luke, um dos criminosos. Contada sob dois pontos de vista, a história acompanha os esforços da Vox, enquanto Luke lida com motivações pessoais.",
-    "yt": "HejGqY39nds",
+    "p": "/azMkS2sdQCCAs42ZslqFjc57ZuH.jpg",
+    "b": "/eFK1v31SCDgctunzLxFdXtPqpik.jpg",
+    "sin": "Na noite de 13 de novembro de 2022, quatro estudantes universitários foram brutalmente assassinados em uma casa fora do campus, na tranquila cidade universitária de Moscow, Idaho. Com acesso exclusivo e íntimo às pessoas mais próximas das vítimas, Uma Noite em Idaho: Os Assassinatos na Faculdade explora os desdobramentos emocionais dessa tragédia estadunidense e suas consequências contínuas.",
+    "yt": "Ro_qTgaXCPk",
     "fala": "orig",
-    "data": "2026-12-31",
-    "onde": "Paramount+",
-    "temp": 1
-   },
-   {
-    "id": 243200,
-    "t": "Animal",
-    "gen": [
-     "Comédia"
-    ],
-    "p": "/5MGDcHyLLtrnv1v3vMaoJ8sMj7p.jpg",
-    "b": "/jeua3sqZS9JQkOIBToLm6rvNUn9.jpg",
-    "sin": "O veterinário pobretão Antón arruma emprego em uma pet shop chique e deixa de tratar animais de fazenda para dar petiscos premium a bichinhos mimados.",
-    "yt": "UQI8Ac7OJEA",
-    "fala": "orig",
-    "data": "2027-01-01",
-    "onde": "Netflix",
+    "data": "2026-12-28",
+    "onde": "Prime Video",
     "temp": 2
    }
   ]
