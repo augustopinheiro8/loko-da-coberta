@@ -1,11 +1,6 @@
 {
- "atualizado_em": "2026-12-31",
- "pendentes": {
-  "movie/413362": {
-   "valor": "Saiu do catálogo dos streamings",
-   "desde": "2026-12-31"
-  }
- },
+ "atualizado_em": "2027-01-01",
+ "pendentes": {},
  "trocas": [
   {
    "chave": "tv/62560",
