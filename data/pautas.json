@@ -1,204 +1,38 @@
 {
  "fila": [
   {
-   "chave": "tv/66732",
-   "nome": "Stranger Things",
-   "fato": "Stranger Things vai voltar à Netflix em 2028 com a série derivada 'Other Worlds'.",
-   "assunto": "Stranger Things",
-   "peso": 3,
-   "desde": "2026-12-29",
+   "chave": "tv/71912",
+   "nome": "The Witcher",
+   "fato": "A Netflix confirmou oficialmente a janela de estreia da 5ª temporada de “The Witcher”.",
+   "assunto": "The Witcher",
+   "peso": 2,
+   "desde": "2027-01-01",
    "manchetes": [
     {
-     "titulo": "Title: ‘Stranger Things’ Is Returning to Netflix in 2028 With New Spin-Off Series ‘Other Worlds’",
-     "site": "hollywood.com",
-     "url": "https://www.hollywood.com/tv/title-stranger-things-is-returning-to-netflix-in-2028-with-new-spin-off-series-other-worlds-61031911",
-     "data": "2026-12-28T15:59:58.000Z",
+     "titulo": "Netflix Officially Confirms ‘The Witcher’ Season 5 Release Window",
+     "site": "collider.com",
+     "url": "https://collider.com/the-witcher-season-5-netflix-2027-release-window/",
+     "data": "2027-01-01T14:51:57.000Z",
      "vezes": 1,
-     "chave": "tv/66732"
+     "chave": "tv/71912"
     }
    ]
   },
   {
-   "chave": "movie/1170608",
-   "nome": "Dune: Part Three",
-   "fato": "Duna: Parte Três quebra recorde da franquia e é o mais rápido a chegar a US$ 100 milhões no IMAX.",
-   "assunto": "Duna: Parte Três",
+   "chave": "tv/247718",
+   "nome": "MobLand",
+   "fato": "“MobLand” perde cinco grandes estrelas do elenco antes da 3ª temporada.",
+   "assunto": "MobLand",
    "peso": 2,
-   "desde": "2026-12-29",
+   "desde": "2027-01-01",
    "manchetes": [
     {
-     "titulo": "Dune: Part Three breaks an IMAX franchise record. Sleep can wait. · Digg",
-     "site": "digg.com",
-     "url": "https://digg.com/entertainment/8dnl73bp",
-     "data": "2026-12-29T13:14:39.000Z",
+     "titulo": "‘MobLand' Officially Loses 5 Major Stars Ahead of Season 3",
+     "site": "collider.com",
+     "url": "https://collider.com/mobland-season-3-cast-departure/",
+     "data": "2027-01-01T22:00:18.000Z",
      "vezes": 1,
-     "chave": "movie/1170608"
-    },
-    {
-     "titulo": "'Dune: Part Three' Becomes The Fastest In The Franchise To Make $100 Million In IMAX -",
-     "site": "movies.mxdwn.com",
-     "url": "https://movies.mxdwn.com/news/dune-part-three-becomes-the-fastest-in-the-franchise-to-make-100-million-in-imax/",
-     "data": "2026-12-29T04:00:04.000Z",
-     "vezes": 1,
-     "chave": "movie/1170608"
-    }
-   ]
-  },
-  {
-   "chave": "movie/1260649",
-   "nome": "Jumanji: Open World",
-   "fato": "Jumanji: Open World estreou no Natal com US$ 56 milhões, a segunda melhor abertura da franquia reiniciada.",
-   "assunto": "Jumanji: Open World",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "'Jumanji: Open World' Scores $56 Million Christmas Debut, Second-Best Opening in Rebooted Franchise",
-     "site": "enstarz.com",
-     "url": "https://www.enstarz.com/articles/247266/20261228/jumanji-open-world-56-million-christmas-opening.htm",
-     "data": "2026-12-28T20:00:23.000Z",
-     "vezes": 1,
-     "chave": "movie/1260649"
-    },
-    {
-     "titulo": "What Jumanji: Open World's Box Office Means For The Future Of The Franchise - SlashFilm",
-     "site": "slashfilm.com",
-     "url": "https://www.slashfilm.com/2358078/jumanji-open-world-box-office-franchise-future-meaning/",
-     "data": "2026-12-28T21:00:00.000Z",
-     "vezes": 1,
-     "chave": "movie/1260649"
-    }
-   ]
-  },
-  {
-   "chave": "movie/1248832",
-   "nome": "Digger",
-   "fato": "O filme Digger, com Tom Cruise, chegou às plataformas digitais.",
-   "assunto": "Digger",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "‘Digger’ comes to digital but when will ‘Digger’ be streaming on HBO Max?",
-     "site": "decider.com",
-     "url": "https://decider.com/2026/12/29/when-will-digger-movie-be-streaming-digger-hbo-max-release-date/",
-     "data": "2026-12-29T16:00:00.000Z",
-     "vezes": 1,
-     "chave": "movie/1248832"
-    },
-    {
-     "titulo": "‘Digger’ is now streaming — How to watch the Tom Cruise movie at home",
-     "site": "pagesix.com",
-     "url": "https://pagesix.com/2026/12/29/entertainment/heres-how-to-stream-digger-at-home-digital-release-date/",
-     "data": "2026-12-29T10:00:00.000Z",
-     "vezes": 1,
-     "chave": "movie/1248832"
-    }
-   ]
-  },
-  {
-   "chave": "tv/82596",
-   "nome": "Emily in Paris",
-   "fato": "Emily em Paris, em sua temporada final, teve a maior estreia de 2026 para uma série de comédia da Netflix.",
-   "assunto": "Emily em Paris",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "Emily em Paris tem maior estreia de 2026 para uma série de comédia da Netflix",
-     "site": "omelete.com.br",
-     "url": "https://www.omelete.com.br/series-tv/emily-em-paris-maior-estreia-de-2026-comedia-da-netflix",
-     "data": "2026-12-29T22:35:17.000Z",
-     "vezes": 1,
-     "chave": "tv/82596"
-    },
-    {
-     "titulo": "Netflix top 10 shows — the 3 to watch this week, including the globe-trotting final season 'Emily in Paris' (Dec. 29-Jan. 4)",
-     "site": "tomsguide.com",
-     "url": "https://www.tomsguide.com/entertainment/netflix/netflix-top-10-shows-the-3-to-watch-this-week-including-the-globe-trotting-final-season-emily-in-paris-dec-29-jan-4",
-     "data": "2026-12-29T19:24:38.000Z",
-     "vezes": 1,
-     "chave": "tv/82596"
-    }
-   ]
-  },
-  {
-   "chave": "tv/63926",
-   "nome": "ワンパンマン",
-   "fato": "A 3ª temporada de One-Punch Man tem data e plataformas de streaming confirmadas para a volta em 2027.",
-   "assunto": "One-Punch Man",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "One-Punch Man Season 3 Confirms Streaming Date & Platforms for 2027 Return - Watch Trailer",
-     "site": "comicbook.com",
-     "url": "https://comicbook.com/anime/news/one-punch-man-season-3-confirms-streaming-date-platforms-for-2027-return-watch-trailer/",
-     "data": "2026-12-29T16:19:06.000Z",
-     "vezes": 1,
-     "chave": "tv/63926"
-    }
-   ]
-  },
-  {
-   "chave": "tv/37854",
-   "nome": "ワンピース",
-   "fato": "A 3ª temporada do live-action de One Piece da Netflix tem estreia marcada para 4 de fevereiro de 2027, com 7 episódios.",
-   "assunto": "One Piece",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "One Piece season 3 release date: Battle of Alabasta set for 2027",
-     "site": "el-balad.com",
-     "url": "https://www.el-balad.com/17080893",
-     "data": "2026-12-29T12:58:15.000Z",
-     "vezes": 1,
-     "chave": "tv/37854"
-    },
-    {
-     "titulo": "The One Piece Netflix release date Feb. 4, 2027: 7 episodes",
-     "site": "el-balad.com",
-     "url": "https://www.el-balad.com/17080791",
-     "data": "2026-12-29T07:19:11.000Z",
-     "vezes": 1,
-     "chave": "tv/37854"
-    }
-   ]
-  },
-  {
-   "chave": "tv/114461",
-   "nome": "Ahsoka",
-   "fato": "Ahsoka 2ª temporada estreia em janeiro e a Lucasfilm responde às críticas dos fãs.",
-   "assunto": "Ahsoka",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "Ahsoka Season 2's Repeated Star Wars Story Complaint Addressed By Dave Filoni",
-     "site": "screenrant.com",
-     "url": "https://screenrant.com/ahsoka-season-2-star-wars-repeated-characters-dave-filoni/",
-     "data": "2026-12-29T17:19:04.000Z",
-     "vezes": 1,
-     "chave": "tv/114461"
-    }
-   ]
-  },
-  {
-   "chave": "movie/1314481",
-   "nome": "The Devil Wears Prada 2",
-   "fato": "Saiu o trailer final de O Diabo Veste Prada 2.",
-   "assunto": "O Diabo Veste Prada 2",
-   "peso": 2,
-   "desde": "2026-12-29",
-   "manchetes": [
-    {
-     "titulo": "Grand Finale Trailer for 'The Devil Wears Prada 2' Fashion Comedy | FirstShowing.net",
-     "site": "firstshowing.net",
-     "url": "https://www.firstshowing.net/2026/grand-finale-trailer-for-the-devil-wears-prada-2-fashion-comedy/",
-     "data": "2026-04-06T16:28:36.000Z",
-     "vezes": 1,
-     "chave": "movie/1314481"
+     "chave": "tv/247718"
     }
    ]
   }
@@ -209,9 +43,51 @@
    "dia": "2026-12-29",
    "fato": "Homem-Aranha: Um Novo Dia chega à Netflix em versão estendida, diferente da exibida nos cinemas.",
    "motivo": "a revisão barrou: Nenhum fato diz que a versão estendida foi relançada por causa da bilheteria; F15 e F24 só registram o anúncio e a data do relançamento. | A piada inventa um detalhe de cena (esperar"
+  },
+  {
+   "chave": "tv/114461",
+   "dia": "2027-01-01",
+   "fato": "A 2ª temporada de “Ahsoka” estreia em 20 de janeiro com dois episódios.",
+   "motivo": "não é de agora (2026-12-18)"
+  },
+  {
+   "chave": "tv/224377",
+   "dia": "2027-01-01",
+   "fato": "Bonnie Hill foi escolhida como a nova Ginny Weasley na série “Harry Potter” da HBO, após mudanças no elenco da 2ª temporada.",
+   "motivo": "não é de agora (2026-09-04)"
   }
  ],
  "roteiros": [
+  {
+   "dia": "2027-01-01",
+   "chave": "movie/1170608",
+   "titulo": "“Duna: Parte Três” perdeu a festa na China, mas estreou no dia marcado",
+   "gancho": "Depois de uma frase sobre um manto, Duna Parte Três perdeu a première na China.",
+   "cenas": [
+    {
+     "fala": "A figurinista Jacqueline West contou que o manto de Paul foi inspirado numa peça que ela viu o Dalai Lama usar.",
+     "tela": "O manto da discórdia"
+    },
+    {
+     "fala": "Depois disso, as sessões antecipadas em Pequim, Xangai e Shenzhen foram retiradas, e a première de Pequim foi cancelada dois dias antes da data.",
+     "tela": "Première em Pequim cancelada"
+    },
+    {
+     "fala": "A conta oficial do filme falou só em ajustes na programação. Ninguém deu motivo oficial, e lá todo filme passa por um órgão que pode barrar sem explicar.",
+     "tela": "Sem motivo oficial"
+    },
+    {
+     "fala": "Só que a estreia continuou no calendário. No dia trinta e um de dezembro, como previsto, os fãs lotaram as salas, até um Imax em Pequim.",
+     "tela": "Estreia mantida na China"
+    },
+    {
+     "fala": "Caiu o tapete vermelho e ficou a sala escura. E é o fim da trilogia, com Paul já Imperador.",
+     "tela": "O capítulo final"
+    }
+   ],
+   "veredito": "Cancelaram a festa, não o filme, e quem comprou ingresso agradece.",
+   "pergunta": "Figurinista deve contar de onde tirou a inspiração ou guardar segredo?"
+  },
   {
    "dia": "2026-12-29",
    "chave": "movie/1003596",
