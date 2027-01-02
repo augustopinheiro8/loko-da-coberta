@@ -1,42 +1,5 @@
 {
- "fila": [
-  {
-   "chave": "tv/71912",
-   "nome": "The Witcher",
-   "fato": "A Netflix confirmou oficialmente a janela de estreia da 5ª temporada de “The Witcher”.",
-   "assunto": "The Witcher",
-   "peso": 2,
-   "desde": "2027-01-01",
-   "manchetes": [
-    {
-     "titulo": "Netflix Officially Confirms ‘The Witcher’ Season 5 Release Window",
-     "site": "collider.com",
-     "url": "https://collider.com/the-witcher-season-5-netflix-2027-release-window/",
-     "data": "2027-01-01T14:51:57.000Z",
-     "vezes": 1,
-     "chave": "tv/71912"
-    }
-   ]
-  },
-  {
-   "chave": "tv/247718",
-   "nome": "MobLand",
-   "fato": "“MobLand” perde cinco grandes estrelas do elenco antes da 3ª temporada.",
-   "assunto": "MobLand",
-   "peso": 2,
-   "desde": "2027-01-01",
-   "manchetes": [
-    {
-     "titulo": "‘MobLand' Officially Loses 5 Major Stars Ahead of Season 3",
-     "site": "collider.com",
-     "url": "https://collider.com/mobland-season-3-cast-departure/",
-     "data": "2027-01-01T22:00:18.000Z",
-     "vezes": 1,
-     "chave": "tv/247718"
-    }
-   ]
-  }
- ],
+ "fila": [],
  "recusadas": [
   {
    "chave": "movie/969681",
@@ -55,6 +18,18 @@
    "dia": "2027-01-01",
    "fato": "Bonnie Hill foi escolhida como a nova Ginny Weasley na série “Harry Potter” da HBO, após mudanças no elenco da 2ª temporada.",
    "motivo": "não é de agora (2026-09-04)"
+  },
+  {
+   "chave": "tv/71912",
+   "dia": "2027-01-02",
+   "fato": "A Netflix confirmou oficialmente a janela de estreia da 5ª temporada de “The Witcher”.",
+   "motivo": "não é de agora (2026-11-16)"
+  },
+  {
+   "chave": "tv/247718",
+   "dia": "2027-01-02",
+   "fato": "“MobLand” perde cinco grandes estrelas do elenco antes da 3ª temporada.",
+   "motivo": "não confirmada: Só consegui abrir o Collider (que não cita comunicado oficial nem dá motivos) e resumos de buscas que dizem que a origem seria um relatório da Deadline. Não achei nenhuma declaração da"
   }
  ],
  "roteiros": [
