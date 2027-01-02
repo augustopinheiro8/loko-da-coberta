@@ -1,6 +1,59 @@
 {
- "atualizado_em": "2027-01-01",
- "pendentes": {},
+ "atualizado_em": "2027-01-02",
+ "pendentes": {
+  "tv/95396": {
+   "valor": "Apple TV+",
+   "desde": "2027-01-02"
+  },
+  "tv/225171": {
+   "valor": "Apple TV+",
+   "desde": "2027-01-02"
+  },
+  "movie/1366": {
+   "valor": "Oldflix",
+   "desde": "2027-01-02"
+  },
+  "movie/1538": {
+   "valor": "Prime Video",
+   "desde": "2027-01-02"
+  },
+  "movie/49051": {
+   "valor": "Universal+",
+   "desde": "2027-01-02"
+  },
+  "movie/57158": {
+   "valor": "Universal+",
+   "desde": "2027-01-02"
+  },
+  "movie/122917": {
+   "valor": "Universal+",
+   "desde": "2027-01-02"
+  },
+  "movie/38": {
+   "valor": "Saiu do catálogo dos streamings",
+   "desde": "2027-01-02"
+  },
+  "movie/1632": {
+   "valor": "Prime Video",
+   "desde": "2027-01-02"
+  },
+  "movie/9614": {
+   "valor": "Saiu do catálogo dos streamings",
+   "desde": "2027-01-02"
+  },
+  "movie/3049": {
+   "valor": "Saiu do catálogo dos streamings",
+   "desde": "2027-01-02"
+  },
+  "movie/109414": {
+   "valor": "Saiu do catálogo dos streamings",
+   "desde": "2027-01-02"
+  },
+  "movie/225574": {
+   "valor": "Lionsgate+",
+   "desde": "2027-01-02"
+  }
+ },
  "trocas": [
   {
    "chave": "tv/62560",

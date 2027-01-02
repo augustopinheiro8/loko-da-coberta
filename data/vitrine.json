@@ -144,7 +144,7 @@
      "Comédia"
     ],
     "p": "/3t3NNw4h7Y8QATqzBSo6tdZrxfy.jpg",
-    "b": "/12kgv64tdeBHGCtTsZAb7nNaJX5.jpg",
+    "b": "/dBKTXqx4edAmvvBRagW5R1ENp61.jpg",
     "sin": "Uma noite de gala repleta de celebridades e bilionários se transforma em caos quando um grupo radical liderado por Joan invade o evento e faz Mike Tyler, Bracken e Katie de reféns. Quando o pânico toma conta, a linha entre salvação e sacrifício é colocada à prova.",
     "yt": "FVqggQ_Vh_M",
     "fala": "leg",
@@ -199,12 +199,28 @@
     "temp": 35
    },
    {
+    "id": 249037,
+    "t": "O Gêmeo",
+    "gen": [
+     "Crime",
+     "Drama"
+    ],
+    "p": "/hi3ElruL8XVwe6cBmKFpBsnFNd5.jpg",
+    "b": "/jVngpjvlTHJBCIejlGCPjkRZGA4.jpg",
+    "sin": "Após um trágico acidente, um homem desesperado recorre ao irmão gêmeo distante e à cunhada, desencadeando uma série de acontecimentos devastadores.",
+    "yt": "OCdw-QVXUbU",
+    "fala": "orig",
+    "data": "2027-01-01",
+    "onde": "Netflix",
+    "temp": 1
+   },
+   {
     "id": 339650,
     "t": "O Dia",
     "gen": [
      "Drama"
     ],
-    "p": "/oz3AGkXDfQEzVYgmwBLvFPFCGFO.jpg",
+    "p": "/4fTnKhR3Ao2Z7fcV8AmDfkASLh5.jpg",
     "b": "/eZwajFwwsEK8PyntRm6x1VMjZw4.jpg",
     "sin": "Durante um roubo com reféns que dura um dia, a inspetora Voxley forma uma aliança improvável com Luke, um dos criminosos. Contada sob dois pontos de vista, a história acompanha os esforços da Vox, enquanto Luke lida com motivações pessoais.",
     "yt": "HejGqY39nds",
@@ -227,6 +243,21 @@
     "temp": 1
    },
    {
+    "id": 243200,
+    "t": "Animal",
+    "gen": [
+     "Comédia"
+    ],
+    "p": "/5MGDcHyLLtrnv1v3vMaoJ8sMj7p.jpg",
+    "b": "/jeua3sqZS9JQkOIBToLm6rvNUn9.jpg",
+    "sin": "O veterinário pobretão Antón arruma emprego em uma pet shop chique e deixa de tratar animais de fazenda para dar petiscos premium a bichinhos mimados.",
+    "yt": "UQI8Ac7OJEA",
+    "fala": "orig",
+    "data": "2027-01-01",
+    "onde": "Netflix",
+    "temp": 2
+   },
+   {
     "id": 344317,
     "t": "Sob Influência: A Coreia das Drogas",
     "gen": [
@@ -243,18 +274,16 @@
     "temp": 1
    },
    {
-    "id": 249037,
-    "t": "O Gêmeo",
+    "id": 345598,
+    "t": "Como Perder Tudo",
     "gen": [
-     "Crime",
+     "Comédia",
      "Drama"
     ],
-    "p": "/hi3ElruL8XVwe6cBmKFpBsnFNd5.jpg",
-    "b": "/jVngpjvlTHJBCIejlGCPjkRZGA4.jpg",
-    "sin": "Após um trágico acidente, um homem desesperado recorre ao irmão gêmeo distante e à cunhada, desencadeando uma série de acontecimentos devastadores.",
-    "yt": "OCdw-QVXUbU",
-    "fala": "orig",
-    "data": "2027-01-01",
+    "p": "/qgW7YguzxNtSDYqjjFZfXCQXl2z.jpg",
+    "b": "/2fb7CLgT4oZlOZ1Jf3GBTnoJJIk.jpg",
+    "sin": "Um post no Facebook em apoio à filha grávida complica a vida do professor Pizarro, que é cancelado e acaba envolvido nas questões de outras pessoas.",
+    "data": "2026-12-31",
     "onde": "Netflix",
     "temp": 1
    },
@@ -272,36 +301,6 @@
     "data": "2026-12-30",
     "onde": "Netflix",
     "temp": 3
-   },
-   {
-    "id": 277010,
-    "t": "Amor sem Idade",
-    "gen": [
-     "Reality"
-    ],
-    "p": "/t2OeGc9iMsTdX1dnnb1tC3sdVLL.jpg",
-    "b": "/nLQoCEOjGtKDzFmoS25auHUACSl.jpg",
-    "sin": "Seis solteiros e solteiras maduros descobrem as dinâmicas dos relacionamentos modernos enquanto buscam o amor e redescobrem a si mesmos neste reality.",
-    "yt": "PutwAZwHIk8",
-    "fala": "orig",
-    "data": "2026-12-30",
-    "onde": "Netflix",
-    "temp": 2
-   },
-   {
-    "id": 293691,
-    "t": "Uma Noite em Idaho",
-    "gen": [
-     "Documentário"
-    ],
-    "p": "/azMkS2sdQCCAs42ZslqFjc57ZuH.jpg",
-    "b": "/eFK1v31SCDgctunzLxFdXtPqpik.jpg",
-    "sin": "Na noite de 13 de novembro de 2022, quatro estudantes universitários foram brutalmente assassinados em uma casa fora do campus, na tranquila cidade universitária de Moscow, Idaho. Com acesso exclusivo e íntimo às pessoas mais próximas das vítimas, Uma Noite em Idaho: Os Assassinatos na Faculdade explora os desdobramentos emocionais dessa tragédia estadunidense e suas consequências contínuas.",
-    "yt": "Ro_qTgaXCPk",
-    "fala": "orig",
-    "data": "2026-12-28",
-    "onde": "Prime Video",
-    "temp": 2
    }
   ]
  }
